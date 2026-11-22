@@ -4508,15 +4508,11 @@ body.f2w-cinema-v125 #f2w-dim-lights-v117{
         <iframe id="video-frame" src="data:text/html,%3Cbody%20style%3D%22margin%3A0%3Bbackground%3A%23000%22%3E" style="display:none;background:#000" aria-hidden="true" referrerpolicy="origin" allow="accelerometer *; autoplay *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; fullscreen *" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
         <div id="f2w-player-starting" aria-live="polite" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:radial-gradient(circle at center,#0b1522 0,#03070d 72%);color:#d7e3ef;z-index:2;pointer-events:none;font:700 12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em"><i id="f2w-v146-player-spinner" class="fa-solid fa-spinner fa-spin f2w-v146-spin" style="font-size:24px;color:var(--accent,#e50914)"></i><span>STARTING FLIX2WATCH API…</span></div>
 
-        <div class="watch-login-overlay" id="watch-login-overlay">
+        <div class="watch-login-overlay" id="watch-login-overlay" hidden aria-hidden="true">
           <div class="watch-login-card">
-            <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
-            <h2>Log in to watch</h2>
-            <p>Browse the full title page freely. Sign in or create a free account to unlock playback and sources. Flix2Watch does not require a subscription or payment; the account gate helps reduce automated abuse/scraping and supports account-level moderation.</p>
-            <div class="watch-login-actions">
-              <button class="primary" type="button" onclick="event.preventDefault();openPlaybackAccount('login');return false;">Log In</button>
-              <button type="button" onclick="event.preventDefault();openPlaybackAccount('signup');return false;">Create Account</button>
-            </div>
+            <div class="lock-icon"><i class="fa-solid fa-play"></i></div>
+            <h2>Guest playback is enabled</h2>
+            <p>Movies and series can be watched without logging in while account services are temporarily unavailable. Existing accounts and saved information remain stored and have not been changed.</p>
           </div>
         </div>
 
@@ -6525,72 +6521,54 @@ if(currentUser){
     console.warn('No auth UI opener was available.');
   }
 
-  function setWatchPlaybackAccess(allowed){
-    watchPlaybackUnlocked=Boolean(allowed);
-    document.body.classList.toggle('watch-authenticated',watchPlaybackUnlocked);
-    document.body.classList.toggle('watch-locked',!watchPlaybackUnlocked);
+  // TEMP GUEST PLAYBACK: account services are temporarily unavailable.
+  // This only removes the playback login gate; it does not delete or migrate
+  // Supabase accounts, profiles, favourites, or any saved user data.
+  function setWatchPlaybackAccess(_allowed){
+    watchPlaybackUnlocked=true;
+    document.body.classList.add('watch-authenticated');
+    document.body.classList.remove('watch-locked');
 
     const overlay=document.getElementById('watch-login-overlay');
     if(overlay){
-      overlay.hidden=watchPlaybackUnlocked;
-      overlay.setAttribute('aria-hidden',watchPlaybackUnlocked?'true':'false');
+      overlay.hidden=true;
+      overlay.setAttribute('aria-hidden','true');
     }
 
     const frame=document.getElementById('video-frame');
-
-    if(!watchPlaybackUnlocked){
-      if(frame){
-        frame.src='data:text/html,%3Cbody%20style%3D%22margin%3A0%3Bbackground%3A%23000%22%3E';
-        frame.style.display='none';
-        frame.setAttribute('aria-hidden','true');
-      }
-    }else if(frame){
+    if(frame){
       frame.style.display='block';
       frame.removeAttribute('aria-hidden');
     }
   }
 
   async function syncWatchPlaybackAccess({reloadPlayer=false}={}){
-    let user=null;
+    // TEMP GUEST PLAYBACK: do not make playback depend on Supabase/Auth.
+    setWatchPlaybackAccess(true);
 
-    try{
-      if(currentUser)user=currentUser;
-    }catch{}
-
-    if(!user){
-      try{
-        const {data}=await chatSupabase.auth.getSession();
-        user=data?.session?.user||null;
-      }catch{}
-    }
-
-    setWatchPlaybackAccess(Boolean(user));
-
-    if(user&&reloadPlayer&&mediaId){
+    if(reloadPlayer&&mediaId){
       try{
         loadPlayer();
       }catch(error){
-        console.warn('Could not start player after login:',error);
+        console.warn('Could not start guest playback:',error);
       }
     }
 
-    return Boolean(user);
+    return true;
   }
 
   window.addEventListener('DOMContentLoaded',()=>{
-    // Public visitors may browse the complete title/details page.
-    // Playback stays locked quietly until they choose Log In/Create Account.
-    setWatchPlaybackAccess(false);
+    // TEMP GUEST PLAYBACK: allow visitors to start movies and episodes
+    // without an account while Supabase account services are unavailable.
+    setWatchPlaybackAccess(true);
     setTimeout(()=>syncWatchPlaybackAccess({reloadPlayer:true}),0);
   });
 
-  chatSupabase.auth.onAuthStateChange((_event,session)=>{
-    const allowed=Boolean(session?.user);
-    setWatchPlaybackAccess(allowed);
-
-    if(allowed&&mediaId){
-      setTimeout(()=>loadPlayer(),80);
-    }
+  // Keep the page unlocked even if Supabase emits a signed-out event.
+  // Existing Auth handling elsewhere on the page remains in place.
+  chatSupabase.auth.onAuthStateChange(()=>{
+    setWatchPlaybackAccess(true);
+    if(mediaId)setTimeout(()=>loadPlayer(),80);
   });
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -6990,7 +6968,7 @@ if(currentUser){
     function loadPlayer() {
       const iframe = document.getElementById('video-frame');
 
-      // Playback is account-only. Browsing metadata remains public.
+      // TEMP GUEST PLAYBACK: playback is public while account services are unavailable.
       if(!watchPlaybackUnlocked){
         lastLoadedEmbedUrl = '';
         lastLoadedPlaybackKey = '';
@@ -8779,7 +8757,7 @@ if(currentUser){
 
   // ---------------- More FAQs ----------------
   const extraFaqs=[
-    ['Why do I need an account to watch?','An account helps Flix2Watch apply account-level moderation, save ratings and favorites, and reduce automated abuse.'],
+    ['Can I watch without an account?','Yes. Guest playback is temporarily enabled while account services are unavailable. Existing accounts and saved information remain stored; account features will return when service is restored.'],
     ['Do I need a subscription?','No. Flix2Watch does not require a paid subscription to use the site.'],
     ['Why does a source sometimes fail?','Streaming sources are third-party services and can occasionally be offline, blocked, slow, or missing a title. Try Next Source when that happens.'],
     ['What does Try Next Source do?','It switches the player to another available source for the same movie or episode without changing the title page.'],
