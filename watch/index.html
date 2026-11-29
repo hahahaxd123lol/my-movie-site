@@ -6990,7 +6990,7 @@ if(currentUser){
     function loadPlayer() {
       const iframe = document.getElementById('video-frame');
 
-      // Playback is account-only. Browsing metadata remains public.
+      // LOGIN REQUIRED: playback is account-only. Browsing metadata remains public.
       if(!watchPlaybackUnlocked){
         lastLoadedEmbedUrl = '';
         lastLoadedPlaybackKey = '';
