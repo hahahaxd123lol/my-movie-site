@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="f2w-reported-movie-route-guard-v1">
+(()=> {
+  try {
+    const path=location.pathname.replace(/\/+$/,'');
+    const params=new URLSearchParams(location.search);
+    const type=(params.get('type')||'movie').toLowerCase();
+    if(path==='/watch' && type==='movie' && params.get('id')==='1457866'){
+      location.replace('/home/?title-unavailable=1');
+    }
+  } catch (_) {}
+})();
+</script>
 <script id="f2w-discord-link-authority-v250">
 (()=>{
   'use strict';
@@ -6597,7 +6609,7 @@ if(currentUser){
     const mediaId = urlParams.get('id');
     const mediaType = urlParams.get('type') || 'movie';
     const f2wCopyrightBlockedMediaId = '1457866';
-    const f2wIsCopyrightBlockedTitle = String(Number(mediaId)) === f2wCopyrightBlockedMediaId;
+    const f2wIsCopyrightBlockedTitle = mediaType === 'movie' && String(Number(mediaId)) === f2wCopyrightBlockedMediaId;
 
     function f2wRenderCopyrightBlockedTitle(){
       if(!f2wIsCopyrightBlockedTitle)return false;
