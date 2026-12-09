@@ -1,7 +1,7 @@
 /* Flix2Watch v252 — unified sitewide service worker */
-const CACHE='f2w-v253-sitewide-rate-limit-20261012';
+const CACHE='f2w-v254-reported-movie-block-20261209';
 const CORE=[
-  '/home/','/profile/index.html','/chat/','/watch/','/leaderboard/',
+  '/home/','/profile/index.html','/chat/','/watch/','/movies/search/','/leaderboard/',
   '/v159-core.js','/v160-bootstrap.js','/v174-viewport-popups.js','/v176-sitewide.js','/v176-sitewide.css','/final-v35.js',
   '/page-transitions-v135.css','/page-transitions-v135.js',
   '/v177-watch-realtime.js','/v177-profile-playback.js','/sitewide-rate-limit-v1.js'
