@@ -5494,10 +5494,19 @@ if(currentUser){
     }
   }
 
+  const F2W_COPYRIGHT_BLOCKED_MOVIE_ID='1457866';
+  function f2wIsCopyrightBlockedMovie(item,typeHint=''){
+    if(!item)return false;
+    const type=item.media_type||typeHint||(item.title?'movie':'tv');
+    const id=item.id??item.media_id;
+    return type==='movie'&&String(id??'')===F2W_COPYRIGHT_BLOCKED_MOVIE_ID;
+  }
+
   function displayMedia(items,append=false){
+    const visibleItems=(Array.isArray(items)?items:[]).filter(item=>!f2wIsCopyrightBlockedMovie(item));
     if(!append)grid.innerHTML='';
 
-    if(!items?.length){
+    if(!visibleItems.length){
       if(!append){
         grid.innerHTML=
           '<p style="color:var(--text-muted);grid-column:1/-1;text-align:center;padding:40px;">No titles found.</p>';
@@ -5505,7 +5514,7 @@ if(currentUser){
       return;
     }
 
-    items.forEach(item=>{
+    visibleItems.forEach(item=>{
       if(!item.poster_path||item.media_type==='person')return;
 
       const type=item.media_type||(item.title?'movie':'tv');
@@ -5996,7 +6005,7 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
       const data=await response.json();
 
       const items=(Array.isArray(data.results)?data.results:[])
-        .filter(item=>item.poster_path)
+        .filter(item=>item.poster_path&&!f2wIsCopyrightBlockedMovie(item,type))
         .slice(0,6);
 
       container.innerHTML='';
@@ -6042,7 +6051,7 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
       const data=await response.json();
 
       const choices=(Array.isArray(data.results)?data.results:[])
-        .filter(item=>(item.media_type==='movie'||item.media_type==='tv')&&item.id);
+        .filter(item=>(item.media_type==='movie'||item.media_type==='tv')&&item.id&&!f2wIsCopyrightBlockedMovie(item));
 
       if(!choices.length)throw new Error('No surprise titles available.');
 
@@ -6534,7 +6543,7 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
     try{
       const response=await fetch(url);
       const data=await response.json();
-      const items=(data.results||[]).filter(item=>item.poster_path).slice(0,14);
+      const items=(data.results||[]).filter(item=>item.poster_path&&!f2wIsCopyrightBlockedMovie(item)).slice(0,14);
       host.innerHTML=items.map(ultraPosterCard).join('')||'<div class="f2w-empty-loader">Nothing found right now.</div>';
     }catch(error){
       console.warn('Ultra shelf failed',error);
@@ -6887,7 +6896,7 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
     if(!section||!host)return;
 
     const usable=(Array.isArray(collections)?collections:[])
-      .map(c=>({...c,items:(c.items||[]).filter(i=>!publicBlockedMediaKeys.has(`${i.media_type}:${i.media_id}`))}))
+      .map(c=>({...c,items:(c.items||[]).filter(i=>!f2wIsCopyrightBlockedMovie(i,i.media_type)&&!publicBlockedMediaKeys.has(`${i.media_type}:${i.media_id}`))}))
       .filter(c=>c.items.length);
 
     if(!usable.length){
