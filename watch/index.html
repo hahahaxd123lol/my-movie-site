@@ -6596,6 +6596,57 @@ if(currentUser){
     const urlParams = new URLSearchParams(window.location.search);
     const mediaId = urlParams.get('id');
     const mediaType = urlParams.get('type') || 'movie';
+    const f2wCopyrightBlockedMediaId = '1457866';
+    const f2wIsCopyrightBlockedTitle = String(Number(mediaId)) === f2wCopyrightBlockedMediaId;
+
+    function f2wRenderCopyrightBlockedTitle(){
+      if(!f2wIsCopyrightBlockedTitle)return false;
+
+      document.title='Title unavailable | Flix2Watch';
+      document.querySelectorAll('meta[name="robots"],meta[name="googlebot"],meta[name="bingbot"]').forEach(meta=>{
+        meta.setAttribute('content','noindex,nofollow');
+      });
+
+      const title=document.getElementById('detail-title');
+      const overview=document.getElementById('detail-overview');
+      const date=document.getElementById('detail-date');
+      const rating=document.getElementById('detail-rating');
+      const type=document.getElementById('detail-type');
+      const poster=document.getElementById('detail-poster');
+      if(title)title.textContent='This title is unavailable';
+      if(overview)overview.textContent='This movie is currently unavailable on Flix2Watch.';
+      if(date)date.textContent='';
+      if(rating)rating.textContent='';
+      if(type)type.textContent='UNAVAILABLE';
+      if(poster){poster.removeAttribute('src');poster.alt='Title unavailable';}
+
+      const frame=document.getElementById('video-frame');
+      if(frame){
+        frame.src='about:blank';
+        frame.style.display='none';
+        frame.setAttribute('aria-hidden','true');
+      }
+      const starting=document.getElementById('f2w-player-starting');
+      if(starting)starting.style.display='none';
+      const login=document.getElementById('watch-login-overlay');
+      if(login)login.style.display='none';
+      const overlay=document.getElementById('content-block-overlay');
+      if(overlay){
+        overlay.hidden=false;
+        overlay.classList.add('show');
+        const heading=overlay.querySelector('strong');
+        const message=overlay.querySelector('span');
+        if(heading)heading.textContent='Title unavailable';
+        if(message)message.textContent='This title is currently unavailable on Flix2Watch.';
+      }
+      const header=document.querySelector('.player-header-bar');
+      if(header)header.style.display='none';
+      const toolbar=document.getElementById('stream-toolbar');
+      if(toolbar){toolbar.hidden=true;toolbar.style.display='none';}
+      const tvControls=document.getElementById('tv-controls');
+      if(tvControls){tvControls.hidden=true;tvControls.style.display='none';}
+      return true;
+    }
     const requestedSeason = Math.max(1, Number(urlParams.get('season') || 1));
     const requestedEpisode = Math.max(1, Number(urlParams.get('episode') || 1));
     const requestedResumeSeconds = Math.max(0, Math.floor(Number(urlParams.get('resume') || 0)));
@@ -6870,6 +6921,7 @@ if(currentUser){
         return;
       }
 
+      if(f2wIsCopyrightBlockedTitle){f2wRenderCopyrightBlockedTitle();return;}
       fetchMediaMetadata();
     }
 
@@ -6877,6 +6929,7 @@ if(currentUser){
     startWatchMetadata();
 
     function fetchMediaMetadata() {
+      if(f2wIsCopyrightBlockedTitle){f2wRenderCopyrightBlockedTitle();return;}
       const endpoint = `https://api.themoviedb.org/3/${mediaType}/${mediaId}?api_key=${API_KEY}&append_to_response=external_ids`;
       logTerminal(`Querying TMDB for metadata payload ID: ${mediaId}...`);
 
@@ -6989,6 +7042,7 @@ if(currentUser){
 
     function loadPlayer() {
       const iframe = document.getElementById('video-frame');
+      if(f2wIsCopyrightBlockedTitle){f2wRenderCopyrightBlockedTitle();return;}
 
       // LOGIN REQUIRED: playback is account-only. Browsing metadata remains public.
       if(!watchPlaybackUnlocked){
