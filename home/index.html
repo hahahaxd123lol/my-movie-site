@@ -6088,7 +6088,12 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
   function getRecentlyViewed(){
     try{
       const parsed=JSON.parse(localStorage.getItem(FLIX_RECENT_KEY)||'[]');
-      return Array.isArray(parsed)?parsed:[];
+      if(!Array.isArray(parsed))return [];
+      const allowed=parsed.filter(item=>!(item&&item.type!=='tv'&&String(item.id)==='1457866'));
+      if(allowed.length!==parsed.length){
+        localStorage.setItem(FLIX_RECENT_KEY,JSON.stringify(allowed));
+      }
+      return allowed;
     }catch{
       return [];
     }
