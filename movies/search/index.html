@@ -579,7 +579,8 @@ body.f2w-movie-search-page{
           item &&
           item.media_type!=='person' &&
           (item.media_type==='movie'||item.media_type==='tv') &&
-          item.id
+          item.id &&
+          !(item.media_type==='movie' && String(item.id)==='1457866')
         )
         .map(normalize)
         .filter(item=>{
