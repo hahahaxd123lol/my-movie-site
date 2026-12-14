@@ -4202,7 +4202,7 @@ body.f2w-cinema-v125 #f2w-dim-lights-v117{
 
 <script defer src="/sitewide-rate-limit-v1.js?v=1"></script>
 </head>
-<body class="theme-red f2w-main-page f2w-watch-page watch-locked">
+<body class="theme-red f2w-main-page f2w-watch-page watch-authenticated">
 <header>
     <a href="/home/" class="logo" aria-label="Flix2Watch home">
       <img src="/flix2watch-logo-red-v34.png" alt="Flix2Watch" class="logo-image">
@@ -6537,8 +6537,9 @@ if(currentUser){
     console.warn('No auth UI opener was available.');
   }
 
-  function setWatchPlaybackAccess(allowed){
-    watchPlaybackUnlocked=Boolean(allowed);
+  function setWatchPlaybackAccess(_allowed=true){
+    // Playback is public. Authentication remains available for profile-linked features.
+    watchPlaybackUnlocked=true;
     document.body.classList.toggle('watch-authenticated',watchPlaybackUnlocked);
     document.body.classList.toggle('watch-locked',!watchPlaybackUnlocked);
 
@@ -6576,9 +6577,9 @@ if(currentUser){
       }catch{}
     }
 
-    setWatchPlaybackAccess(Boolean(user));
+    setWatchPlaybackAccess(true);
 
-    if(user&&reloadPlayer&&mediaId){
+    if(reloadPlayer&&mediaId){
       try{
         loadPlayer();
       }catch(error){
@@ -6590,9 +6591,9 @@ if(currentUser){
   }
 
   window.addEventListener('DOMContentLoaded',()=>{
-    // Public visitors may browse the complete title/details page.
-    // Playback stays locked quietly until they choose Log In/Create Account.
-    setWatchPlaybackAccess(false);
+    // Public visitors can start playback without creating an account.
+    // Account-linked features remain available after sign-in.
+    setWatchPlaybackAccess(true);
     setTimeout(()=>syncWatchPlaybackAccess({reloadPlayer:true}),0);
   });
 
@@ -7056,7 +7057,7 @@ if(currentUser){
       const iframe = document.getElementById('video-frame');
       if(f2wIsCopyrightBlockedTitle){f2wRenderCopyrightBlockedTitle();return;}
 
-      // LOGIN REQUIRED: playback is account-only. Browsing metadata remains public.
+      // Public playback is enabled. Keep this guard as a defensive fallback only.
       if(!watchPlaybackUnlocked){
         lastLoadedEmbedUrl = '';
         lastLoadedPlaybackKey = '';
