@@ -1499,7 +1499,7 @@
 
     if(username){
       try{
-        const {data}=await c.rpc('get_public_profile_role',{p_username:username});
+        const {data}=await c.rpc('get_public_profile_role',{target_username:username});
         const row=Array.isArray(data)?data[0]:data;
         const role=String(row?.top_role||row?.role_key||row?.role||'').toLowerCase();
         if(role)return {key:role,label:role.toUpperCase()};
@@ -2322,7 +2322,7 @@ window.f2wOpenGuestDmAuthV98=function(mode){
     }catch{}
 
     try{
-      const {data,error}=await c.rpc('get_public_profile_role',{p_username:username});
+      const {data,error}=await c.rpc('get_public_profile_role',{target_username:username});
       if(!error){
         const row=Array.isArray(data)?data[0]:data;
         const role=validRole(row?.top_role||row?.role_key||row?.role||row);
