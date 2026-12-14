@@ -2699,207 +2699,37 @@ window.f2wOpenGuestDmAuthV98=function(mode){
 
 // v177-force-refresh-2026-09-02
 
-/* F2W v224 — stable header grid. Keep the search/action tracks fixed when
-   the auth state switches between Login/Sign Up and Account/Notifications. */
+
+/* F2W v225 — canonical responsive shared header layout. */
 (()=>{
   'use strict';
-  const STYLE_ID='f2w-header-stability-v224';
-  const CSS=String.raw`
-    @media(min-width:1181px){
-      body.f2w-main-page>header>.header-tools{
-        display:grid!important;
-        grid-template-columns:max-content minmax(180px,1fr) 508px!important;
-        grid-template-rows:42px!important;
-        align-items:center!important;
-        column-gap:7px!important;
-        width:auto!important;
-        min-width:0!important;
-        flex:1 1 auto!important;
-        height:42px!important;
-        max-height:42px!important;
-        margin:0!important;
-        padding:0!important;
-        overflow:visible!important;
-        transform:none!important;
-      }
-      body.f2w-main-page>header .f2w-primary-nav{
-        grid-column:1!important;
-        grid-row:1!important;
-        display:flex!important;
-        flex-flow:row nowrap!important;
-        align-items:center!important;
-        width:max-content!important;
-        min-width:0!important;
-        height:42px!important;
-        gap:1px!important;
-      }
-      body.f2w-main-page>header .f2w-search-pair{
-        grid-column:2!important;
-        grid-row:1!important;
-        display:grid!important;
-        grid-template-columns:repeat(2,minmax(0,1fr))!important;
-        flex:initial!important;
-        width:100%!important;
-        min-width:180px!important;
-        max-width:none!important;
-        height:40px!important;
-        gap:6px!important;
-        margin:0!important;
-      }
-      body.f2w-main-page>header .f2w-action-cluster,
-      body.f2w-main-page.f2w-authenticated>header .f2w-action-cluster,
-      body.f2w-main-page:not(.f2w-authenticated)>header .f2w-action-cluster{
-        grid-column:3!important;
-        grid-row:1!important;
-        position:relative!important;
-        display:grid!important;
-        grid-template-columns:0px 76px 68px 70px 68px 92px 110px!important;
-        grid-template-rows:40px!important;
-        align-items:stretch!important;
-        justify-content:start!important;
-        flex:0 0 508px!important;
-        width:508px!important;
-        min-width:508px!important;
-        max-width:508px!important;
-        height:40px!important;
-        margin:0!important;
-        padding:0!important;
-        gap:4px!important;
-        overflow:visible!important;
-        transform:none!important;
-      }
-      body.f2w-main-page>header .f2w-action-cluster>.chat-button{
-        display:none!important;
-      }
-      body.f2w-main-page>header #favorites-nav-btn{grid-column:2!important;grid-row:1!important}
-      body.f2w-main-page>header #profile-nav-btn{grid-column:3!important;grid-row:1!important}
-      body.f2w-main-page>header #support-nav-btn{grid-column:4!important;grid-row:1!important}
-      body.f2w-main-page>header #header-login-btn,
-      body.f2w-main-page>header #account-btn{grid-column:5!important;grid-row:1!important}
-      body.f2w-main-page>header #header-signup-btn,
-      body.f2w-main-page>header #notification-wrap{grid-column:6!important;grid-row:1!important}
-      body.f2w-main-page>header #staff-control-nav{grid-column:7!important;grid-row:1!important}
-
-      body.f2w-main-page>header .f2w-action-cluster>button,
-      body.f2w-main-page>header .f2w-action-cluster>.v17-notification-wrap{
-        box-sizing:border-box!important;
-        width:100%!important;
-        min-width:0!important;
-        max-width:100%!important;
-        height:40px!important;
-        min-height:40px!important;
-        max-height:40px!important;
-        margin:0!important;
-        padding:6px 5px!important;
-        justify-content:center!important;
-        align-items:center!important;
-        gap:4px!important;
-        white-space:nowrap!important;
-        overflow:hidden!important;
-        text-overflow:clip!important;
-        transform:none!important;
-        translate:none!important;
-      }
-      body.f2w-main-page>header #notification-wrap{
-        display:flex!important;
-        align-items:center!important;
-        width:100%!important;
-        min-width:0!important;
-        margin:0!important;
-      }
-      body.f2w-main-page>header #notification-wrap>#notification-btn{
-        display:flex!important;
-        width:100%!important;
-        min-width:0!important;
-        max-width:100%!important;
-        height:40px!important;
-        justify-content:center!important;
-        padding:6px 3px!important;
-        font-size:9px!important;
-      }
-      body.f2w-main-page>header #staff-control-nav{
-        width:100%!important;
-        min-width:0!important;
-        max-width:100%!important;
-        padding-left:4px!important;
-        padding-right:4px!important;
-        font-size:8.2px!important;
-      }
-
-      /* Hidden auth-state variants still occupy their matching grid cell. */
-      body.f2w-main-page>header #header-login-btn[style*="display:none"],
-      body.f2w-main-page>header #header-login-btn[style*="display: none"],
-      body.f2w-main-page>header #header-signup-btn[style*="display:none"],
-      body.f2w-main-page>header #header-signup-btn[style*="display: none"],
-      body.f2w-main-page>header #favorites-nav-btn[style*="display:none"],
-      body.f2w-main-page>header #favorites-nav-btn[style*="display: none"],
-      body.f2w-main-page>header #profile-nav-btn[style*="display:none"],
-      body.f2w-main-page>header #profile-nav-btn[style*="display: none"],
-      body.f2w-main-page>header #support-nav-btn[style*="display:none"],
-      body.f2w-main-page>header #support-nav-btn[style*="display: none"],
-      body.f2w-main-page>header #account-btn[style*="display:none"],
-      body.f2w-main-page>header #account-btn[style*="display: none"],
-      body.f2w-main-page>header #notification-wrap[style*="display:none"],
-      body.f2w-main-page>header #notification-wrap[style*="display: none"]{
-        display:flex!important;
-        visibility:hidden!important;
-        opacity:0!important;
-        pointer-events:none!important;
-      }
-      body.f2w-main-page>header #header-login-btn:not([style*="display:none"]):not([style*="display: none"]),
-      body.f2w-main-page>header #header-signup-btn:not([style*="display:none"]):not([style*="display: none"]),
-      body.f2w-main-page>header #favorites-nav-btn:not([style*="display:none"]):not([style*="display: none"]),
-      body.f2w-main-page>header #profile-nav-btn:not([style*="display:none"]):not([style*="display: none"]),
-      body.f2w-main-page>header #support-nav-btn:not([style*="display:none"]):not([style*="display: none"]),
-      body.f2w-main-page>header #account-btn:not([style*="display:none"]):not([style*="display: none"]),
-      body.f2w-main-page>header #notification-wrap:not([style*="display:none"]):not([style*="display: none"]){
-        visibility:visible!important;
-        opacity:1!important;
-        pointer-events:auto!important;
-      }
-      body.f2w-main-page>header #header-login-btn,
-      body.f2w-main-page>header #header-signup-btn,
-      body.f2w-main-page>header #favorites-nav-btn,
-      body.f2w-main-page>header #profile-nav-btn,
-      body.f2w-main-page>header #support-nav-btn,
-      body.f2w-main-page>header #account-btn{
-        font-size:9px!important;
-        line-height:1!important;
-      }
-      body.f2w-main-page>header a,
-      body.f2w-main-page>header button,
-      body.f2w-main-page>header input{
-        transform:none!important;
-        translate:none!important;
-        transition-property:color,background-color,border-color,box-shadow,opacity!important;
-      }
-    }
-    @media(min-width:1651px){
-      body.f2w-main-page>header>.header-tools{
-        grid-template-columns:max-content minmax(520px,1fr) 508px!important;
-      }
-      body.f2w-main-page>header .f2w-search-pair{
-        min-width:520px!important;
-      }
-    }
-    @media(min-width:1181px) and (max-width:1340px){
-      body.f2w-main-page>header .f2w-nav-link,
-      body.f2w-main-page>header .f2w-nav-button{
-        padding-left:4px!important;
-        padding-right:4px!important;
-        font-size:9px!important;
-      }
-    }
-  `;
+  const STYLE_ID='f2w-header-layout-v225';
+  const CSS="\n/* F2W v225 — canonical shared header layout. No fixed-width action grid. */\n@media (min-width:1181px) {\n  html body.f2w-main-page>header {\n    position:sticky!important;\n    top:0!important;\n    z-index:2147480000!important;\n    display:flex!important;\n    flex-flow:row nowrap!important;\n    align-items:center!important;\n    justify-content:flex-start!important;\n    gap:14px!important;\n    width:100%!important;\n    max-width:100%!important;\n    min-width:0!important;\n    height:auto!important;\n    min-height:84px!important;\n    max-height:none!important;\n    margin:0!important;\n    padding:10px 14px!important;\n    box-sizing:border-box!important;\n    overflow:visible!important;\n    transform:none!important;\n    translate:none!important;\n  }\n  html body.f2w-main-page>header>.logo {\n    position:static!important;\n    display:flex!important;\n    flex:0 0 145px!important;\n    width:145px!important;\n    min-width:145px!important;\n    max-width:145px!important;\n    height:56px!important;\n    margin:0!important;\n    padding:0!important;\n    align-items:center!important;\n    justify-content:flex-start!important;\n    transform:none!important;\n  }\n  html body.f2w-main-page>header>.logo img,\n  html body.f2w-main-page>header>.logo .logo-image {\n    display:block!important;\n    width:145px!important;\n    min-width:0!important;\n    max-width:145px!important;\n    height:auto!important;\n    max-height:56px!important;\n    margin:0!important;\n    object-fit:contain!important;\n    transform:none!important;\n  }\n  html body.f2w-main-page>header>.f2w-mobile-nav-toggle {\n    display:none!important;\n  }\n  html body.f2w-main-page>header>.header-tools {\n    position:static!important;\n    display:grid!important;\n    grid-template-columns:max-content minmax(220px,1fr)!important;\n    grid-template-rows:40px auto!important;\n    align-items:center!important;\n    align-content:center!important;\n    column-gap:12px!important;\n    row-gap:10px!important;\n    flex:1 1 0!important;\n    width:auto!important;\n    min-width:0!important;\n    max-width:none!important;\n    height:auto!important;\n    min-height:0!important;\n    max-height:none!important;\n    margin:0!important;\n    padding:0!important;\n    overflow:visible!important;\n    transform:none!important;\n    translate:none!important;\n  }\n  html body.f2w-main-page>header .f2w-primary-nav {\n    position:static!important;\n    display:flex!important;\n    grid-column:1!important;\n    grid-row:1!important;\n    flex:0 0 auto!important;\n    flex-flow:row nowrap!important;\n    align-items:center!important;\n    justify-content:flex-start!important;\n    gap:3px!important;\n    width:max-content!important;\n    min-width:0!important;\n    max-width:100%!important;\n    height:40px!important;\n    margin:0!important;\n    padding:0!important;\n    overflow:visible!important;\n  }\n  html body.f2w-main-page>header .f2w-nav-link,\n  html body.f2w-main-page>header .f2w-nav-button {\n    position:static!important;\n    display:inline-flex!important;\n    grid-column:auto!important;\n    grid-row:auto!important;\n    flex:0 0 auto!important;\n    align-items:center!important;\n    justify-content:center!important;\n    gap:6px!important;\n    width:auto!important;\n    min-width:0!important;\n    max-width:none!important;\n    height:38px!important;\n    min-height:38px!important;\n    max-height:38px!important;\n    margin:0!important;\n    padding:0 9px!important;\n    box-sizing:border-box!important;\n    font-size:10px!important;\n    line-height:1!important;\n    white-space:nowrap!important;\n    transform:none!important;\n    translate:none!important;\n  }\n  html body.f2w-main-page>header .f2w-search-pair {\n    position:static!important;\n    display:flex!important;\n    grid-column:2!important;\n    grid-row:1!important;\n    flex:1 1 0!important;\n    flex-flow:row nowrap!important;\n    align-items:center!important;\n    gap:8px!important;\n    width:100%!important;\n    min-width:220px!important;\n    max-width:none!important;\n    height:40px!important;\n    margin:0!important;\n    padding:0!important;\n  }\n  html body.f2w-main-page>header .search-container,\n  html body.f2w-main-page>header .user-search-container {\n    position:relative!important;\n    display:flex!important;\n    flex:1 1 0!important;\n    width:auto!important;\n    min-width:0!important;\n    max-width:none!important;\n    height:40px!important;\n    margin:0!important;\n    padding:0!important;\n  }\n  html body.f2w-main-page>header .search-bar,\n  html body.f2w-main-page>header .user-search-bar,\n  html body.f2w-main-page>header #movie-search,\n  html body.f2w-main-page>header #user-search {\n    display:block!important;\n    flex:1 1 auto!important;\n    width:100%!important;\n    min-width:0!important;\n    max-width:100%!important;\n    height:40px!important;\n    min-height:40px!important;\n    margin:0!important;\n    box-sizing:border-box!important;\n    font-size:11px!important;\n  }\n\n  /* The action controls are a flex row with natural button widths and one\n     consistent gap. Hidden auth variants do not reserve phantom positions. */\n  html body.f2w-main-page>header .f2w-action-cluster {\n    position:static!important;\n    display:flex!important;\n    grid-column:1 / -1!important;\n    grid-row:2!important;\n    flex:0 1 auto!important;\n    flex-flow:row wrap!important;\n    align-items:center!important;\n    align-content:center!important;\n    justify-content:flex-end!important;\n    gap:10px!important;\n    column-gap:10px!important;\n    row-gap:10px!important;\n    width:100%!important;\n    min-width:0!important;\n    max-width:100%!important;\n    height:auto!important;\n    min-height:40px!important;\n    max-height:none!important;\n    margin:0!important;\n    padding:0!important;\n    overflow:visible!important;\n    grid-template-columns:none!important;\n    grid-template-rows:none!important;\n    grid-auto-flow:unset!important;\n    transform:none!important;\n    translate:none!important;\n  }\n  html body.f2w-main-page>header .f2w-action-cluster>button,\n  html body.f2w-main-page>header .f2w-action-cluster>#notification-wrap {\n    position:static!important;\n    display:inline-flex!important;\n    grid-column:auto!important;\n    grid-row:auto!important;\n    flex:0 0 auto!important;\n    align-items:center!important;\n    justify-content:center!important;\n    gap:7px!important;\n    width:max-content!important;\n    min-width:max-content!important;\n    max-width:none!important;\n    height:40px!important;\n    min-height:40px!important;\n    max-height:40px!important;\n    margin:0!important;\n    padding:0 12px!important;\n    box-sizing:border-box!important;\n    white-space:nowrap!important;\n    overflow:visible!important;\n    text-overflow:clip!important;\n    line-height:1!important;\n    transform:none!important;\n    translate:none!important;\n  }\n  html body.f2w-main-page>header #notification-wrap {\n    position:relative!important;\n    flex:0 0 auto!important;\n    align-items:center!important;\n    width:max-content!important;\n    min-width:max-content!important;\n    max-width:none!important;\n    padding:0!important;\n  }\n  html body.f2w-main-page>header #notification-wrap>#notification-btn {\n    position:relative!important;\n    display:inline-flex!important;\n    flex:0 0 auto!important;\n    align-items:center!important;\n    justify-content:center!important;\n    gap:7px!important;\n    width:max-content!important;\n    min-width:max-content!important;\n    max-width:none!important;\n    height:40px!important;\n    min-height:40px!important;\n    margin:0!important;\n    padding:0 12px!important;\n    white-space:nowrap!important;\n    overflow:visible!important;\n    box-sizing:border-box!important;\n  }\n  html body.f2w-main-page>header #staff-control-nav {\n    width:max-content!important;\n    min-width:max-content!important;\n    max-width:none!important;\n    padding-left:14px!important;\n    padding-right:14px!important;\n    font-size:10px!important;\n  }\n  html body.f2w-main-page>header .f2w-action-cluster>button>i,\n  html body.f2w-main-page>header #notification-btn>i {\n    flex:0 0 auto!important;\n    margin:0!important;\n  }\n  html body.f2w-main-page>header .f2w-action-cluster>[hidden],\n  html body.f2w-main-page>header #header-login-btn[style*=\"display:none\"],\n  html body.f2w-main-page>header #header-login-btn[style*=\"display: none\"],\n  html body.f2w-main-page>header #header-signup-btn[style*=\"display:none\"],\n  html body.f2w-main-page>header #header-signup-btn[style*=\"display: none\"],\n  html body.f2w-main-page>header #favorites-nav-btn[style*=\"display:none\"],\n  html body.f2w-main-page>header #favorites-nav-btn[style*=\"display: none\"],\n  html body.f2w-main-page>header #profile-nav-btn[style*=\"display:none\"],\n  html body.f2w-main-page>header #profile-nav-btn[style*=\"display: none\"],\n  html body.f2w-main-page>header #support-nav-btn[style*=\"display:none\"],\n  html body.f2w-main-page>header #support-nav-btn[style*=\"display: none\"],\n  html body.f2w-main-page>header #account-btn[style*=\"display:none\"],\n  html body.f2w-main-page>header #account-btn[style*=\"display: none\"],\n  html body.f2w-main-page>header #notification-wrap[style*=\"display:none\"],\n  html body.f2w-main-page>header #notification-wrap[style*=\"display: none\"],\n  html body.f2w-main-page>header #staff-control-nav[hidden],\n  html body.f2w-main-page>header #staff-control-nav[style*=\"display:none\"],\n  html body.f2w-main-page>header #staff-control-nav[style*=\"display: none\"] {\n    display:none!important;\n    visibility:hidden!important;\n    opacity:0!important;\n    pointer-events:none!important;\n  }\n  html body.f2w-main-page>header #notification-menu {\n    position:absolute!important;\n    top:calc(100% + 8px)!important;\n    right:0!important;\n    left:auto!important;\n    z-index:2147482000!important;\n  }\n}\n@media (min-width:1750px) {\n  html body.f2w-main-page>header>.header-tools {\n    grid-template-columns:max-content minmax(260px,1fr) max-content!important;\n    grid-template-rows:42px!important;\n    column-gap:14px!important;\n    row-gap:0!important;\n  }\n  html body.f2w-main-page>header .f2w-primary-nav {\n    grid-column:1!important;\n    grid-row:1!important;\n  }\n  html body.f2w-main-page>header .f2w-search-pair {\n    grid-column:2!important;\n    grid-row:1!important;\n    min-width:260px!important;\n  }\n  html body.f2w-main-page>header .f2w-action-cluster {\n    grid-column:3!important;\n    grid-row:1!important;\n    flex-flow:row nowrap!important;\n    flex:0 0 auto!important;\n    width:max-content!important;\n    min-width:0!important;\n    max-width:100%!important;\n    justify-content:flex-end!important;\n    margin-left:0!important;\n  }\n}\n";
   function install(){
+    if(!document.body)return;
     let style=document.getElementById(STYLE_ID);
     if(!style){style=document.createElement('style');style.id=STYLE_ID;}
     style.textContent=CSS;
-    (document.head||document.documentElement).appendChild(style);
+    // The body-end style wins over old page-local header rules and earlier injected styles.
+    document.body.appendChild(style);
   }
   install();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
   window.addEventListener('load',install,{once:true});
-  window.addEventListener('pageshow',()=>setTimeout(install,40),{passive:true});
-  setTimeout(install,1450);
+  window.addEventListener('pageshow',()=>install(),{passive:true});
+  setTimeout(install,350);
+  setTimeout(install,1600);
+  if(document.body&&!window.__f2wHeaderLayoutObserverV225){
+    const observer=new MutationObserver(records=>{
+      let lateStyle=false;
+      for(const record of records)for(const node of record.addedNodes){
+        if(node===document.getElementById(STYLE_ID))continue;
+        if(node.nodeType===1&&(node.tagName==='STYLE'||(node.tagName==='LINK'&&node.rel==='stylesheet')))lateStyle=true;
+      }
+      if(lateStyle)install();
+    });
+    observer.observe(document.head,{childList:true});
+    observer.observe(document.body,{childList:true});
+    window.__f2wHeaderLayoutObserverV225=observer;
+  }
 })();

@@ -2732,3 +2732,322 @@ body.f2w-main-page>header #notification-menu,
     max-width:100% !important;
   }
 }
+
+
+/* F2W v225 — canonical shared header layout. No fixed-width action grid. */
+@media (min-width:1181px) {
+  html body.f2w-main-page>header {
+    position:sticky!important;
+    top:0!important;
+    z-index:2147480000!important;
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:14px!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    min-height:84px!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:10px 14px!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+    transform:none!important;
+    translate:none!important;
+  }
+  html body.f2w-main-page>header>.logo {
+    position:static!important;
+    display:flex!important;
+    flex:0 0 145px!important;
+    width:145px!important;
+    min-width:145px!important;
+    max-width:145px!important;
+    height:56px!important;
+    margin:0!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    transform:none!important;
+  }
+  html body.f2w-main-page>header>.logo img,
+  html body.f2w-main-page>header>.logo .logo-image {
+    display:block!important;
+    width:145px!important;
+    min-width:0!important;
+    max-width:145px!important;
+    height:auto!important;
+    max-height:56px!important;
+    margin:0!important;
+    object-fit:contain!important;
+    transform:none!important;
+  }
+  html body.f2w-main-page>header>.f2w-mobile-nav-toggle {
+    display:none!important;
+  }
+  html body.f2w-main-page>header>.header-tools {
+    position:static!important;
+    display:grid!important;
+    grid-template-columns:max-content minmax(220px,1fr)!important;
+    grid-template-rows:40px auto!important;
+    align-items:center!important;
+    align-content:center!important;
+    column-gap:12px!important;
+    row-gap:10px!important;
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    transform:none!important;
+    translate:none!important;
+  }
+  html body.f2w-main-page>header .f2w-primary-nav {
+    position:static!important;
+    display:flex!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    flex:0 0 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:3px!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+  }
+  html body.f2w-main-page>header .f2w-nav-link,
+  html body.f2w-main-page>header .f2w-nav-button {
+    position:static!important;
+    display:inline-flex!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:6px!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:38px!important;
+    min-height:38px!important;
+    max-height:38px!important;
+    margin:0!important;
+    padding:0 9px!important;
+    box-sizing:border-box!important;
+    font-size:10px!important;
+    line-height:1!important;
+    white-space:nowrap!important;
+    transform:none!important;
+    translate:none!important;
+  }
+  html body.f2w-main-page>header .f2w-search-pair {
+    position:static!important;
+    display:flex!important;
+    grid-column:2!important;
+    grid-row:1!important;
+    flex:1 1 0!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    gap:8px!important;
+    width:100%!important;
+    min-width:220px!important;
+    max-width:none!important;
+    height:40px!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body.f2w-main-page>header .search-container,
+  html body.f2w-main-page>header .user-search-container {
+    position:relative!important;
+    display:flex!important;
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:40px!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body.f2w-main-page>header .search-bar,
+  html body.f2w-main-page>header .user-search-bar,
+  html body.f2w-main-page>header #movie-search,
+  html body.f2w-main-page>header #user-search {
+    display:block!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+    font-size:11px!important;
+  }
+
+  /* The action controls are a flex row with natural button widths and one
+     consistent gap. Hidden auth variants do not reserve phantom positions. */
+  html body.f2w-main-page>header .f2w-action-cluster {
+    position:static!important;
+    display:flex!important;
+    grid-column:1 / -1!important;
+    grid-row:2!important;
+    flex:0 1 auto!important;
+    flex-flow:row wrap!important;
+    align-items:center!important;
+    align-content:center!important;
+    justify-content:flex-end!important;
+    gap:10px!important;
+    column-gap:10px!important;
+    row-gap:10px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    min-height:40px!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    grid-template-columns:none!important;
+    grid-template-rows:none!important;
+    grid-auto-flow:unset!important;
+    transform:none!important;
+    translate:none!important;
+  }
+  html body.f2w-main-page>header .f2w-action-cluster>button,
+  html body.f2w-main-page>header .f2w-action-cluster>#notification-wrap {
+    position:static!important;
+    display:inline-flex!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:7px!important;
+    width:max-content!important;
+    min-width:max-content!important;
+    max-width:none!important;
+    height:40px!important;
+    min-height:40px!important;
+    max-height:40px!important;
+    margin:0!important;
+    padding:0 12px!important;
+    box-sizing:border-box!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+    line-height:1!important;
+    transform:none!important;
+    translate:none!important;
+  }
+  html body.f2w-main-page>header #notification-wrap {
+    position:relative!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    width:max-content!important;
+    min-width:max-content!important;
+    max-width:none!important;
+    padding:0!important;
+  }
+  html body.f2w-main-page>header #notification-wrap>#notification-btn {
+    position:relative!important;
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:7px!important;
+    width:max-content!important;
+    min-width:max-content!important;
+    max-width:none!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin:0!important;
+    padding:0 12px!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header #staff-control-nav {
+    width:max-content!important;
+    min-width:max-content!important;
+    max-width:none!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
+    font-size:10px!important;
+  }
+  html body.f2w-main-page>header .f2w-action-cluster>button>i,
+  html body.f2w-main-page>header #notification-btn>i {
+    flex:0 0 auto!important;
+    margin:0!important;
+  }
+  html body.f2w-main-page>header .f2w-action-cluster>[hidden],
+  html body.f2w-main-page>header #header-login-btn[style*="display:none"],
+  html body.f2w-main-page>header #header-login-btn[style*="display: none"],
+  html body.f2w-main-page>header #header-signup-btn[style*="display:none"],
+  html body.f2w-main-page>header #header-signup-btn[style*="display: none"],
+  html body.f2w-main-page>header #favorites-nav-btn[style*="display:none"],
+  html body.f2w-main-page>header #favorites-nav-btn[style*="display: none"],
+  html body.f2w-main-page>header #profile-nav-btn[style*="display:none"],
+  html body.f2w-main-page>header #profile-nav-btn[style*="display: none"],
+  html body.f2w-main-page>header #support-nav-btn[style*="display:none"],
+  html body.f2w-main-page>header #support-nav-btn[style*="display: none"],
+  html body.f2w-main-page>header #account-btn[style*="display:none"],
+  html body.f2w-main-page>header #account-btn[style*="display: none"],
+  html body.f2w-main-page>header #notification-wrap[style*="display:none"],
+  html body.f2w-main-page>header #notification-wrap[style*="display: none"],
+  html body.f2w-main-page>header #staff-control-nav[hidden],
+  html body.f2w-main-page>header #staff-control-nav[style*="display:none"],
+  html body.f2w-main-page>header #staff-control-nav[style*="display: none"] {
+    display:none!important;
+    visibility:hidden!important;
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+  html body.f2w-main-page>header #notification-menu {
+    position:absolute!important;
+    top:calc(100% + 8px)!important;
+    right:0!important;
+    left:auto!important;
+    z-index:2147482000!important;
+  }
+}
+@media (min-width:1750px) {
+  html body.f2w-main-page>header>.header-tools {
+    grid-template-columns:max-content minmax(260px,1fr) max-content!important;
+    grid-template-rows:42px!important;
+    column-gap:14px!important;
+    row-gap:0!important;
+  }
+  html body.f2w-main-page>header .f2w-primary-nav {
+    grid-column:1!important;
+    grid-row:1!important;
+  }
+  html body.f2w-main-page>header .f2w-search-pair {
+    grid-column:2!important;
+    grid-row:1!important;
+    min-width:260px!important;
+  }
+  html body.f2w-main-page>header .f2w-action-cluster {
+    grid-column:3!important;
+    grid-row:1!important;
+    flex-flow:row nowrap!important;
+    flex:0 0 auto!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+    justify-content:flex-end!important;
+    margin-left:0!important;
+  }
+}

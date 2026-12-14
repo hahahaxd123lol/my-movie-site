@@ -4210,6 +4210,14 @@ body.f2w-cinema-v125 #f2w-dim-lights-v117{
 <script src="/f2w-christmas-v1.js?v=20261214" defer></script>
 
 
+
+<style id="f2w-watch-media-controls-v225">
+  html body.f2w-watch-movie #tv-controls {
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+</style>
 </head>
 <body class="theme-red f2w-main-page f2w-watch-page watch-authenticated">
 <header>
@@ -6611,6 +6619,16 @@ if(currentUser){
     const urlParams = new URLSearchParams(window.location.search);
     const mediaId = urlParams.get('id');
     const mediaType = urlParams.get('type') || 'movie';
+    const watchTvControlsInitial = document.getElementById('tv-controls');
+    const watchIsTvMedia = mediaType === 'tv';
+    document.body.classList.toggle('f2w-watch-tv', watchIsTvMedia);
+    document.body.classList.toggle('f2w-watch-movie', !watchIsTvMedia);
+    if (watchTvControlsInitial && !watchIsTvMedia) {
+      watchTvControlsInitial.hidden = true;
+      watchTvControlsInitial.classList.remove('active');
+      watchTvControlsInitial.setAttribute('aria-hidden','true');
+      watchTvControlsInitial.style.setProperty('display','none','important');
+    }
     const f2wCopyrightBlockedMediaId = '1457866';
     const f2wIsCopyrightBlockedTitle = mediaType === 'movie' && String(Number(mediaId)) === f2wCopyrightBlockedMediaId;
 
@@ -6974,8 +6992,21 @@ if(currentUser){
           if (mediaType === 'tv' && data.seasons) {
             tvSeasonsData = data.seasons.filter(s => s.season_number >= 1 && s.episode_count > 0);
             populateSeasons();
-            document.getElementById('tv-controls').classList.add('active');
+            const tvControlsForSeries = document.getElementById('tv-controls');
+            if (tvControlsForSeries) {
+              tvControlsForSeries.hidden = false;
+              tvControlsForSeries.removeAttribute('aria-hidden');
+              tvControlsForSeries.style.removeProperty('display');
+              tvControlsForSeries.classList.add('active');
+            }
           } else {
+            const tvControlsForNonSeries = document.getElementById('tv-controls');
+            if (tvControlsForNonSeries) {
+              tvControlsForNonSeries.hidden = true;
+              tvControlsForNonSeries.classList.remove('active');
+              tvControlsForNonSeries.setAttribute('aria-hidden','true');
+              tvControlsForNonSeries.style.setProperty('display','none','important');
+            }
             loadPlayer();
           }
 
