@@ -1,5 +1,5 @@
 /* Flix2Watch v255 — unified sitewide service worker */
-const CACHE='f2w-v271-free-watch-copy-refresh-20261214';
+const CACHE='f2w-v272-countdown-spacing-fix-20261214';
 const CORE=[
   '/home/','/profile/index.html','/chat/','/watch/','/movies/search/','/leaderboard/',
   '/v159-core.js','/v160-bootstrap.js','/v174-viewport-popups.js','/v176-sitewide.js','/v176-sitewide.css','/final-v35.js',
