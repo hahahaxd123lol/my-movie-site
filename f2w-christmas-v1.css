@@ -675,3 +675,70 @@ html.f2w-christmas-on .glass-chip{color:#e8d6bd!important}
 }
 @media(max-width:420px){.f2w-holiday-premiere{padding:21px 16px!important}.f2w-holiday-actions{gap:9px!important}.f2w-holiday-cta{min-height:39px!important;padding:0 14px!important;font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){.f2w-holiday-cta{transition:none!important}}
+
+
+/* Permanent home-page notice: guest playback is now available. */
+.f2w-free-watch-announcement{
+  position:relative!important;z-index:2147481000!important;display:grid!important;
+  grid-template-columns:42px minmax(0,1fr) auto!important;align-items:center!important;
+  gap:15px!important;width:100%!important;min-height:76px!important;margin:0!important;
+  padding:12px clamp(16px,3.2vw,48px)!important;box-sizing:border-box!important;
+  color:#f8f2ec!important;
+  background:
+    radial-gradient(ellipse 40% 160% at 0% 50%,rgba(153,28,53,.24),transparent 78%),
+    linear-gradient(100deg,#170d15 0%,#100d13 54%,#171018 100%)!important;
+  border:0!important;border-bottom:1px solid rgba(232,199,126,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 5px 20px rgba(0,0,0,.18)!important;
+}
+.f2w-free-watch-announcement::before{
+  content:""!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:3px!important;
+  background:linear-gradient(180deg,#e8c77e,#d82f49 50%,#791b36)!important;
+}
+.f2w-free-watch-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;width:39px!important;height:39px!important;
+  border-radius:12px!important;color:#f6dfb1!important;font-size:17px!important;
+  background:linear-gradient(145deg,rgba(216,47,73,.28),rgba(232,199,126,.08))!important;
+  border:1px solid rgba(232,199,126,.25)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+.f2w-free-watch-copy{
+  min-width:0!important;display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:3px 11px!important;
+}
+.f2w-free-watch-kicker{
+  flex:0 0 100%!important;color:#e8c77e!important;font:700 9px/1.2 Inter,Arial,sans-serif!important;
+  letter-spacing:.19em!important;text-transform:uppercase!important;
+}
+.f2w-free-watch-copy>strong{
+  color:#fff2e7!important;font:800 13px/1.25 Inter,Arial,sans-serif!important;letter-spacing:.055em!important;
+}
+.f2w-free-watch-description{
+  color:#c3b8bb!important;font:400 11px/1.5 Inter,Arial,sans-serif!important;letter-spacing:.005em!important;
+}
+.f2w-free-watch-support{
+  display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:4px!important;
+  padding-left:20px!important;border-left:1px solid rgba(232,199,126,.18)!important;white-space:nowrap!important;
+}
+.f2w-free-watch-support>span{
+  color:#a99da0!important;font:600 9px/1.2 Inter,Arial,sans-serif!important;letter-spacing:.13em!important;text-transform:uppercase!important;
+}
+.f2w-free-watch-support>a{
+  color:#f0d49d!important;text-decoration:none!important;font:700 11px/1.3 Inter,Arial,sans-serif!important;
+}
+.f2w-free-watch-support>a:hover{color:#fff2d5!important;text-decoration:underline!important;text-underline-offset:3px!important}
+@media(max-width:760px){
+  .f2w-free-watch-announcement{
+    grid-template-columns:34px minmax(0,1fr)!important;gap:10px!important;min-height:0!important;
+    padding:11px 14px 12px!important;
+  }
+  .f2w-free-watch-icon{width:33px!important;height:33px!important;font-size:15px!important;border-radius:10px!important}
+  .f2w-free-watch-copy{gap:3px 7px!important}
+  .f2w-free-watch-kicker{font-size:8px!important}
+  .f2w-free-watch-copy>strong{font-size:11px!important}
+  .f2w-free-watch-description{flex:0 0 100%!important;font-size:10px!important;line-height:1.45!important}
+  .f2w-free-watch-support{
+    grid-column:2!important;flex-direction:row!important;align-items:center!important;gap:8px!important;
+    padding:7px 0 0!important;border-left:0!important;border-top:1px solid rgba(232,199,126,.15)!important;
+    white-space:normal!important;
+  }
+  .f2w-free-watch-support>span{font-size:8px!important}
+  .f2w-free-watch-support>a{font-size:10px!important}
+}
