@@ -4523,8 +4523,8 @@ body.f2w-cinema-v125 #f2w-dim-lights-v117{
         <div class="watch-login-overlay" id="watch-login-overlay">
           <div class="watch-login-card">
             <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
-            <h2>Log in to watch</h2>
-            <p>Browse the full title page freely. Sign in or create a free account to unlock playback and sources. Flix2Watch does not require a subscription or payment; the account gate helps reduce automated abuse/scraping and supports account-level moderation.</p>
+            <h2>Watch free on Flix2Watch</h2>
+            <p>You can watch without signing in. Create a free account to save favourites, ratings, watch history and your profile across devices.</p>
             <div class="watch-login-actions">
               <button class="primary" type="button" onclick="event.preventDefault();openPlaybackAccount('login');return false;">Log In</button>
               <button type="button" onclick="event.preventDefault();openPlaybackAccount('signup');return false;">Create Account</button>
@@ -6563,31 +6563,19 @@ if(currentUser){
     }
   }
 
-  async function syncWatchPlaybackAccess({reloadPlayer=false}={}){
-    let user=null;
-
-    try{
-      if(currentUser)user=currentUser;
-    }catch{}
-
-    if(!user){
-      try{
-        const {data}=await chatSupabase.auth.getSession();
-        user=data?.session?.user||null;
-      }catch{}
-    }
-
+  function syncWatchPlaybackAccess({reloadPlayer=false}={}){
+    // No Auth lookup is needed to decide whether a visitor may watch.
     setWatchPlaybackAccess(true);
 
     if(reloadPlayer&&mediaId){
       try{
         loadPlayer();
       }catch(error){
-        console.warn('Could not start player after login:',error);
+        console.warn('Could not start the public player:',error);
       }
     }
 
-    return Boolean(user);
+    return true;
   }
 
   window.addEventListener('DOMContentLoaded',()=>{
@@ -8846,7 +8834,7 @@ if(currentUser){
 
   // ---------------- More FAQs ----------------
   const extraFaqs=[
-    ['Why do I need an account to watch?','An account helps Flix2Watch apply account-level moderation, save ratings and favorites, and reduce automated abuse.'],
+    ['Do I need an account to watch?','No. You can watch without signing in. A free account is available for profiles, favourites, ratings, follows and synced watch history.'],
     ['Do I need a subscription?','No. Flix2Watch does not require a paid subscription to use the site.'],
     ['Why does a source sometimes fail?','Streaming sources are third-party services and can occasionally be offline, blocked, slow, or missing a title. Try Next Source when that happens.'],
     ['What does Try Next Source do?','It switches the player to another available source for the same movie or episode without changing the title page.'],
