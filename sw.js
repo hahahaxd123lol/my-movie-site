@@ -1,5 +1,5 @@
 /* Flix2Watch v255 — unified sitewide service worker */
-const CACHE='f2w-v267-christmas-home-clean-20261214';
+const CACHE='f2w-v268-neutral-service-notice-20261214';
 const CORE=[
   '/home/','/profile/index.html','/chat/','/watch/','/movies/search/','/leaderboard/',
   '/v159-core.js','/v160-bootstrap.js','/v174-viewport-popups.js','/v176-sitewide.js','/v176-sitewide.css','/final-v35.js',
