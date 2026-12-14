@@ -1,0 +1,388 @@
+/* Flix2Watch watch page responsive player refresh v1. */
+body.f2w-watch-page,
+body.f2w-watch-modern{
+  overflow-x:hidden!important;
+}
+body.f2w-watch-modern{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(229,9,20,.09),transparent 42%),
+    #05070b!important;
+}
+body.f2w-watch-modern main{
+  width:100%!important;
+  max-width:1500px!important;
+  margin:0 auto!important;
+  padding:0 clamp(12px,2.2vw,34px) 44px!important;
+  box-sizing:border-box!important;
+}
+body.f2w-watch-modern .player-wrapper{
+  width:100%!important;
+  max-width:none!important;
+  margin:22px auto 16px!important;
+  padding:0!important;
+  gap:14px!important;
+}
+body.f2w-watch-modern .player-header-bar{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:12px!important;
+  min-height:56px!important;
+  padding:10px 14px!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:15px!important;
+  background:linear-gradient(120deg,rgba(19,23,31,.98),rgba(9,12,18,.98))!important;
+  box-shadow:0 9px 28px rgba(0,0,0,.22)!important;
+}
+body.f2w-watch-modern .player-header-bar>span{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  color:#f3f5f8!important;
+  font-size:13px!important;
+  letter-spacing:.02em!important;
+}
+body.f2w-watch-modern .player-header-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  min-width:0!important;
+}
+body.f2w-watch-modern .player-header-actions button{
+  min-height:40px!important;
+  border-radius:10px!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  padding:0 13px!important;
+  font-size:12px!important;
+  font-weight:750!important;
+  transition:background .15s ease,border-color .15s ease,opacity .15s ease!important;
+}
+body.f2w-watch-modern .player-container{
+  position:relative!important;
+  width:100%!important;
+  aspect-ratio:16/9!important;
+  min-height:240px!important;
+  max-height: min(78vh, 860px)!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:18px!important;
+  background:#000!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.025) inset!important;
+}
+body.f2w-watch-modern .player-container iframe,
+body.f2w-watch-modern #video-frame{
+  position:absolute!important;
+  inset:0!important;
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  border:0!important;
+  background:#000!important;
+}
+body.f2w-watch-modern #tv-controls{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  width:100%!important;
+  margin:0!important;
+  padding:15px!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  border-radius:15px!important;
+  background:linear-gradient(135deg,rgba(20,24,32,.98),rgba(10,13,19,.98))!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.22)!important;
+}
+body.f2w-watch-modern #tv-controls[hidden]{display:none!important}
+body.f2w-watch-modern #tv-controls.active{display:grid!important}
+body.f2w-watch-modern #tv-controls .control-group{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  align-items:stretch!important;
+  gap:7px!important;
+  min-width:0!important;
+  flex:initial!important;
+}
+body.f2w-watch-modern #tv-controls .control-group label{
+  color:#aab4c2!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:.09em!important;
+  text-transform:uppercase!important;
+}
+body.f2w-watch-modern #tv-controls .control-group label i{
+  margin-right:4px!important;
+}
+body.f2w-watch-modern #tv-controls .select-dropdown{
+  appearance:auto!important;
+  -webkit-appearance:menulist!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:48px!important;
+  padding:10px 13px!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+  border-radius:10px!important;
+  background:#0a0d13!important;
+  color:#f8fafc!important;
+  font:650 14px/1.25 Inter,system-ui,sans-serif!important;
+  outline:none!important;
+}
+body.f2w-watch-modern #tv-controls .select-dropdown:focus-visible{
+  border-color:var(--accent,#e50914)!important;
+  box-shadow:0 0 0 3px rgba(229,9,20,.18)!important;
+}
+body.f2w-watch-modern .f2w-episode-guide-status{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:0;
+  padding:10px 13px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:11px;
+  background:rgba(13,17,24,.88);
+  color:#aab5c4;
+  font:550 12px/1.45 Inter,system-ui,sans-serif;
+}
+body.f2w-watch-modern .f2w-episode-guide-status[hidden]{display:none!important}
+body.f2w-watch-modern .f2w-episode-retry{
+  min-height:36px;
+  padding:7px 12px;
+  border:1px solid rgba(229,9,20,.45);
+  border-radius:9px;
+  background:rgba(229,9,20,.12);
+  color:#fff;
+  font:750 12px/1.2 Inter,system-ui,sans-serif;
+  cursor:pointer;
+}
+body.f2w-watch-modern .stream-toolbar:not([hidden]){
+  display:block!important;
+  margin-top:12px!important;
+  padding:15px!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:15px!important;
+  background:rgba(13,17,24,.96)!important;
+}
+body.f2w-watch-modern .sources-section-title{
+  margin:0 0 11px!important;
+  color:#e8edf4!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  letter-spacing:.09em!important;
+  text-transform:uppercase!important;
+}
+body.f2w-watch-modern .server-groups{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+}
+body.f2w-watch-modern .server-btn{
+  min-height:42px!important;
+  padding:8px 12px!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  border-radius:10px!important;
+  background:#101620!important;
+  color:#cbd5e1!important;
+  font:650 12px/1.2 Inter,system-ui,sans-serif!important;
+}
+body.f2w-watch-modern .server-btn.active{
+  border-color:rgba(229,9,20,.7)!important;
+  background:rgba(229,9,20,.13)!important;
+  color:#fff!important;
+  box-shadow:0 0 0 1px rgba(229,9,20,.12) inset!important;
+}
+body.f2w-watch-modern .media-details-box{
+  display:grid!important;
+  grid-template-columns:140px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:22px!important;
+  margin:24px 0!important;
+  padding:20px!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:17px!important;
+  background:linear-gradient(125deg,rgba(17,22,30,.98),rgba(9,12,18,.98))!important;
+  box-shadow:0 15px 42px rgba(0,0,0,.2)!important;
+}
+body.f2w-watch-modern .media-poster-preview{
+  width:140px!important;
+  min-width:0!important;
+  max-width:140px!important;
+  overflow:hidden!important;
+  border-radius:12px!important;
+}
+body.f2w-watch-modern .media-poster-preview img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:2/3!important;
+  object-fit:cover!important;
+}
+body.f2w-watch-modern .media-title-heading{
+  margin:0 0 9px!important;
+  color:#fff!important;
+  font-size:clamp(22px,3vw,36px)!important;
+  line-height:1.1!important;
+  letter-spacing:-.035em!important;
+}
+body.f2w-watch-modern .media-sub-meta{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  align-items:center!important;
+  margin:0 0 12px!important;
+}
+body.f2w-watch-modern .media-sub-meta>span{
+  min-height:28px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  padding:5px 9px!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.035)!important;
+  color:#b8c2cf!important;
+  font-size:11px!important;
+}
+body.f2w-watch-modern .media-overview-text{
+  max-width:900px!important;
+  margin:0!important;
+  color:#aab4c2!important;
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+body.f2w-watch-modern .f2w-ultra-section,
+body.f2w-watch-modern .watch-extra-section{
+  margin:18px 0!important;
+  padding:clamp(15px,2vw,24px)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  border-radius:17px!important;
+  background:linear-gradient(135deg,rgba(16,21,29,.95),rgba(8,11,17,.95))!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.16)!important;
+}
+body.f2w-watch-modern .f2w-ultra-title,
+body.f2w-watch-modern .watch-extra-head h2{
+  color:#f7f8fa!important;
+  letter-spacing:-.025em!important;
+}
+body.f2w-watch-modern button:focus-visible,
+body.f2w-watch-modern a:focus-visible,
+body.f2w-watch-modern select:focus-visible{
+  outline:2px solid var(--accent,#e50914)!important;
+  outline-offset:3px!important;
+}
+@media(max-width:760px){
+  body.f2w-watch-modern main{
+    padding:0 10px 28px!important;
+  }
+  body.f2w-watch-modern .player-wrapper{
+    margin:12px auto 12px!important;
+    gap:10px!important;
+  }
+  body.f2w-watch-modern .player-header-bar{
+    align-items:flex-start!important;
+    padding:10px!important;
+    border-radius:12px!important;
+  }
+  body.f2w-watch-modern .player-header-actions{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;
+    justify-content:stretch!important;
+  }
+  body.f2w-watch-modern .player-header-actions button{
+    width:100%!important;
+    min-width:0!important;
+    padding:0 8px!important;
+    font-size:11px!important;
+  }
+  body.f2w-watch-modern .player-container{
+    min-height:0!important;
+    aspect-ratio:16/9!important;
+    max-height:none!important;
+    border-radius:12px!important;
+  }
+  body.f2w-watch-modern #tv-controls{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+    padding:12px!important;
+    border-radius:12px!important;
+  }
+  body.f2w-watch-modern #tv-controls .select-dropdown{
+    min-height:48px!important;
+    font-size:16px!important;
+  }
+  body.f2w-watch-modern .server-groups{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  body.f2w-watch-modern .server-btn{
+    width:100%!important;
+    min-width:0!important;
+    min-height:44px!important;
+    padding:7px 8px!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    font-size:11px!important;
+  }
+  body.f2w-watch-modern .media-details-box{
+    grid-template-columns:76px minmax(0,1fr)!important;
+    align-items:start!important;
+    gap:12px!important;
+    margin:16px 0!important;
+    padding:12px!important;
+    border-radius:13px!important;
+  }
+  body.f2w-watch-modern .media-poster-preview{
+    width:76px!important;
+    max-width:76px!important;
+  }
+  body.f2w-watch-modern .media-title-heading{
+    font-size:clamp(19px,5.8vw,27px)!important;
+  }
+  body.f2w-watch-modern .media-overview-text{
+    font-size:12px!important;
+    line-height:1.55!important;
+    display:-webkit-box!important;
+    -webkit-line-clamp:5!important;
+    -webkit-box-orient:vertical!important;
+    overflow:hidden!important;
+  }
+}
+@media(max-width:380px){
+  body.f2w-watch-modern .player-header-actions{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  body.f2w-watch-modern .server-groups{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media(min-width:1500px) and (min-height:800px){
+  body.f2w-watch-modern .player-container{
+    aspect-ratio:16/8.7!important;
+  }
+  body.f2w-watch-modern #tv-controls .select-dropdown{
+    min-height:54px!important;
+    font-size:16px!important;
+  }
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1000px){
+  body.f2w-watch-modern .player-container{
+    aspect-ratio:auto!important;
+    height:76svh!important;
+    min-height:220px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.f2w-watch-modern *,
+  body.f2w-watch-modern *::before,
+  body.f2w-watch-modern *::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}

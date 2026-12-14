@@ -9,12 +9,30 @@ const $=s=>document.querySelector(s);
 const frame=()=>$('#video-frame');
 let telemetry={position:0,duration:0,status:'unknown',positionAt:0,statusKnown:false,positionKnown:false,source:'',updatedAt:0};
 let heartbeatTimer=0,busy=false,immediateTimer=0,lastImmediateAt=0,telemetryWatchdog=0,lastPositionSample=null,lastPositionSampleAt=0,stablePositionSince=0;
-let creditBucket=0,lastCreditSampleAt=Date.now();
+let creditBucket=0,lastCreditSampleAt=Date.now(),creditUserId='',creditAuthClient=null;
 let bc=null;
 try{bc=new BroadcastChannel('f2w-playback-v182')}catch{}
 let presenceTimer=0,presenceSessionId='';
 
 function client(){return window.f2wSupabase||window.chatSupabase||window.supabaseClient||null}
+function setCreditUser(user){
+  const next=String(user?.id||'');
+  if(next===creditUserId)return;
+  creditUserId=next;
+  creditBucket=0;
+  lastCreditSampleAt=Date.now();
+}
+function bindCreditAuth(){
+  const c=client();
+  if(!c?.auth||creditAuthClient===c)return;
+  creditAuthClient=c;
+  try{
+    c.auth.onAuthStateChange((_event,session)=>setCreditUser(session?.user||null));
+  }catch{}
+  c.auth.getSession().then(({data,error})=>{
+    if(!error)setCreditUser(data?.session?.user||null);
+  }).catch(()=>{});
+}
 function identity(){const q=new URLSearchParams(location.search);return {id:Number(q.get('id')||0),type:q.get('type')==='tv'?'tv':'movie'}}
 function titleInfo(){
   const title=String($('#detail-title')?.textContent||document.title||'').replace(/\s*[|•].*$/,'').trim();
@@ -123,7 +141,7 @@ function estimatedPosition(at=Date.now()){
 }
 function accrue(at=Date.now()){
   const elapsed=Math.max(0,Math.min(60,(at-lastCreditSampleAt)/1000));
-  if(visiblePlayback()){
+  if(creditUserId&&visiblePlayback()){
     const count=telemetry.statusKnown?telemetry.status==='playing':true;
     if(count)creditBucket=Math.min(90,creditBucket+elapsed);
   }
@@ -218,8 +236,16 @@ async function heartbeat(force=false){
   if(busy||(!force&&!visiblePlayback()))return;
   const c=client();if(!c?.rpc||!c?.auth)return;const {id,type}=identity();if(!id)return;busy=true;
   try{
-    accrue();const {data}=await c.auth.getSession();if(!data?.session?.user)return;
-    const info=titleInfo(),now=Date.now();const credit=Math.max(0,Math.min(60,Math.floor(creditBucket)));creditBucket=Math.max(0,creditBucket-credit);
+    const {data,error:sessionError}=await c.auth.getSession();
+    if(sessionError)throw sessionError;
+    const user=data?.session?.user||null;
+    setCreditUser(user);
+    if(!user)return;
+    accrue();
+    const info=titleInfo(),now=Date.now();
+    // The SQL function caps each accepted heartbeat at 45 seconds.
+    // Never discard more credit locally than the database can record.
+    const credit=Math.max(0,Math.min(45,Math.floor(creditBucket)));
     const pos=telemetry.positionKnown?Math.max(0,Math.floor(estimatedPosition(now))):null;
     const dur=telemetry.duration>0?Math.floor(telemetry.duration):null;
     const status=telemetry.statusKnown?telemetry.status:'unknown';
@@ -227,7 +253,9 @@ async function heartbeat(force=false){
       p_media_type:type,p_media_id:id,p_title:info.title||`${type==='tv'?'TV':'Movie'} #${id}`,p_poster_path:info.poster,
       p_source_key:sourceKey(),p_position_seconds:pos,p_duration_seconds:dur,p_playback_status:status,p_watch_seconds:credit
     });
-    if(error)throw error;broadcast({persisted:true});
+    if(error)throw error;
+    if(credit>0)creditBucket=Math.max(0,creditBucket-credit);
+    broadcast({persisted:true});
   }catch(err){console.warn('v182 playback heartbeat unavailable:',err?.message||err)}finally{busy=false}
 }
 
@@ -249,9 +277,9 @@ function requestPlayerTelemetry(){
   for(const probe of probes){try{w.postMessage(probe,target)}catch{}}
 }
 function start(){
-  bindAuthRepair();lastCreditSampleAt=Date.now();heartbeat();
+  bindAuthRepair();bindCreditAuth();lastCreditSampleAt=Date.now();heartbeat();
   publishPreMiDState();
-  setInterval(publishPreMiDState,1000);clearInterval(heartbeatTimer);heartbeatTimer=setInterval(()=>heartbeat(),60000);
+  setInterval(publishPreMiDState,1000);clearInterval(heartbeatTimer);heartbeatTimer=setInterval(()=>heartbeat(),45000);
   window.__f2wV205WatchPresenceAuthority=true;
   if(!(window.__f2wGlobalPresenceAuthorityV224||window.__f2wGlobalPresenceAuthorityV210)){
     touchWatchPresence();clearInterval(presenceTimer);presenceTimer=setInterval(touchWatchPresence,10000);
