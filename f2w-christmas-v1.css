@@ -1,0 +1,189 @@
+/* Flix2Watch Christmas season visual system — presentation only. */
+html.f2w-christmas-on {
+  color-scheme: dark;
+  --f2w-xmas-red:#d84b5a;
+  --f2w-xmas-red-deep:#8d2639;
+  --f2w-xmas-pine:#2e8a69;
+  --f2w-xmas-pine-deep:#123d35;
+  --f2w-xmas-gold:#e8c47a;
+  --f2w-xmas-ice:#e9f4fb;
+  --f2w-xmas-muted:#9fb4c4;
+}
+html.f2w-christmas-on body {
+  --accent:#d84b5a!important;
+  --accent-glow:rgba(216,75,90,.28)!important;
+  --text-main:#edf4f8!important;
+  --text-muted:#9fb4c4!important;
+  background-color:#07121c!important;
+  background-image:
+    radial-gradient(ellipse 82% 38% at 50% -12%,rgba(42,114,89,.25),transparent 68%),
+    radial-gradient(ellipse 46% 34% at 0% 24%,rgba(112,31,54,.17),transparent 72%),
+    radial-gradient(ellipse 44% 34% at 100% 66%,rgba(30,91,82,.14),transparent 72%),
+    linear-gradient(180deg,#081723 0%,#07111b 54%,#060d15 100%)!important;
+  background-attachment:fixed!important;
+  color:#edf4f8!important;
+}
+html.f2w-christmas-on body::selection {background:rgba(216,75,90,.8)!important;color:#fff!important}
+html.f2w-christmas-on header,
+html.f2w-christmas-on nav,
+html.f2w-christmas-on .navbar,
+html.f2w-christmas-on .site-header {
+  background:linear-gradient(105deg,rgba(7,24,30,.98),rgba(14,44,39,.97) 52%,rgba(40,16,29,.97))!important;
+  border-color:rgba(232,196,122,.22)!important;
+  box-shadow:0 10px 34px rgba(0,0,0,.2),0 1px 0 rgba(232,196,122,.14)!important;
+}
+html.f2w-christmas-on header a,
+html.f2w-christmas-on nav a {text-decoration-color:rgba(232,196,122,.4)}
+html.f2w-christmas-on h1,
+html.f2w-christmas-on h2,
+html.f2w-christmas-on h3,
+html.f2w-christmas-on .section-title,
+html.f2w-christmas-on .hero-title {
+  color:#f2f6f8!important;
+  text-shadow:0 2px 24px rgba(111,190,165,.12)!important;
+}
+html.f2w-christmas-on .section-kicker,
+html.f2w-christmas-on .f2w-ultra-kicker,
+html.f2w-christmas-on .watch-extra-eyebrow {
+  color:#e8c47a!important;
+}
+html.f2w-christmas-on button,
+html.f2w-christmas-on .tool-btn,
+html.f2w-christmas-on .f2w-nav-link,
+html.f2w-christmas-on .f2w-nav-button,
+html.f2w-christmas-on .f2w-auth-top-btn {
+  --accent:#d84b5a!important;
+  border-color:rgba(151,203,185,.2)!important;
+}
+html.f2w-christmas-on button:hover,
+html.f2w-christmas-on .tool-btn:hover,
+html.f2w-christmas-on .f2w-nav-link:hover,
+html.f2w-christmas-on .f2w-nav-button:hover {
+  border-color:rgba(232,196,122,.62)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.22),0 0 18px rgba(74,164,130,.13)!important;
+}
+html.f2w-christmas-on .active,
+html.f2w-christmas-on [aria-selected="true"] {
+  border-color:rgba(216,75,90,.65)!important;
+}
+html.f2w-christmas-on .movie-card,
+html.f2w-christmas-on .show-card,
+html.f2w-christmas-on .recent-card,
+html.f2w-christmas-on .f2w-cw-card,
+html.f2w-christmas-on .category-card,
+html.f2w-christmas-on .glass-chip,
+html.f2w-christmas-on .watch-extra-section,
+html.f2w-christmas-on .f2w-ultra-section,
+html.f2w-christmas-on .media-details-box {
+  border-color:rgba(133,189,169,.18)!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html.f2w-christmas-on .movie-card:hover,
+html.f2w-christmas-on .show-card:hover,
+html.f2w-christmas-on .recent-card:hover,
+html.f2w-christmas-on .f2w-cw-card:hover {
+  border-color:rgba(232,196,122,.4)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.32),0 0 24px rgba(50,137,104,.12)!important;
+}
+html.f2w-christmas-on .progress-fill,
+html.f2w-christmas-on .progress-bar>i,
+html.f2w-christmas-on .f2w-cw-bar>i {
+  background:linear-gradient(90deg,#a72f48 0%,#d84b5a 36%,#e8c47a 72%,#2e8a69 100%)!important;
+}
+html.f2w-christmas-on input,
+html.f2w-christmas-on textarea,
+html.f2w-christmas-on select {
+  border-color:rgba(139,190,174,.25)!important;
+}
+html.f2w-christmas-on input:focus,
+html.f2w-christmas-on textarea:focus,
+html.f2w-christmas-on select:focus {
+  border-color:rgba(232,196,122,.72)!important;
+  box-shadow:0 0 0 3px rgba(232,196,122,.1)!important;
+}
+#f2w-christmas-atmosphere {
+  position:fixed!important;inset:0!important;z-index:2147479998!important;
+  pointer-events:none!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse 70% 22% at 50% 0%,rgba(76,154,127,.11),transparent 75%),
+    radial-gradient(ellipse 35% 30% at 100% 100%,rgba(139,39,63,.08),transparent 75%);
+  mix-blend-mode:screen!important;
+}
+#f2w-christmas-snow-v1 {
+  position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
+  z-index:2147480000!important;pointer-events:none!important;
+}
+#f2w-christmas-garland-v1 {
+  position:absolute!important;left:0!important;right:0!important;top:0!important;
+  height:21px!important;z-index:2147482001!important;pointer-events:none!important;
+  overflow:visible!important;opacity:.96!important;
+}
+#f2w-christmas-garland-v1 svg {position:absolute!important;inset:0!important;width:100%!important;height:21px!important;overflow:visible!important}
+#f2w-christmas-garland-v1 .f2w-xmas-bulb {
+  position:absolute!important;top:7px!important;width:7px!important;height:9px!important;
+  border-radius:48% 48% 55% 55%!important;border:1px solid rgba(255,255,255,.24)!important;
+  box-shadow:0 0 5px currentColor,0 0 12px currentColor!important;
+  animation:f2wXmasTwinkle 2.8s ease-in-out infinite!important;
+}
+#f2w-christmas-garland-v1 .f2w-xmas-bulb::before {
+  content:""!important;position:absolute!important;top:-3px!important;left:2px!important;
+  width:3px!important;height:3px!important;border-radius:2px!important;background:#c5cbd0!important;
+}
+@keyframes f2wXmasTwinkle {
+  0%,100%{opacity:.72;filter:brightness(.84)}
+  48%{opacity:1;filter:brightness(1.45)}
+}
+#f2w-christmas-santa-hat-v1 {
+  position:fixed!important;z-index:2147482002!important;pointer-events:none!important;
+  width:62px!important;height:52px!important;overflow:visible!important;
+  transform-origin:72% 88%!important;
+  filter:drop-shadow(0 7px 8px rgba(0,0,0,.35))!important;
+  animation:f2wXmasHatSway 4.8s ease-in-out infinite!important;
+}
+#f2w-christmas-santa-hat-v1 svg {display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
+@keyframes f2wXmasHatSway {
+  0%,100%{transform:rotate(-17deg) translateY(0)}
+  50%{transform:rotate(-11deg) translateY(-2px)}
+}
+.f2w-xmas-snowcap {
+  position:absolute!important;z-index:4!important;top:-1px!important;left:9px!important;
+  width:clamp(27px,34%,58px)!important;height:6px!important;display:block!important;
+  pointer-events:none!important;border-radius:2px 2px 8px 8px!important;
+  background:linear-gradient(180deg,#fff 0%,#eef7fb 64%,rgba(219,237,246,.88) 100%)!important;
+  box-shadow:0 1px 3px rgba(206,231,241,.24),0 0 8px rgba(228,243,250,.12)!important;
+}
+.f2w-xmas-snowcap::before,
+.f2w-xmas-snowcap::after {
+  content:""!important;position:absolute!important;top:2px!important;
+  width:7px!important;height:5px!important;border-radius:0 0 6px 6px!important;
+  background:linear-gradient(180deg,#f8fdff,#dceaf2)!important;
+}
+.f2w-xmas-snowcap::before {left:23%!important}
+.f2w-xmas-snowcap::after {right:17%!important;width:5px!important;height:8px!important}
+.f2w-xmas-snowcap i {
+  position:absolute!important;top:100%!important;width:3px!important;height:5px!important;
+  border-radius:0 0 4px 4px!important;background:#e9f5fa!important;
+  box-shadow:0 1px 4px rgba(221,242,250,.28)!important;
+  animation:f2wXmasDrip 3.6s ease-in-out infinite!important;
+}
+.f2w-xmas-snowcap i:nth-child(1){left:38%!important;animation-delay:-1.4s!important}
+.f2w-xmas-snowcap i:nth-child(2){left:69%!important;height:4px!important;animation-delay:-.4s!important}
+@keyframes f2wXmasDrip {
+  0%,74%,100%{transform:translateY(0);opacity:.94}
+  83%{transform:translateY(3px);opacity:.65}
+  91%{transform:translateY(1px);opacity:.9}
+}
+html.f2w-christmas-on .f2w-xmas-snowcap {opacity:.95!important}
+@media(max-width:760px){
+  #f2w-christmas-garland-v1{height:15px!important}
+  #f2w-christmas-garland-v1 svg{height:15px!important}
+  #f2w-christmas-garland-v1 .f2w-xmas-bulb{top:5px!important;width:5px!important;height:7px!important}
+  #f2w-christmas-santa-hat-v1{width:49px!important;height:42px!important}
+  .f2w-xmas-snowcap{left:6px!important;width:30%!important;height:5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #f2w-christmas-garland-v1 .f2w-xmas-bulb,
+  #f2w-christmas-santa-hat-v1,
+  .f2w-xmas-snowcap i {animation:none!important}
+  #f2w-christmas-atmosphere{display:none!important}
+}

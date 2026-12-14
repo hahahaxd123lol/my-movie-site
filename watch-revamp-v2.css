@@ -1,0 +1,293 @@
+/* Watch page layout revamp — a structural redesign with existing playback controls preserved. */
+body.f2w-watch-revamp-v2 > header {
+  position:sticky!important;top:0!important;z-index:2147482000!important;
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:8px 16px!important;width:100%!important;height:auto!important;
+  min-height:104px!important;max-height:none!important;padding:9px 16px!important;
+  box-sizing:border-box!important;overflow:visible!important;
+}
+body.f2w-watch-revamp-v2 > header > .logo {
+  flex:0 0 126px!important;width:126px!important;min-width:126px!important;
+  max-width:126px!important;height:50px!important;margin:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+body.f2w-watch-revamp-v2 > header > .logo .logo-image {
+  display:block!important;width:126px!important;max-width:126px!important;
+  max-height:48px!important;object-fit:contain!important;
+}
+body.f2w-watch-revamp-v2 > header > .f2w-mobile-nav-toggle {display:none!important}
+body.f2w-watch-revamp-v2 > header > .header-tools {
+  position:static!important;flex:1 1 850px!important;width:auto!important;
+  min-width:0!important;height:auto!important;max-width:none!important;
+  margin:0!important;padding:0!important;display:flex!important;
+  flex-flow:row wrap!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px 12px!important;overflow:visible!important;transform:none!important;translate:none!important;
+}
+body.f2w-watch-revamp-v2 > header .f2w-primary-nav {
+  position:static!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;
+  height:40px!important;margin:0!important;padding:0!important;display:flex!important;
+  flex-flow:row nowrap!important;align-items:center!important;gap:3px!important;overflow:visible!important;
+}
+body.f2w-watch-revamp-v2 > header .f2w-nav-link,
+body.f2w-watch-revamp-v2 > header .f2w-nav-button {
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:center!important;height:38px!important;min-height:38px!important;
+  padding:0 9px!important;margin:0!important;white-space:nowrap!important;
+  font-size:11px!important;box-sizing:border-box!important;
+}
+body.f2w-watch-revamp-v2 > header .f2w-search-pair {
+  position:static!important;flex:1 1 330px!important;width:auto!important;
+  min-width:260px!important;max-width:490px!important;height:40px!important;
+  margin:0!important;padding:0!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;
+}
+body.f2w-watch-revamp-v2 > header .search-container,
+body.f2w-watch-revamp-v2 > header .user-search-container {
+  position:relative!important;display:flex!important;align-items:center!important;
+  width:100%!important;min-width:0!important;height:40px!important;margin:0!important;
+}
+body.f2w-watch-revamp-v2 > header #movie-search,
+body.f2w-watch-revamp-v2 > header #user-search {
+  width:100%!important;min-width:0!important;height:40px!important;
+  padding-left:34px!important;box-sizing:border-box!important;
+}
+body.f2w-watch-revamp-v2 > header .f2w-action-cluster {
+  position:relative!important;display:flex!important;flex:1 0 100%!important;
+  flex-flow:row wrap!important;align-items:center!important;justify-content:flex-end!important;
+  gap:7px!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;
+}
+body.f2w-watch-revamp-v2 > header .f2w-action-cluster > * {
+  position:relative!important;display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:0!important;max-width:100%!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+  margin:0!important;padding:0 12px!important;box-sizing:border-box!important;
+  grid-column:auto!important;grid-row:auto!important;white-space:nowrap!important;
+  transform:none!important;translate:none!important;
+}
+body.f2w-watch-revamp-v2 > header .f2w-action-cluster > #notification-wrap {
+  width:auto!important;min-width:128px!important;max-width:160px!important;
+  height:38px!important;min-height:38px!important;overflow:visible!important;
+}
+body.f2w-watch-revamp-v2 > header #notification-wrap > #notification-btn {
+  width:100%!important;height:38px!important;min-height:38px!important;
+}
+body.f2w-watch-revamp-v2 > header #staff-control-nav {min-width:132px!important}
+body.f2w-watch-revamp-v2 > header [hidden],
+body.f2w-watch-revamp-v2 > header .f2w-action-cluster > [hidden] {display:none!important}
+body.f2w-watch-revamp-v2 > header #header-login-btn[style*="display:none"],
+body.f2w-watch-revamp-v2 > header #header-login-btn[style*="display: none"],
+body.f2w-watch-revamp-v2 > header #header-signup-btn[style*="display:none"],
+body.f2w-watch-revamp-v2 > header #header-signup-btn[style*="display: none"],
+body.f2w-watch-revamp-v2 > header #favorites-nav-btn[style*="display:none"],
+body.f2w-watch-revamp-v2 > header #favorites-nav-btn[style*="display: none"],
+body.f2w-watch-revamp-v2 > header #profile-nav-btn[style*="display:none"],
+body.f2w-watch-revamp-v2 > header #profile-nav-btn[style*="display: none"],
+body.f2w-watch-revamp-v2 > header #support-nav-btn[style*="display:none"],
+body.f2w-watch-revamp-v2 > header #support-nav-btn[style*="display: none"],
+body.f2w-watch-revamp-v2 > header #account-btn[style*="display:none"],
+body.f2w-watch-revamp-v2 > header #account-btn[style*="display: none"],
+body.f2w-watch-revamp-v2 > header #notification-wrap[style*="display:none"],
+body.f2w-watch-revamp-v2 > header #notification-wrap[style*="display: none"],
+body.f2w-watch-revamp-v2 > header #staff-control-nav[style*="display:none"],
+body.f2w-watch-revamp-v2 > header #staff-control-nav[style*="display: none"] {display:none!important}
+body.f2w-watch-revamp-v2.f2w-authenticated > header #header-login-btn,
+body.f2w-watch-revamp-v2.f2w-authenticated > header #header-signup-btn {display:none!important}
+body.f2w-watch-revamp-v2:not(.f2w-authenticated) > header #account-btn,
+body.f2w-watch-revamp-v2:not(.f2w-authenticated) > header #notification-wrap,
+body.f2w-watch-revamp-v2:not(.f2w-authenticated) > header #staff-control-nav {display:none!important}
+@media(max-width:1180px){
+  body.f2w-watch-revamp-v2 > header {
+    display:flex!important;flex-wrap:nowrap!important;min-height:64px!important;
+    height:64px!important;padding:7px 12px!important;gap:8px!important;
+  }
+  body.f2w-watch-revamp-v2 > header > .logo {flex:0 0 126px!important}
+  body.f2w-watch-revamp-v2 > header > .f2w-mobile-nav-toggle {display:inline-flex!important}
+  body.f2w-watch-revamp-v2 > header > .header-tools {
+    position:fixed!important;top:64px!important;left:0!important;right:0!important;
+    display:none!important;width:auto!important;max-width:100%!important;min-width:0!important;
+    height:calc(100dvh - 64px)!important;max-height:calc(100dvh - 64px)!important;
+    overflow-y:auto!important;overscroll-behavior:contain!important;
+    flex-flow:column nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
+    padding:14px!important;gap:12px!important;
+  }
+  body.f2w-watch-revamp-v2 > header > .header-tools.mobile-open {display:flex!important}
+  body.f2w-watch-revamp-v2 > header .f2w-primary-nav,
+  body.f2w-watch-revamp-v2 > header .f2w-search-pair,
+  body.f2w-watch-revamp-v2 > header .f2w-action-cluster {
+    width:100%!important;max-width:none!important;min-width:0!important;flex:0 0 auto!important;
+  }
+  body.f2w-watch-revamp-v2 > header .f2w-primary-nav {flex-wrap:wrap!important;height:auto!important}
+  body.f2w-watch-revamp-v2 > header .f2w-search-pair {grid-template-columns:minmax(0,1fr)!important;height:auto!important}
+  body.f2w-watch-revamp-v2 > header .f2w-action-cluster {justify-content:flex-start!important}
+}
+@media(max-width:560px){
+  body.f2w-watch-revamp-v2 > header > .logo {flex-basis:112px!important;width:112px!important;min-width:112px!important}
+  body.f2w-watch-revamp-v2 > header > .logo .logo-image {width:112px!important}
+  body.f2w-watch-revamp-v2 > header > .header-tools.mobile-open {padding:12px!important}
+  body.f2w-watch-revamp-v2 > header .f2w-action-cluster > * {flex:1 1 calc(50% - 8px)!important}
+}
+
+body.f2w-watch-revamp-v2 main {
+  width:min(100%,1740px)!important;max-width:1740px!important;
+  margin:0 auto!important;padding:clamp(14px,2.3vw,34px) clamp(12px,2.3vw,34px) 64px!important;
+  box-sizing:border-box!important;
+}
+.f2w-watch-revamp-v2 .f2w-watch-kicker-v2 {
+  display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;
+  margin:0 0 11px;padding:7px 11px;border:1px solid rgba(232,196,122,.2);
+  border-radius:999px;background:linear-gradient(110deg,rgba(31,89,69,.22),rgba(133,38,57,.16));
+  color:#e8c47a;font:850 10px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+}
+.f2w-watch-revamp-v2 .f2w-watch-kicker-v2::before {
+  content:"";width:7px;height:7px;border-radius:50%;background:#5dd49b;
+  box-shadow:0 0 10px rgba(93,212,155,.65);flex:0 0 auto;
+}
+.f2w-watch-revamp-v2 .f2w-watch-grid-v2 {
+  display:grid!important;grid-template-columns:minmax(0,1.85fr) minmax(310px,.72fr)!important;
+  align-items:start!important;gap:clamp(14px,1.8vw,24px)!important;width:100%!important;
+}
+.f2w-watch-revamp-v2 .f2w-watch-grid-v2.is-single {grid-template-columns:minmax(0,1fr)!important}
+.f2w-watch-revamp-v2 .f2w-watch-viewer-v2 {min-width:0!important;display:flex!important;flex-direction:column!important;gap:13px!important}
+.f2w-watch-revamp-v2 .f2w-watch-sidebar-v2 {
+  position:sticky!important;top:118px!important;align-self:start!important;min-width:0!important;
+  max-height:calc(100vh - 136px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  padding:16px!important;border:1px solid rgba(115,181,157,.2)!important;border-radius:19px!important;
+  background:linear-gradient(155deg,rgba(14,38,39,.97),rgba(9,20,30,.98) 64%,rgba(41,19,31,.96))!important;
+  box-shadow:0 18px 46px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.045)!important;
+  scrollbar-width:thin;scrollbar-color:rgba(130,182,163,.45) transparent;
+}
+.f2w-watch-revamp-v2 .f2w-watch-sidebar-v2[hidden] {display:none!important}
+.f2w-watch-revamp-v2 .f2w-watch-sidebar-heading-v2 {margin:0 0 14px;padding:1px 2px 13px;border-bottom:1px solid rgba(255,255,255,.08)}
+.f2w-watch-revamp-v2 .f2w-watch-sidebar-heading-v2 .eyebrow {
+  display:block;margin:0 0 7px;color:#e8c47a;font:850 10px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+}
+.f2w-watch-revamp-v2 .f2w-watch-sidebar-heading-v2 h2 {
+  margin:0 0 6px;color:#f0f6f8;font:800 clamp(17px,1.35vw,21px)/1.18 Inter,system-ui,sans-serif;letter-spacing:-.03em;
+}
+.f2w-watch-revamp-v2 .f2w-watch-sidebar-heading-v2 p {margin:0;color:#9bb1be;font:500 12px/1.55 Inter,system-ui,sans-serif}
+.f2w-watch-revamp-v2 .media-details-box {
+  display:grid!important;grid-template-columns:118px minmax(0,1fr)!important;
+  align-items:center!important;gap:clamp(14px,2vw,22px)!important;
+  width:100%!important;max-width:none!important;margin:0 0 19px!important;
+  padding:16px!important;border:1px solid rgba(117,183,159,.2)!important;border-radius:19px!important;
+  background:linear-gradient(112deg,rgba(18,49,46,.88),rgba(12,25,37,.96) 56%,rgba(46,20,34,.72))!important;
+  box-shadow:0 15px 44px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.f2w-watch-revamp-v2 .media-poster-preview {
+  width:118px!important;max-width:118px!important;min-width:0!important;overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.14)!important;border-radius:13px!important;box-shadow:0 10px 24px rgba(0,0,0,.3)!important;
+}
+.f2w-watch-revamp-v2 .media-poster-preview img {display:block!important;width:100%!important;height:auto!important;aspect-ratio:2/3!important;object-fit:cover!important}
+.f2w-watch-revamp-v2 .media-title-heading {
+  margin:0 0 10px!important;color:#f6f8fa!important;font-size:clamp(23px,3vw,39px)!important;
+  font-weight:850!important;line-height:1.08!important;letter-spacing:-.045em!important;
+}
+.f2w-watch-revamp-v2 .media-sub-meta {display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px!important;margin:0 0 10px!important}
+.f2w-watch-revamp-v2 .media-sub-meta>span {
+  display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:27px!important;
+  padding:5px 9px!important;border:1px solid rgba(195,217,226,.12)!important;border-radius:999px!important;
+  background:rgba(2,11,18,.32)!important;color:#b7c8d0!important;font-size:11px!important;font-weight:700!important;
+}
+.f2w-watch-revamp-v2 .media-overview-text {max-width:1050px!important;margin:0!important;color:#aebfc8!important;font-size:13px!important;line-height:1.68!important}
+.f2w-watch-revamp-v2 .player-wrapper {width:100%!important;max-width:none!important;margin:0!important;gap:12px!important;display:flex!important;flex-direction:column!important;min-width:0!important}
+.f2w-watch-revamp-v2 .player-header-bar {
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;padding:13px 15px!important;border:1px solid rgba(134,190,171,.2)!important;
+  border-radius:14px!important;background:linear-gradient(105deg,rgba(13,40,39,.94),rgba(14,26,38,.96))!important;
+  box-shadow:0 8px 25px rgba(0,0,0,.17)!important;
+}
+.f2w-watch-revamp-v2 .player-header-bar>span {color:#d8e6e9!important;font-size:11px!important;font-weight:850!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+.f2w-watch-revamp-v2 .player-header-actions {display:flex!important;flex:0 1 auto!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;min-width:0!important}
+.f2w-watch-revamp-v2 .player-header-actions button {
+  position:relative!important;display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  width:auto!important;min-width:0!important;max-width:100%!important;height:39px!important;min-height:39px!important;
+  padding:0 12px!important;border-radius:10px!important;font-size:11px!important;font-weight:800!important;line-height:1!important;white-space:nowrap!important;box-sizing:border-box!important;
+}
+.f2w-watch-revamp-v2 .player-container {
+  position:relative!important;width:100%!important;max-width:none!important;min-width:0!important;
+  aspect-ratio:16/9!important;height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:hidden!important;border:1px solid rgba(145,193,179,.23)!important;border-radius:18px!important;
+  background:#02060a!important;box-shadow:0 22px 58px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.025) inset!important;
+}
+.f2w-watch-revamp-v2 .player-container iframe,
+.f2w-watch-revamp-v2 #video-frame {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important}
+.f2w-watch-revamp-v2 #tv-controls {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:11px!important;width:100%!important;margin:0 0 12px!important;padding:13px!important;
+  border:1px solid rgba(255,255,255,.09)!important;border-radius:14px!important;background:rgba(7,18,27,.7)!important;box-shadow:none!important;
+}
+.f2w-watch-revamp-v2 #tv-controls[hidden] {display:none!important}
+.f2w-watch-revamp-v2 #tv-controls.active {display:grid!important}
+.f2w-watch-revamp-v2 #tv-controls .control-group {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important;min-width:0!important;margin:0!important;flex:initial!important}
+.f2w-watch-revamp-v2 #tv-controls .control-group label {color:#a9bdc5!important;font-size:10px!important;font-weight:850!important;letter-spacing:.11em!important;text-transform:uppercase!important}
+.f2w-watch-revamp-v2 #tv-controls .select-dropdown {
+  width:100%!important;min-width:0!important;height:45px!important;min-height:45px!important;padding:9px 12px!important;
+  border:1px solid rgba(142,192,174,.22)!important;border-radius:10px!important;background:#0a1a24!important;color:#edf5f8!important;font-size:13px!important;font-weight:700!important;
+}
+.f2w-watch-revamp-v2 .stream-toolbar:not([hidden]) {
+  display:block!important;width:100%!important;margin:0!important;padding:13px!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:14px!important;background:rgba(7,18,27,.72)!important;
+}
+.f2w-watch-revamp-v2 .stream-toolbar[hidden] {display:none!important}
+.f2w-watch-revamp-v2 .sources-section-title {margin:0 0 10px!important;color:#e7edf0!important;font-size:10px!important;font-weight:900!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+.f2w-watch-revamp-v2 .f2w-source-search-v2 {
+  display:block!important;width:100%!important;height:39px!important;min-height:39px!important;margin:0 0 11px!important;padding:0 12px!important;
+  border:1px solid rgba(145,193,179,.22)!important;border-radius:10px!important;outline:none!important;background:#081720!important;color:#f1f6f8!important;
+  font:600 12px/1.2 Inter,system-ui,sans-serif!important;box-sizing:border-box!important;
+}
+.f2w-watch-revamp-v2 .f2w-source-search-v2::placeholder {color:#78909d!important}
+.f2w-watch-revamp-v2 .server-groups {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+  max-height:min(48vh,510px)!important;overflow:auto!important;padding:2px 4px 2px 0!important;scrollbar-width:thin;scrollbar-color:rgba(132,182,160,.4) transparent;
+}
+.f2w-watch-revamp-v2 .server-btn {
+  display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:100%!important;min-height:39px!important;height:auto!important;
+  padding:8px 7px!important;border:1px solid rgba(255,255,255,.095)!important;border-radius:9px!important;background:rgba(17,31,41,.88)!important;color:#c8d6dc!important;
+  font:750 10px/1.25 Inter,system-ui,sans-serif!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease!important;
+}
+.f2w-watch-revamp-v2 .server-btn:hover {transform:translateY(-1px)!important;border-color:rgba(232,196,122,.5)!important}
+.f2w-watch-revamp-v2 .server-btn.active {border-color:rgba(216,75,90,.7)!important;background:linear-gradient(120deg,rgba(139,37,57,.34),rgba(22,85,67,.24))!important;color:#fff!important;box-shadow:0 0 0 1px rgba(216,75,90,.12) inset!important}
+.f2w-watch-revamp-v2 .server-btn[hidden] {display:none!important}
+.f2w-watch-revamp-v2 .f2w-source-count-v2 {display:flex;justify-content:space-between;gap:8px;margin:0 0 8px;color:#8fa6b1;font-size:10px;font-weight:750}
+.f2w-watch-revamp-v2 .f2w-watch-sidebar-foot-v2 {margin:13px 1px 0;padding-top:11px;border-top:1px solid rgba(255,255,255,.075);color:#849ba7;font:550 10px/1.5 Inter,system-ui,sans-serif}
+.f2w-watch-revamp-v2 .f2w-v34-rating-card,
+.f2w-watch-revamp-v2 .f2w-ultra-section,
+.f2w-watch-revamp-v2 .watch-extra-section {
+  border-color:rgba(130,187,164,.17)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(13,39,37,.79),rgba(9,20,30,.92) 62%,rgba(40,18,31,.68))!important;box-shadow:0 16px 42px rgba(0,0,0,.2)!important;
+}
+.f2w-watch-revamp-v2 button:focus-visible,
+.f2w-watch-revamp-v2 a:focus-visible,
+.f2w-watch-revamp-v2 select:focus-visible,
+.f2w-watch-revamp-v2 input:focus-visible {outline:2px solid #e8c47a!important;outline-offset:3px!important}
+@media(max-width:1120px){
+  .f2w-watch-revamp-v2 .f2w-watch-grid-v2 {grid-template-columns:minmax(0,1fr)!important}
+  .f2w-watch-revamp-v2 .f2w-watch-sidebar-v2 {position:relative!important;top:auto!important;max-height:none!important;overflow:visible!important}
+  .f2w-watch-revamp-v2 .server-groups {max-height:350px!important}
+}
+@media(max-width:760px){
+  body.f2w-watch-revamp-v2 main {padding:13px 10px 38px!important}
+  .f2w-watch-revamp-v2 .f2w-watch-kicker-v2 {font-size:9px;margin-bottom:8px}
+  .f2w-watch-revamp-v2 .media-details-box {
+    grid-template-columns:76px minmax(0,1fr)!important;align-items:start!important;gap:12px!important;margin-bottom:13px!important;padding:11px!important;border-radius:14px!important;
+  }
+  .f2w-watch-revamp-v2 .media-poster-preview {width:76px!important;max-width:76px!important}
+  .f2w-watch-revamp-v2 .media-title-heading {font-size:clamp(19px,5.5vw,27px)!important}
+  .f2w-watch-revamp-v2 .media-overview-text {font-size:11px!important;line-height:1.52!important}
+  .f2w-watch-revamp-v2 .player-header-bar {align-items:flex-start!important;padding:10px!important;border-radius:12px!important}
+  .f2w-watch-revamp-v2 .player-header-actions {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;justify-content:stretch!important}
+  .f2w-watch-revamp-v2 .player-header-actions button {width:100%!important;min-width:0!important;min-height:40px!important;height:40px!important;padding:0 6px!important;font-size:10px!important;white-space:normal!important}
+  .f2w-watch-revamp-v2 .player-container {aspect-ratio:16/9!important;border-radius:12px!important}
+  .f2w-watch-revamp-v2 .f2w-watch-sidebar-v2 {padding:12px!important;border-radius:14px!important}
+  .f2w-watch-revamp-v2 #tv-controls {grid-template-columns:minmax(0,1fr)!important}
+  .f2w-watch-revamp-v2 .server-groups {grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:320px!important}
+  .f2w-watch-revamp-v2 .server-btn {min-height:42px!important;font-size:10px!important}
+}
+@media(max-width:380px){
+  .f2w-watch-revamp-v2 .player-header-actions {grid-template-columns:minmax(0,1fr)!important}
+  .f2w-watch-revamp-v2 .server-groups {grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .f2w-watch-revamp-v2 .player-header-actions button,
+  .f2w-watch-revamp-v2 .server-btn {transition:none!important}
+}
