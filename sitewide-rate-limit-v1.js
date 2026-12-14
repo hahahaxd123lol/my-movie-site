@@ -46,15 +46,11 @@
             .maybeSingle();
           if(!result.error&&result.data)isStaff=true;
         }catch{}
-        // Keep the moderator table as a compatibility path for existing staff.
-        try{
-          const result=await client.from('chat_moderators').select('user_id').eq('user_id',user.id).maybeSingle();
-          if(!result.error&&result.data)isStaff=true;
-        }catch{}
-        // The security-definer RPC can resolve roles even when table RLS hides rows.
+        // Fall back to the current role-check RPC if table RLS hides the assignment.
+        // v122 is the deployed function; v123 does not exist and generated repeated 404s.
         if(client.rpc){
           try{
-            const {data:access,error:rpcError}=await client.rpc('get_staff_page_access_v123');
+            const {data:access,error:rpcError}=await client.rpc('get_staff_page_access_v122');
             if(!rpcError&&access&&['owner','staff'].includes(String(access.role||'').toLowerCase()))isStaff=true;
           }catch{}
         }
