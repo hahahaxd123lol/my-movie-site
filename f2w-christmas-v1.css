@@ -405,3 +405,273 @@ html.f2w-christmas-on .content-block-overlay {z-index:2147479500!important}
 @media(prefers-reduced-motion:reduce) {
   #f2w-christmas-snow-v2 .f2w-xmas-flake-v2 {animation-duration:calc(var(--f2w-duration) * 1.8)!important}
 }
+
+
+/* FLIX2WATCH HOLIDAY PREMIERE — premium Christmas edition.
+   Original Flix2Watch logo artwork is intentionally untouched. */
+html.f2w-christmas-on{
+  color-scheme:dark;
+  --f2w-xmas-red:#d82f49;--f2w-xmas-red-deep:#741b31;--f2w-xmas-pine:#183d30;
+  --f2w-xmas-pine-deep:#0b211b;--f2w-xmas-gold:#e8c77e;--f2w-xmas-ice:#f4f1ec;--f2w-xmas-muted:#a9a2a5;
+}
+html.f2w-christmas-on body{
+  --accent:#d82f49!important;--accent-glow:rgba(216,47,73,.32)!important;
+  --text-main:#f5f0ed!important;--text-muted:#a9a2a5!important;
+  background-color:#08080d!important;
+  background-image:
+    radial-gradient(ellipse 58% 34% at 9% 7%,rgba(111,18,40,.27),transparent 72%),
+    radial-gradient(ellipse 48% 32% at 92% 19%,rgba(166,117,48,.10),transparent 74%),
+    radial-gradient(ellipse 54% 34% at 50% 100%,rgba(16,54,39,.13),transparent 78%),
+    linear-gradient(180deg,#0c0a10 0%,#09090e 48%,#07080b 100%)!important;
+  background-attachment:scroll!important;color:#f5f0ed!important;
+}
+html.f2w-christmas-on body::selection{background:rgba(216,47,73,.84)!important;color:#fff!important}
+
+/* Midnight velvet header and ruby/champagne edge. */
+html.f2w-christmas-on body>header,
+html.f2w-christmas-on .navbar,
+html.f2w-christmas-on .site-header{
+  position:relative;background:linear-gradient(110deg,rgba(13,10,16,.985),rgba(28,10,19,.98) 48%,rgba(13,12,17,.985))!important;
+  border-color:rgba(232,199,126,.23)!important;box-shadow:0 1px 0 rgba(232,199,126,.12),0 12px 34px rgba(0,0,0,.34)!important;
+}
+html.f2w-christmas-on body>header::before,
+html.f2w-christmas-on .navbar::before,
+html.f2w-christmas-on .site-header::before{
+  content:""!important;position:absolute!important;left:0!important;right:0!important;top:0!important;height:2px!important;
+  background:linear-gradient(90deg,transparent,#7d1d35 12%,#d82f49 34%,#e8c77e 50%,#d82f49 66%,#7d1d35 88%,transparent)!important;
+  opacity:.92!important;pointer-events:none!important;
+}
+html.f2w-christmas-on body>header a,html.f2w-christmas-on nav a{text-decoration-color:rgba(232,199,126,.42)}
+html.f2w-christmas-on body.f2w-home-page>header>.header-tools>.f2w-primary-nav{
+  background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;
+}
+html.f2w-christmas-on body.f2w-home-page>header>.header-tools>.f2w-primary-nav::before,
+html.f2w-christmas-on body.f2w-home-page>header>.header-tools>.f2w-primary-nav::after{content:none!important;display:none!important}
+html.f2w-christmas-on .f2w-nav-link,
+html.f2w-christmas-on .f2w-nav-button,
+html.f2w-christmas-on .f2w-auth-top-btn,
+html.f2w-christmas-on .tool-btn{
+  color:#eee8e8!important;border-color:rgba(232,199,126,.17)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))!important;
+  transition:background .2s ease,border-color .2s ease,color .2s ease!important;
+}
+html.f2w-christmas-on .f2w-nav-link:hover,
+html.f2w-christmas-on .f2w-nav-button:hover,
+html.f2w-christmas-on .f2w-auth-top-btn:hover,
+html.f2w-christmas-on .tool-btn:hover{
+  color:#fff!important;border-color:rgba(232,199,126,.62)!important;
+  background:linear-gradient(135deg,rgba(126,24,48,.42),rgba(232,199,126,.08))!important;
+  box-shadow:0 0 0 1px rgba(232,199,126,.08),0 0 20px rgba(180,35,65,.15)!important;
+}
+html.f2w-christmas-on .f2w-nav-link.active,
+html.f2w-christmas-on .f2w-nav-button.active,
+html.f2w-christmas-on .f2w-nav-link[aria-current="page"]{
+  color:#fff!important;border-color:rgba(232,199,126,.48)!important;background:linear-gradient(135deg,#7d1d35,#b72b45)!important;
+}
+
+/* Heading hierarchy and warm champagne accents. */
+html.f2w-christmas-on h1,html.f2w-christmas-on h2,html.f2w-christmas-on h3,
+html.f2w-christmas-on .section-title,html.f2w-christmas-on .hero-title{
+  color:#f7f0ec!important;text-shadow:0 2px 22px rgba(177,33,62,.13)!important;
+}
+html.f2w-christmas-on .section-kicker,html.f2w-christmas-on .f2w-ultra-kicker,
+html.f2w-christmas-on .watch-extra-eyebrow{color:#e8c77e!important;letter-spacing:.16em!important}
+html.f2w-christmas-on .section-header,html.f2w-christmas-on .section-heading-row,
+html.f2w-christmas-on .staff-curated-head{position:relative!important}
+html.f2w-christmas-on .section-header::after{
+  content:""!important;position:absolute!important;left:0!important;bottom:-9px!important;width:min(190px,32%)!important;height:1px!important;
+  background:linear-gradient(90deg,#d82f49,rgba(232,199,126,.68),transparent)!important;
+}
+
+/* Cinematic Christmas treatment around the existing featured-title carousel. */
+html.f2w-christmas-on #hero-banner.hero-banner{
+  border:1px solid rgba(232,199,126,.28)!important;border-bottom:2px solid rgba(216,47,73,.72)!important;
+  border-radius:18px!important;overflow:hidden!important;background-color:#100b12!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),0 18px 46px rgba(0,0,0,.3)!important;
+}
+html.f2w-christmas-on #hero-banner.hero-banner::before{
+  background:linear-gradient(90deg,rgba(8,7,11,.82),rgba(8,7,11,.54) 45%,rgba(8,7,11,.16)),
+    linear-gradient(0deg,rgba(7,7,10,.94),rgba(7,7,10,.28) 54%,rgba(7,7,10,.12))!important;
+}
+html.f2w-christmas-on #hero-banner.hero-banner::after{
+  content:"HOLIDAY PREMIERE  •  FLIX2WATCH"!important;position:absolute!important;top:22px!important;right:24px!important;z-index:3!important;
+  display:inline-flex!important;padding:9px 13px!important;border:1px solid rgba(232,199,126,.52)!important;border-radius:999px!important;
+  color:#f6dfad!important;background:linear-gradient(135deg,rgba(75,13,30,.82),rgba(17,14,18,.82))!important;
+  font:700 10px/1.1 Inter,Arial,sans-serif!important;letter-spacing:.18em!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 24px rgba(0,0,0,.25)!important;
+  pointer-events:none!important;
+}
+html.f2w-christmas-on #hero-banner .hero-content{z-index:4!important}
+html.f2w-christmas-on #hero-banner .hero-featured-badge{
+  color:#f3d89e!important;background:rgba(112,21,43,.82)!important;border:1px solid rgba(232,199,126,.38)!important;
+  border-radius:999px!important;padding:7px 12px!important;letter-spacing:.17em!important;
+}
+html.f2w-christmas-on #hero-banner .hero-btn{
+  color:#fff!important;border:1px solid rgba(232,199,126,.38)!important;
+  background:linear-gradient(135deg,#a92340,#d82f49 58%,#8a1d38)!important;
+  box-shadow:0 8px 22px rgba(106,14,36,.3),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+html.f2w-christmas-on #hero-banner .hero-btn.secondary{
+  color:#f0dfbf!important;background:rgba(13,12,17,.74)!important;border-color:rgba(232,199,126,.35)!important;
+}
+html.f2w-christmas-on #hero-banner .v19-hero-arrow{
+  color:#f0dba9!important;background:rgba(12,9,14,.72)!important;border:1px solid rgba(232,199,126,.38)!important;
+}
+
+/* Poster cards get velvet panels and fine metallic framing, without heavy filters. */
+html.f2w-christmas-on .movie-card,html.f2w-christmas-on .show-card,
+html.f2w-christmas-on .recent-card,html.f2w-christmas-on .f2w-cw-card,
+html.f2w-christmas-on .category-card,html.f2w-christmas-on .glass-chip,
+html.f2w-christmas-on .watch-extra-section,html.f2w-christmas-on .f2w-ultra-section,
+html.f2w-christmas-on .media-details-box{
+  background-color:rgba(17,12,18,.96)!important;border-color:rgba(232,199,126,.2)!important;
+}
+html.f2w-christmas-on .movie-card,html.f2w-christmas-on .show-card,
+html.f2w-christmas-on .recent-card,html.f2w-christmas-on .f2w-cw-card{
+  border-radius:13px!important;overflow:hidden!important;
+}
+html.f2w-christmas-on .movie-card::after,html.f2w-christmas-on .show-card::after,
+html.f2w-christmas-on .recent-card::after,html.f2w-christmas-on .f2w-cw-card::after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:4!important;
+  border:1px solid rgba(232,199,126,.11)!important;border-radius:inherit!important;pointer-events:none!important;
+}
+html.f2w-christmas-on .movie-card:hover,html.f2w-christmas-on .show-card:hover,
+html.f2w-christmas-on .recent-card:hover,html.f2w-christmas-on .f2w-cw-card:hover{
+  border-color:rgba(232,199,126,.56)!important;
+}
+html.f2w-christmas-on .movie-info{
+  background:linear-gradient(180deg,#171018,#0e0b10)!important;border-top:1px solid rgba(232,199,126,.1)!important;
+}
+html.f2w-christmas-on .movie-title{color:#f8f0eb!important}
+html.f2w-christmas-on .movie-meta,html.f2w-christmas-on .movie-meta span{color:#b7aeb1!important}
+html.f2w-christmas-on .media-badge{
+  color:#f8e8c7!important;background:linear-gradient(135deg,rgba(91,17,37,.95),rgba(24,15,22,.94))!important;
+  border:1px solid rgba(232,199,126,.38)!important;
+}
+html.f2w-christmas-on .media-badge.tv{
+  color:#fff!important;background:linear-gradient(135deg,#9e203c,#d8324d)!important;border-color:rgba(255,219,173,.5)!important;
+}
+html.f2w-christmas-on .poster-container{background:#0a090d!important}
+
+/* Rounded ruby filters, warm active states and festive form controls. */
+html.f2w-christmas-on .filter-tabs{border-bottom-color:rgba(232,199,126,.17)!important}
+html.f2w-christmas-on .tab-btn{
+  color:#c2b9bb!important;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))!important;
+  border:1px solid rgba(232,199,126,.17)!important;border-radius:999px!important;
+}
+html.f2w-christmas-on .tab-btn:hover{
+  color:#fff!important;border-color:rgba(232,199,126,.52)!important;background:rgba(123,27,49,.28)!important;
+}
+html.f2w-christmas-on .tab-btn.active{
+  color:#fff!important;border-color:rgba(232,199,126,.56)!important;background:linear-gradient(135deg,#8e1d39,#d22f4a)!important;
+  box-shadow:0 5px 18px rgba(116,18,43,.25)!important;
+}
+html.f2w-christmas-on input,html.f2w-christmas-on textarea,html.f2w-christmas-on select{
+  color:#f6f0ee!important;background-color:rgba(18,13,19,.96)!important;border-color:rgba(232,199,126,.2)!important;
+}
+html.f2w-christmas-on input:focus,html.f2w-christmas-on textarea:focus,html.f2w-christmas-on select:focus{
+  border-color:rgba(232,199,126,.68)!important;box-shadow:0 0 0 3px rgba(216,47,73,.13)!important;
+}
+html.f2w-christmas-on .progress-fill,html.f2w-christmas-on .progress-bar>i,
+html.f2w-christmas-on .f2w-cw-bar>i{background:linear-gradient(90deg,#7b1934,#d82f49 48%,#e8c77e)!important}
+
+/* Consistent materials across login, account, chat and playback panels. */
+html.f2w-christmas-on .f2w-guest-card,html.f2w-christmas-on .account-card,
+html.f2w-christmas-on .account-modal-content,html.f2w-christmas-on .chat-card,
+html.f2w-christmas-on .modal-content{
+  background:linear-gradient(145deg,rgba(27,13,21,.97),rgba(11,10,15,.98))!important;border-color:rgba(232,199,126,.2)!important;
+}
+html.f2w-christmas-on .f2w-guest-card strong,html.f2w-christmas-on .account-card strong{color:#f2dcae!important}
+html.f2w-christmas-on .f2w-inline-auth-tabs button.active,
+html.f2w-christmas-on .f2w-quick-login-btn,html.f2w-christmas-on .account-primary,
+html.f2w-christmas-on .primary-btn{
+  color:#fff!important;background:linear-gradient(135deg,#941e3a,#d82f49)!important;border:1px solid rgba(232,199,126,.42)!important;
+}
+html.f2w-christmas-on .chat-modal,html.f2w-christmas-on .account-modal,
+html.f2w-christmas-on .modal-overlay{background:rgba(5,4,8,.86)!important}
+html.f2w-christmas-on footer,html.f2w-christmas-on .site-footer{
+  background:linear-gradient(180deg,rgba(14,11,16,.94),rgba(7,8,11,.99))!important;border-top:1px solid rgba(232,199,126,.22)!important;
+}
+html.f2w-christmas-on .glass-chip{color:#e8d6bd!important}
+
+/* Retire the old hat, bulb string and snow caps from the first pass. */
+#f2w-christmas-garland-v1,#f2w-christmas-santa-hat-v1,#f2w-christmas-santa-hat-v2,
+.f2w-xmas-snowcap,#f2w-christmas-atmosphere{display:none!important}
+
+/* Homepage Christmas feature: a proper seasonal movie-night takeover. */
+.f2w-holiday-premiere{
+  position:relative!important;isolation:isolate!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(230px,330px)!important;align-items:center!important;gap:28px!important;
+  width:calc(100% - 48px)!important;max-width:1400px!important;min-height:262px!important;margin:8px auto 34px!important;padding:30px 42px!important;
+  overflow:hidden!important;border:1px solid rgba(232,199,126,.34)!important;border-radius:21px!important;
+  background:radial-gradient(ellipse 45% 110% at 91% 55%,rgba(159,28,56,.31),transparent 72%),
+    radial-gradient(ellipse 40% 100% at 6% 10%,rgba(88,18,39,.4),transparent 76%),
+    linear-gradient(108deg,#160d15,#1e0d18 46%,#101016)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 45px rgba(0,0,0,.23)!important;
+}
+.f2w-holiday-premiere::before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;opacity:.42!important;
+  background:radial-gradient(circle at 73% 14%,rgba(248,222,161,.36) 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 25%,rgba(248,222,161,.25) 0 1px,transparent 2px),
+    radial-gradient(circle at 66% 75%,rgba(255,255,255,.34) 0 1px,transparent 2px),
+    radial-gradient(circle at 96% 63%,rgba(255,255,255,.25) 0 1px,transparent 2px);
+  background-size:83px 73px,117px 93px,101px 89px,139px 109px!important;
+}
+.f2w-holiday-premiere::after{
+  content:""!important;position:absolute!important;left:0!important;right:0!important;top:0!important;height:3px!important;
+  background:linear-gradient(90deg,#7b1c34,#dc304b 32%,#e8c77e 56%,#dc304b 76%,#7b1c34)!important;
+}
+.f2w-holiday-copy{position:relative!important;z-index:2!important;min-width:0!important}
+.f2w-holiday-eyebrow{
+  display:inline-flex!important;align-items:center!important;gap:10px!important;margin-bottom:14px!important;color:#e8c77e!important;
+  font:700 10px/1.2 Inter,Arial,sans-serif!important;letter-spacing:.2em!important;
+}
+.f2w-holiday-eyebrow::before{content:"✦"!important;color:#f5dca9!important;font-size:14px!important;text-shadow:0 0 12px rgba(232,199,126,.55)!important}
+.f2w-holiday-title{
+  margin:0!important;color:#fff5eb!important;font:700 clamp(30px,4.3vw,54px)/.98 Inter,Arial,sans-serif!important;
+  letter-spacing:-.045em!important;text-transform:uppercase!important;text-shadow:0 5px 28px rgba(0,0,0,.34)!important;
+}
+.f2w-holiday-title span{
+  display:block!important;background:linear-gradient(90deg,#fff0c9,#e8c77e 48%,#c98b57)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+}
+.f2w-holiday-description{max-width:650px!important;margin:13px 0 18px!important;color:#c8bfc0!important;font:400 13px/1.7 Inter,Arial,sans-serif!important}
+.f2w-holiday-actions{display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:wrap!important}
+.f2w-holiday-cta{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:42px!important;padding:0 18px!important;
+  border:1px solid rgba(255,222,172,.56)!important;border-radius:999px!important;color:#fff!important;text-decoration:none!important;
+  font:700 11px/1 Inter,Arial,sans-serif!important;letter-spacing:.1em!important;
+  background:linear-gradient(135deg,#8e1b38,#d32d49 56%,#a9213d)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(106,13,38,.28)!important;
+  transition:filter .2s ease,transform .2s ease!important;
+}
+.f2w-holiday-cta:hover{filter:brightness(1.12)!important;transform:translateY(-2px)!important}
+.f2w-holiday-note{color:#ad9fa2!important;font:600 10px/1.5 Inter,Arial,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.f2w-holiday-countdown{display:flex!important;align-items:center!important;gap:8px!important;margin-top:17px!important}
+.f2w-holiday-countdown-intro{
+  margin-right:4px!important;color:#d6c5a9!important;font:700 9px/1.25 Inter,Arial,sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;
+}
+.f2w-holiday-count-unit{
+  min-width:48px!important;padding:7px 8px 6px!important;text-align:center!important;border:1px solid rgba(232,199,126,.2)!important;
+  border-radius:8px!important;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+}
+.f2w-holiday-count-unit strong{display:block!important;color:#fff2d6!important;font:700 18px/1 Inter,Arial,sans-serif!important;font-variant-numeric:tabular-nums!important}
+.f2w-holiday-count-unit small{display:block!important;margin-top:4px!important;color:#bda8a1!important;font:700 8px/1 Inter,Arial,sans-serif!important;letter-spacing:.13em!important}
+.f2w-holiday-art{position:relative!important;z-index:1!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:210px!important}
+.f2w-holiday-art::before{
+  content:""!important;position:absolute!important;width:205px!important;height:205px!important;border-radius:50%!important;
+  background:radial-gradient(circle,rgba(213,47,73,.23),rgba(213,47,73,.07) 46%,transparent 72%)!important;filter:blur(7px)!important;
+}
+.f2w-holiday-art svg{position:relative!important;width:min(100%,255px)!important;height:auto!important;max-height:245px!important;overflow:visible!important;filter:drop-shadow(0 13px 20px rgba(0,0,0,.26))!important}
+@media(max-width:760px){
+  .f2w-holiday-premiere{grid-template-columns:minmax(0,1fr)!important;gap:0!important;width:calc(100% - 28px)!important;min-height:0!important;margin:4px auto 25px!important;padding:24px 20px!important;border-radius:17px!important}
+  .f2w-holiday-copy{max-width:100%!important}.f2w-holiday-title{font-size:clamp(30px,8vw,43px)!important;max-width:420px!important}
+  .f2w-holiday-description{font-size:12px!important;max-width:420px!important}
+  .f2w-holiday-art{position:absolute!important;right:-24px!important;bottom:-38px!important;width:190px!important;min-height:0!important;opacity:.3!important;pointer-events:none!important}
+  .f2w-holiday-art svg{width:185px!important;max-height:205px!important}
+  .f2w-holiday-countdown{gap:5px!important;flex-wrap:wrap!important}.f2w-holiday-countdown-intro{width:100%!important;margin-bottom:2px!important}
+  .f2w-holiday-count-unit{min-width:42px!important;padding:6px!important}.f2w-holiday-count-unit strong{font-size:16px!important}
+  .f2w-holiday-note{max-width:100%!important}
+  #hero-banner.hero-banner::after{top:12px!important;right:12px!important;font-size:8px!important;padding:7px 9px!important}
+}
+@media(max-width:420px){.f2w-holiday-premiere{padding:21px 16px!important}.f2w-holiday-actions{gap:9px!important}.f2w-holiday-cta{min-height:39px!important;padding:0 14px!important;font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){.f2w-holiday-cta{transition:none!important}}
