@@ -256,7 +256,8 @@ function start(){
   void fetchLive();
   setTimeout(()=>{if(profileStillLoading())void recoverStuckProfile()},250);
   clearInterval(poll);
-  poll=setInterval(()=>{if(document.visibilityState==='visible')void fetchLive()},15000);
+  // Realtime presence/playback events are primary; poll once a minute as a fallback.
+  poll=setInterval(()=>{if(document.visibilityState==='visible')void fetchLive()},60000);
   clearInterval(tick);
   tick=setInterval(()=>paint(false),1000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void fetchLive()});
