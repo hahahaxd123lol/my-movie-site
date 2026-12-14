@@ -222,6 +222,14 @@
       setTimeout(()=>{if(guideReady())refreshGuideStatus()},250);
     });
     document.getElementById('episode-select')?.addEventListener('change',refreshGuideStatus);
+    const guideObserver=new MutationObserver(()=>{
+      if(guideReady())refreshGuideStatus();
+    });
+    document.getElementById('season-select')?.addEventListener('focus',()=>{}, {once:true});
+    const seasonNode=document.getElementById('season-select');
+    const episodeNode=document.getElementById('episode-select');
+    if(seasonNode)guideObserver.observe(seasonNode,{childList:true});
+    if(episodeNode)guideObserver.observe(episodeNode,{childList:true});
     if(new URLSearchParams(location.search).get('type')==='tv'){
       setTimeout(()=>{
         if(!refreshGuideStatus()&&!pendingTmdbFailure)setStatus('Loading the season and episode guide…');

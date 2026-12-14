@@ -2698,3 +2698,208 @@ window.f2wOpenGuestDmAuthV98=function(mode){
 })();
 
 // v177-force-refresh-2026-09-02
+
+/* F2W v224 — stable header grid. Keep the search/action tracks fixed when
+   the auth state switches between Login/Sign Up and Account/Notifications. */
+(()=>{
+  'use strict';
+  const STYLE_ID='f2w-header-stability-v224';
+  const CSS=String.raw\`
+    @media(min-width:1181px){
+      body.f2w-main-page>header>.header-tools{
+        display:grid!important;
+        grid-template-columns:max-content minmax(180px,1fr) 508px!important;
+        grid-template-rows:42px!important;
+        align-items:center!important;
+        column-gap:7px!important;
+        width:auto!important;
+        min-width:0!important;
+        flex:1 1 auto!important;
+        height:42px!important;
+        max-height:42px!important;
+        margin:0!important;
+        padding:0!important;
+        overflow:visible!important;
+        transform:none!important;
+      }
+      body.f2w-main-page>header .f2w-primary-nav{
+        grid-column:1!important;
+        grid-row:1!important;
+        display:flex!important;
+        flex-flow:row nowrap!important;
+        align-items:center!important;
+        width:max-content!important;
+        min-width:0!important;
+        height:42px!important;
+        gap:1px!important;
+      }
+      body.f2w-main-page>header .f2w-search-pair{
+        grid-column:2!important;
+        grid-row:1!important;
+        display:grid!important;
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+        flex:initial!important;
+        width:100%!important;
+        min-width:180px!important;
+        max-width:none!important;
+        height:40px!important;
+        gap:6px!important;
+        margin:0!important;
+      }
+      body.f2w-main-page>header .f2w-action-cluster,
+      body.f2w-main-page.f2w-authenticated>header .f2w-action-cluster,
+      body.f2w-main-page:not(.f2w-authenticated)>header .f2w-action-cluster{
+        grid-column:3!important;
+        grid-row:1!important;
+        position:relative!important;
+        display:grid!important;
+        grid-template-columns:0px 76px 68px 70px 68px 92px 110px!important;
+        grid-template-rows:40px!important;
+        align-items:stretch!important;
+        justify-content:start!important;
+        flex:0 0 508px!important;
+        width:508px!important;
+        min-width:508px!important;
+        max-width:508px!important;
+        height:40px!important;
+        margin:0!important;
+        padding:0!important;
+        gap:4px!important;
+        overflow:visible!important;
+        transform:none!important;
+      }
+      body.f2w-main-page>header .f2w-action-cluster>.chat-button{
+        display:none!important;
+      }
+      body.f2w-main-page>header #favorites-nav-btn{grid-column:2!important;grid-row:1!important}
+      body.f2w-main-page>header #profile-nav-btn{grid-column:3!important;grid-row:1!important}
+      body.f2w-main-page>header #support-nav-btn{grid-column:4!important;grid-row:1!important}
+      body.f2w-main-page>header #header-login-btn,
+      body.f2w-main-page>header #account-btn{grid-column:5!important;grid-row:1!important}
+      body.f2w-main-page>header #header-signup-btn,
+      body.f2w-main-page>header #notification-wrap{grid-column:6!important;grid-row:1!important}
+      body.f2w-main-page>header #staff-control-nav{grid-column:7!important;grid-row:1!important}
+
+      body.f2w-main-page>header .f2w-action-cluster>button,
+      body.f2w-main-page>header .f2w-action-cluster>.v17-notification-wrap{
+        box-sizing:border-box!important;
+        width:100%!important;
+        min-width:0!important;
+        max-width:100%!important;
+        height:40px!important;
+        min-height:40px!important;
+        max-height:40px!important;
+        margin:0!important;
+        padding:6px 5px!important;
+        justify-content:center!important;
+        align-items:center!important;
+        gap:4px!important;
+        white-space:nowrap!important;
+        overflow:hidden!important;
+        text-overflow:clip!important;
+        transform:none!important;
+        translate:none!important;
+      }
+      body.f2w-main-page>header #notification-wrap{
+        display:flex!important;
+        align-items:center!important;
+        width:100%!important;
+        min-width:0!important;
+        margin:0!important;
+      }
+      body.f2w-main-page>header #notification-wrap>#notification-btn{
+        display:flex!important;
+        width:100%!important;
+        min-width:0!important;
+        max-width:100%!important;
+        height:40px!important;
+        justify-content:center!important;
+        padding:6px 3px!important;
+        font-size:9px!important;
+      }
+      body.f2w-main-page>header #staff-control-nav{
+        width:100%!important;
+        min-width:0!important;
+        max-width:100%!important;
+        padding-left:4px!important;
+        padding-right:4px!important;
+        font-size:8.2px!important;
+      }
+
+      /* Hidden auth-state variants still occupy their matching grid cell. */
+      body.f2w-main-page>header #header-login-btn[style*="display:none"],
+      body.f2w-main-page>header #header-login-btn[style*="display: none"],
+      body.f2w-main-page>header #header-signup-btn[style*="display:none"],
+      body.f2w-main-page>header #header-signup-btn[style*="display: none"],
+      body.f2w-main-page>header #favorites-nav-btn[style*="display:none"],
+      body.f2w-main-page>header #favorites-nav-btn[style*="display: none"],
+      body.f2w-main-page>header #profile-nav-btn[style*="display:none"],
+      body.f2w-main-page>header #profile-nav-btn[style*="display: none"],
+      body.f2w-main-page>header #support-nav-btn[style*="display:none"],
+      body.f2w-main-page>header #support-nav-btn[style*="display: none"],
+      body.f2w-main-page>header #account-btn[style*="display:none"],
+      body.f2w-main-page>header #account-btn[style*="display: none"],
+      body.f2w-main-page>header #notification-wrap[style*="display:none"],
+      body.f2w-main-page>header #notification-wrap[style*="display: none"]{
+        display:flex!important;
+        visibility:hidden!important;
+        opacity:0!important;
+        pointer-events:none!important;
+      }
+      body.f2w-main-page>header #header-login-btn:not([style*="display:none"]):not([style*="display: none"]),
+      body.f2w-main-page>header #header-signup-btn:not([style*="display:none"]):not([style*="display: none"]),
+      body.f2w-main-page>header #favorites-nav-btn:not([style*="display:none"]):not([style*="display: none"]),
+      body.f2w-main-page>header #profile-nav-btn:not([style*="display:none"]):not([style*="display: none"]),
+      body.f2w-main-page>header #support-nav-btn:not([style*="display:none"]):not([style*="display: none"]),
+      body.f2w-main-page>header #account-btn:not([style*="display:none"]):not([style*="display: none"]),
+      body.f2w-main-page>header #notification-wrap:not([style*="display:none"]):not([style*="display: none"]){
+        visibility:visible!important;
+        opacity:1!important;
+        pointer-events:auto!important;
+      }
+      body.f2w-main-page>header #header-login-btn,
+      body.f2w-main-page>header #header-signup-btn,
+      body.f2w-main-page>header #favorites-nav-btn,
+      body.f2w-main-page>header #profile-nav-btn,
+      body.f2w-main-page>header #support-nav-btn,
+      body.f2w-main-page>header #account-btn{
+        font-size:9px!important;
+        line-height:1!important;
+      }
+      body.f2w-main-page>header a,
+      body.f2w-main-page>header button,
+      body.f2w-main-page>header input{
+        transform:none!important;
+        translate:none!important;
+        transition-property:color,background-color,border-color,box-shadow,opacity!important;
+      }
+    }
+    @media(min-width:1651px){
+      body.f2w-main-page>header>.header-tools{
+        grid-template-columns:max-content minmax(520px,1fr) 508px!important;
+      }
+      body.f2w-main-page>header .f2w-search-pair{
+        min-width:520px!important;
+      }
+    }
+    @media(min-width:1181px) and (max-width:1340px){
+      body.f2w-main-page>header .f2w-nav-link,
+      body.f2w-main-page>header .f2w-nav-button{
+        padding-left:4px!important;
+        padding-right:4px!important;
+        font-size:9px!important;
+      }
+    }
+  \`;
+  function install(){
+    let style=document.getElementById(STYLE_ID);
+    if(!style){style=document.createElement('style');style.id=STYLE_ID;}
+    style.textContent=CSS;
+    (document.head||document.documentElement).appendChild(style);
+  }
+  install();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
+  window.addEventListener('load',install,{once:true});
+  window.addEventListener('pageshow',()=>setTimeout(install,40),{passive:true});
+  setTimeout(install,1450);
+})();
