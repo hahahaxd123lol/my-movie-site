@@ -25,7 +25,6 @@ html.f2w-christmas-on body {
 }
 html.f2w-christmas-on body::selection {background:rgba(216,75,90,.8)!important;color:#fff!important}
 html.f2w-christmas-on header,
-html.f2w-christmas-on nav,
 html.f2w-christmas-on .navbar,
 html.f2w-christmas-on .site-header {
   background:linear-gradient(105deg,rgba(7,24,30,.98),rgba(14,44,39,.97) 52%,rgba(40,16,29,.97))!important;
@@ -34,6 +33,20 @@ html.f2w-christmas-on .site-header {
 }
 html.f2w-christmas-on header a,
 html.f2w-christmas-on nav a {text-decoration-color:rgba(232,196,122,.4)}
+/* The primary header navigation sits directly on the header surface.
+   Do not give the nav wrapper its own Christmas gradient panel. */
+html.f2w-christmas-on body.f2w-home-page > header > .header-tools > .f2w-primary-nav {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+html.f2w-christmas-on body.f2w-home-page > header > .header-tools > .f2w-primary-nav::before,
+html.f2w-christmas-on body.f2w-home-page > header > .header-tools > .f2w-primary-nav::after {
+  content:none!important;
+  display:none!important;
+}
+
 html.f2w-christmas-on h1,
 html.f2w-christmas-on h2,
 html.f2w-christmas-on h3,
