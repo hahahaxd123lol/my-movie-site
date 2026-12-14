@@ -46,7 +46,7 @@
     hatNode.style.display='block';
     hatNode.style.width='26px';hatNode.style.height='22px';
     hatNode.style.left=(rect.left+7)+'px';
-    hatNode.style.top=(rect.top-17)+'px';
+    hatNode.style.top=(rect.top-22)+'px';
   }
   function bindHat(){
     const next=findLogo();if(!next)return;
