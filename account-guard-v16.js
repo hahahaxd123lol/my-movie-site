@@ -5,7 +5,8 @@
   const SUPABASE_URL = 'https://viqufxlcxwgboyxbdhjb.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_zdfvnwwgL9LI3yTK0-1Sbg_RsYRvNge';
   const OWNER_UUID = 'f5454804-a2a6-4602-9086-51cf51f11c77';
-  const POLL_MS = 120000;
+  // Realtime account_events delivers immediate updates; this is only the 5-minute fallback.
+  const POLL_MS = 300000;
 
   let client = null;
   let activeUser = null;
