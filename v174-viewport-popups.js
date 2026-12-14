@@ -78,10 +78,6 @@ function schedule(root=document){requestAnimationFrame(()=>scan(root))}
 document.addEventListener('click',()=>schedule(document),true);
 document.addEventListener('keydown',()=>schedule(document),true);
 window.addEventListener('f2w:modal-open',()=>schedule(document));
-window.addEventListener('scroll',()=>{ // keep top-layer portal alive; native dialogs need no coordinates
-  const p=document.getElementById(PORTAL_ID);if(p)try{if(!p.matches(':popover-open'))p.showPopover()}catch{}
-},{passive:true,capture:true});
-
 const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'&&candidate(m.target)){schedule(m.target);return}for(const n of m.addedNodes||[])if(n.nodeType===1){schedule(n);return}}});
 function start(){
   portal();

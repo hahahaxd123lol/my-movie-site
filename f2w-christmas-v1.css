@@ -358,9 +358,8 @@ html.f2w-christmas-on .f2w-xmas-snowcap {opacity:.95!important}
   border:0!important;border-radius:50%!important;pointer-events:none!important;
   opacity:var(--f2w-opacity)!important;
   background:radial-gradient(circle at 36% 32%,rgba(255,255,255,1) 0%,rgba(246,252,255,.94) 28%,rgba(218,239,249,.5) 63%,rgba(205,231,244,0) 100%)!important;
-  box-shadow:0 0 4px rgba(240,250,255,.64),0 0 10px rgba(210,237,249,.27)!important;
+  box-shadow:0 0 3px rgba(240,250,255,.42)!important;
   animation:f2wChristmasFallV2 var(--f2w-duration) linear var(--f2w-delay) infinite!important;
-  will-change:transform!important;
 }
 #f2w-christmas-snow-v2 .f2w-xmas-flake-v2.crystal::before,
 #f2w-christmas-snow-v2 .f2w-xmas-flake-v2.crystal::after {

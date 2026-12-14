@@ -35,7 +35,7 @@
     });
   }
   const hatMarkup='<svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="f2w-xmas-hat-red-v2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6971"/><stop offset=".44" stop-color="#cf243e"/><stop offset="1" stop-color="#85192f"/></linearGradient><linearGradient id="f2w-xmas-hat-fur-v2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f0f4f5"/><stop offset="1" stop-color="#c8d6dd"/></linearGradient></defs><path d="M15 73 C26 37 57 9 93 8 C82 28 91 52 108 68 C80 85 42 87 15 73Z" fill="url(#f2w-xmas-hat-red-v2)" stroke="#8e2033" stroke-width="2"/><path d="M25 62 C45 75 78 70 101 61 C107 64 113 71 114 79 C86 98 39 99 8 81 C9 73 15 66 25 62Z" fill="url(#f2w-xmas-hat-fur-v2)" stroke="#d7e0e4" stroke-width="2"/><path d="M28 61 C48 70 77 67 97 58" fill="none" stroke="#ffadb3" stroke-width="2" opacity=".45"/><path d="M92 8 C99 0 110 4 113 13 C118 25 108 31 99 26 C91 22 88 15 92 8Z" fill="url(#f2w-xmas-hat-fur-v2)" stroke="#d7e0e4" stroke-width="2"/><path d="M15 76 C39 91 77 90 107 74" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/></svg>';
-  let hatTarget=null,hatNode=null;
+  let hatTarget=null,hatNode=null,hatFrame=0;
   function findLogo(){
     return $('body.f2w-main-page>header>.logo')||$('header .logo-image')||$('header .logo img')||$('header .logo');
   }
@@ -62,13 +62,20 @@
     }
     positionHat();
   }
+  function scheduleHatPosition(){
+    if(hatFrame)return;
+    hatFrame=requestAnimationFrame(()=>{
+      hatFrame=0;
+      positionHat();
+    });
+  }
   function makeSnow(){
     $('#f2w-christmas-snow-v1')?.remove();
     if($('#f2w-christmas-snow-v2'))return;
     const layer=document.createElement('div');
     layer.id='f2w-christmas-snow-v2';
     layer.setAttribute('aria-hidden','true');
-    const count=Math.max(75,Math.min(150,Math.round(innerWidth*innerHeight/13500)));
+    const count=Math.max(34,Math.min(72,Math.round(innerWidth*innerHeight/30000)));
     for(let i=0;i<count;i++){
       const flake=document.createElement('span');
       flake.className='f2w-xmas-flake-v2'+(Math.random()<.22?' crystal':'');
@@ -116,8 +123,8 @@
   function boot(){
     if(!document.body)return;
     addAtmosphere();addGarland();bindHat();makeSnow();installDecorations();
-    window.addEventListener('scroll',positionHat,{passive:true});
-    window.addEventListener('resize',positionHat,{passive:true});
+    window.addEventListener('scroll',scheduleHatPosition,{passive:true});
+    window.addEventListener('resize',scheduleHatPosition,{passive:true});
     if(!window.__f2wChristmasLogoObserverV2){
       const observer=new MutationObserver(()=>{
         addGarland();if(!hatTarget?.isConnected)bindHat();

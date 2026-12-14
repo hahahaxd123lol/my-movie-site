@@ -2693,8 +2693,8 @@ body.f2w-smart-tv-home :is(input,button,a,[tabindex]):focus-visible{
 
 
 <script id="f2w-christmas-boot-v1">try{document.documentElement.classList.add('f2w-christmas-on')}catch(e){}</script>
-<link rel="stylesheet" href="/f2w-christmas-v1.css?v=20261214">
-<script src="/f2w-christmas-v1.js?v=20261214" defer></script>
+<link rel="stylesheet" href="/f2w-christmas-v1.css?v=20261214-smooth-scroll-1">
+<script src="/f2w-christmas-v1.js?v=20261214-smooth-scroll-1" defer></script>
 
 </head>
 
@@ -5108,7 +5108,7 @@ if(currentUser){
 
   /* ================= TMDB ================= */
 
-  const CATALOG_PAGE_SIZE=30;
+  const CATALOG_PAGE_SIZE=20;
   let catalogPage=1;
   let catalogTotalPages=1;
   let catalogMode='trending';
@@ -5350,7 +5350,7 @@ if(currentUser){
   }
 
   async function f2wCompleteTrendingPageV102(page,firstItems){
-    if(page!==1||catalogMode!=='trending')return;
+    if(page!==1||catalogMode!=='trending'||CATALOG_PAGE_SIZE<=20)return;
     try{
       const url=`https://api.themoviedb.org/3/trending/all/day?api_key=${API_KEY}&page=2`;
       const {response,data}=await f2wFetchJsonV101(url,4500);
@@ -5543,9 +5543,11 @@ if(currentUser){
 
       const img=document.createElement('img');
       img.className='poster-img';
-      img.src=`https://image.tmdb.org/t/p/w500${item.poster_path}`;
+      img.src=`https://image.tmdb.org/t/p/w342${item.poster_path}`;
       img.alt=`${title} poster`;
       img.loading='lazy';
+      img.decoding='async';
+      img.fetchPriority='low';
 
       const overlay=document.createElement('div');
       overlay.className='play-overlay';
@@ -5967,6 +5969,8 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
     img.className='mini-media-poster';
     img.alt=`${title} poster`;
     img.loading='lazy';
+    img.decoding='async';
+    img.fetchPriority='low';
     if(poster)img.src=poster;
 
     const badge=document.createElement('span');
@@ -6077,12 +6081,33 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
   }
 
   window.addEventListener('DOMContentLoaded',()=>{
-    const loadExtras=()=>refreshExtraRows();
-    if('requestIdleCallback' in window){
-      requestIdleCallback(loadExtras,{timeout:1200});
-    }else{
-      setTimeout(loadExtras,350);
+    const rows=[
+      ['popular-movies-strip','movie/popular','movie'],
+      ['top-rated-strip','movie/top_rated','movie']
+    ];
+
+    // These extra rows are below the main catalogue. Do not fetch or build
+    // their posters until the visitor is approaching them.
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(!entry.isIntersecting)return;
+          const row=rows.find(([id])=>id===entry.target.id);
+          if(!row)return;
+          observer.unobserve(entry.target);
+          loadExtraMediaStrip(row[1],row[0],row[2]);
+        });
+      },{rootMargin:'500px 0px'});
+      rows.forEach(([id])=>{
+        const target=document.getElementById(id);
+        if(target)observer.observe(target);
+      });
+      return;
     }
+
+    const loadExtras=()=>rows.forEach(([id,endpoint,type])=>loadExtraMediaStrip(endpoint,id,type));
+    if('requestIdleCallback' in window)requestIdleCallback(loadExtras,{timeout:2500});
+    else setTimeout(loadExtras,1200);
   });
 
 
@@ -6388,16 +6413,7 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
   window.addEventListener('offline',updateUltraNetwork);
   updateUltraNetwork();
 
-  window.addEventListener('scroll',()=>{
-    const doc=document.documentElement;
-    const max=doc.scrollHeight-doc.clientHeight;
-    const progress=max>0 ? (doc.scrollTop/max)*100 : 0;
-    const bar=document.getElementById('f2w-scroll-progress');
-    if(bar)bar.style.width=`${progress}%`;
-    document.getElementById('f2w-back-top')?.classList.toggle('show',doc.scrollTop>600);
-  },{passive:true});
-
-  window.addEventListener('beforeinstallprompt',event=>{
+window.addEventListener('beforeinstallprompt',event=>{
     event.preventDefault();
     f2wDeferredInstallPrompt=event;
   });
@@ -8675,6 +8691,50 @@ body.f2w-main-page.f2w-smart-tv-home>header .f2w-action-cluster #staff-control-n
 }
 body.f2w-main-page.f2w-smart-tv-home>header :is(input,button,a,[tabindex]):focus-visible{
  outline:3px solid var(--accent,#e50914)!important;outline-offset:3px!important
+}
+</style>
+<style id="f2w-home-performance-v1">
+/* Keep long home-page sections out of active layout/paint work until near view. */
+body.f2w-home-page :is(
+  #recently-viewed-section,
+  #staff-curated-section,
+  .home-extra > section,
+  .v17-about-flix2watch,
+  .site-footer,
+  #f2w-hidden-gems
+) {
+  content-visibility:auto;
+  contain-intrinsic-size:auto 420px;
+}
+body.f2w-home-page #recently-viewed-section {contain-intrinsic-size:auto 320px}
+body.f2w-home-page .staff-curated-section {contain-intrinsic-size:auto 460px}
+body.f2w-home-page .v17-about-flix2watch {contain-intrinsic-size:auto 220px}
+body.f2w-home-page .site-footer {contain-intrinsic-size:auto 250px}
+body.f2w-home-page #f2w-hidden-gems {contain-intrinsic-size:auto 380px}
+
+/* Poster surfaces are already opaque; backdrop blur needlessly repaints artwork
+   behind every card while the grid moves. */
+body.f2w-home-page :is(
+  .movie-card,
+  .media-badge,
+  .mini-media-card,
+  .f2w-ultra-card,
+  .staff-collection-card,
+  .recent-card
+) {
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body.f2w-home-page .movie-card {
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+body.f2w-home-page .movie-card:hover {
+  transform:translate3d(0,-3px,0)!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.32)!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body.f2w-home-page .movie-card {transition:none!important}
+  body.f2w-home-page .movie-card:hover {transform:none!important}
 }
 </style>
 </body>
