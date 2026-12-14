@@ -225,7 +225,6 @@
     const guideObserver=new MutationObserver(()=>{
       if(guideReady())refreshGuideStatus();
     });
-    document.getElementById('season-select')?.addEventListener('focus',()=>{}, {once:true});
     const seasonNode=document.getElementById('season-select');
     const episodeNode=document.getElementById('episode-select');
     if(seasonNode)guideObserver.observe(seasonNode,{childList:true});

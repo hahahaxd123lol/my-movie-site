@@ -6495,7 +6495,7 @@ if(currentUser){
     const API_KEY = '925c48dd6e24fd5e975fe224238bbb45';
 
   /* ================= WATCH AUTH GATE V8 ================= */
-  let watchPlaybackUnlocked=false;
+  let watchPlaybackUnlocked=true;
 
   function openPlaybackAccount(mode='login'){
     const target=mode==='signup'?'signup':'login';
@@ -6564,6 +6564,9 @@ if(currentUser){
     }
   }
 
+  // Public playback is unlocked immediately; Auth only personalises the experience.
+  setWatchPlaybackAccess(true);
+
   function syncWatchPlaybackAccess({reloadPlayer=false}={}){
     // No Auth lookup is needed to decide whether a visitor may watch.
     setWatchPlaybackAccess(true);
@@ -6586,14 +6589,16 @@ if(currentUser){
     setTimeout(()=>syncWatchPlaybackAccess({reloadPlayer:true}),0);
   });
 
-  chatSupabase.auth.onAuthStateChange((_event,session)=>{
-    const allowed=Boolean(session?.user);
-    setWatchPlaybackAccess(allowed);
-
-    if(allowed&&mediaId){
-      setTimeout(()=>loadPlayer(),80);
-    }
-  });
+  try{
+    const watchAuthClient=window.chatSupabase||window.f2wSupabase||window.supabaseClient;
+    watchAuthClient?.auth?.onAuthStateChange?.((_event,session)=>{
+      // Signing out must never relock the public player.
+      setWatchPlaybackAccess(true);
+      if(session?.user&&mediaId)setTimeout(()=>loadPlayer(),80);
+    });
+  }catch(error){
+    console.warn('Optional watch-page account listener unavailable:',error);
+  }
 
     const urlParams = new URLSearchParams(window.location.search);
     const mediaId = urlParams.get('id');

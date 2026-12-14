@@ -2704,7 +2704,7 @@ window.f2wOpenGuestDmAuthV98=function(mode){
 (()=>{
   'use strict';
   const STYLE_ID='f2w-header-stability-v224';
-  const CSS=String.raw\`
+  const CSS=String.raw`
     @media(min-width:1181px){
       body.f2w-main-page>header>.header-tools{
         display:grid!important;
@@ -2890,7 +2890,7 @@ window.f2wOpenGuestDmAuthV98=function(mode){
         font-size:9px!important;
       }
     }
-  \`;
+  `;
   function install(){
     let style=document.getElementById(STYLE_ID);
     if(!style){style=document.createElement('style');style.id=STYLE_ID;}
