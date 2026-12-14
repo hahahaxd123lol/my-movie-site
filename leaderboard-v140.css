@@ -40,3 +40,111 @@
 .lb140-filter input::placeholder{color:#627b93}
 @media(max-width:760px){.rank-row .user-copy .role{font-size:8px}.rank-row .user img{width:44px;height:44px}.rank-row .user-copy strong{font-size:13px}.rank-row .user-copy small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.lb140-stat,.lb140-xp-rule,.podium-card,.rank-row{transition:none}}
+
+
+/* v142: premium Flix2Watch red/graphite leaderboard finish. */
+:root{
+  --lb140-panel:rgba(15,16,21,.96);
+  --lb140-line:#2a2d35;
+  --lb140-soft:#111319;
+  --lb140-muted:#a0a7b2;
+  --lb140-text:#f7f8fa;
+}
+.lb140-hero{
+  border-color:rgba(229,9,20,.34)!important;
+  background:
+    radial-gradient(ellipse 48% 120% at 92% 0%,rgba(229,9,20,.16),transparent 72%),
+    linear-gradient(125deg,#111217 0%,#090a0e 58%,#171014 100%)!important;
+  box-shadow:0 24px 72px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.lb140-hero:before{background:#e50914!important;opacity:.09!important}
+.lb140-kicker{color:#ff6670!important}
+.lb140-live{
+  border-color:rgba(255,75,88,.32)!important;
+  background:rgba(107,13,24,.22)!important;color:#ffb5bb!important;
+}
+.lb140-xp-rule{
+  border-color:rgba(255,255,255,.085)!important;
+  background:linear-gradient(145deg,rgba(27,28,34,.84),rgba(12,13,17,.94))!important;
+}
+.lb140-xp-rule span{color:#969eaa!important}
+.lb140-stat{
+  border-color:rgba(255,255,255,.09)!important;
+  background:linear-gradient(150deg,rgba(24,25,31,.96),rgba(11,12,16,.97))!important;
+}
+.lb140-stat span,.lb140-stat em{color:#9aa1ac!important}
+.lb140-toolbar{
+  border-color:rgba(255,255,255,.11)!important;
+  background:rgba(14,15,20,.95)!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.25)!important;
+}
+.lb140-tab{color:#a9afb9!important}
+.lb140-tab:hover{background:rgba(255,255,255,.07)!important;color:#fff!important}
+.lb140-tab.active{
+  background:linear-gradient(135deg,#a90e1b,#e50914)!important;
+  color:#fff!important;box-shadow:0 8px 24px rgba(229,9,20,.22)!important;
+}
+.lb140-filter input{
+  border-color:#343740!important;background:#0b0c11!important;
+}
+.lb140-filter input:focus{
+  border-color:#e13b47!important;box-shadow:0 0 0 3px rgba(229,9,20,.13)!important;
+}
+.rank-row{
+  border-color:rgba(255,255,255,.09)!important;
+  background:linear-gradient(100deg,#14151a,#0d0e13)!important;
+  box-shadow:0 9px 26px rgba(0,0,0,.18)!important;
+}
+.rank-row:hover{
+  border-color:rgba(229,9,20,.34)!important;
+  background:linear-gradient(100deg,#19151a,#101116)!important;
+}
+.rank-row.is-me{
+  border-color:rgba(229,9,20,.56)!important;
+  background:linear-gradient(100deg,rgba(130,15,27,.22),#101116)!important;
+  box-shadow:0 0 0 1px rgba(229,9,20,.1) inset,0 10px 28px rgba(0,0,0,.2)!important;
+}
+.rank-row.is-top10:before{background:linear-gradient(180deg,#ff7c84,#e50914)!important}
+.metric.is-focus{
+  border-color:rgba(229,9,20,.24)!important;
+  background:rgba(229,9,20,.075)!important;
+}
+.metric.is-focus span{color:#ff9aa1!important}
+.row-score{background:rgba(255,255,255,.045)!important;color:#fff!important}
+.lb140-empty-filter{
+  border-color:rgba(229,9,20,.24)!important;background:rgba(229,9,20,.035)!important;
+}
+.lb140-refresh-meta button{
+  border-color:rgba(229,9,20,.42)!important;
+  background:rgba(229,9,20,.1)!important;
+}
+.lb140-refresh-meta button:hover{
+  border-color:#f0525d!important;background:rgba(229,9,20,.2)!important;color:#fff!important;
+}
+.lb140-refresh-meta button:disabled{opacity:.55!important}
+@media(max-width:1100px){
+  .lb140-toolbar{flex-wrap:wrap!important}
+  .lb140-tabs{width:100%!important;flex:1 1 100%!important}
+  .lb140-toolbar-right{
+    display:flex!important;width:100%!important;flex:1 1 100%!important;
+    justify-content:space-between!important;
+  }
+  .lb140-filter{flex:1 1 auto!important;min-width:0!important}
+  .lb140-filter input{width:100%!important}
+}
+@media(max-width:760px){
+  .lb140-toolbar{display:block!important}
+  .lb140-toolbar-right{
+    display:flex!important;width:100%!important;margin-top:8px!important;
+    gap:8px!important;
+  }
+  .lb140-filter{width:100%!important;min-width:0!important}
+  .lb140-filter input{width:100%!important;height:42px!important}
+  .lb140-toolbar-right .status-note{display:none!important}
+  .lb140-refresh-meta{flex-wrap:wrap!important}
+  .lb140-refresh-meta button{height:34px!important;padding:0 10px!important;font-size:11px!important}
+}
+@media(max-width:420px){
+  .lb140-refresh-meta{gap:7px!important;font-size:10px!important}
+  .lb140-refresh-meta button{height:32px!important;padding:0 9px!important}
+}

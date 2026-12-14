@@ -4203,7 +4203,7 @@ body.f2w-cinema-v125 #f2w-dim-lights-v117{
 </script>
 
 
-  <script src="/watch-upgrade-v1.js?v=224"></script>
+  <script src="/watch-upgrade-v1.js?v=225-share"></script>
 
 <script id="f2w-christmas-boot-v1">try{document.documentElement.classList.add('f2w-christmas-on')}catch(e){}</script>
 <link rel="stylesheet" href="/f2w-christmas-v1.css?v=20261214">
@@ -4531,6 +4531,10 @@ body.f2w-cinema-v125 #f2w-dim-lights-v117{
           <button class="fallback-trigger-btn" onclick="tryNextServer()" style="height:42px!important;min-height:42px!important;padding:0 18px!important;border-radius:9px!important;font-size:.86rem!important;font-weight:800!important;line-height:1!important;gap:9px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important">
             <i class="fa-solid fa-rotate"></i> Try Next Source
           </button>
+          <button class="fallback-trigger-btn" id="f2w-watch-share-btn-v1" type="button" onclick="f2wCopyWatchLinkV1()" aria-label="Copy link to this title" style="height:42px!important;min-height:42px!important;padding:0 18px!important;border-radius:9px!important;font-size:.86rem!important;font-weight:800!important;line-height:1!important;gap:9px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important">
+            <i class="fa-solid fa-link"></i> Copy Link
+          </button>
+          <span id="f2w-watch-share-status-v1" class="f2w-watch-share-status-v1" role="status" aria-live="polite"></span>
         </div>
       </div>
       <div class="player-container" id="flix-player-container">
@@ -10932,7 +10936,7 @@ body.f2w-watch-page #account-modal .account-card {
 
 <script src="/f2w-continue-watching-v1.js?v=egress-20261019" defer></script>
 <script src="/watched-episodes-v1.js?v=6" defer></script>
-  <link rel="stylesheet" href="/watch-upgrade-v1.css?v=224">
+  <link rel="stylesheet" href="/watch-upgrade-v1.css?v=225-share">
 <!-- Next-episode prompt disabled; keep continue-watching tracking enabled. -->
 </body>
 </html>

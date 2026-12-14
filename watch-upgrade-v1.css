@@ -386,3 +386,17 @@ body.f2w-watch-modern select:focus-visible{
     transition:none!important;
   }
 }
+
+
+/* Share-link feedback stays in its own row and never crowds player controls. */
+body.f2w-watch-modern .f2w-watch-share-status-v1{
+  display:none!important;flex:1 0 100%!important;min-width:0!important;
+  color:#9ee6b6!important;font:650 11px/1.35 Inter,system-ui,sans-serif!important;
+  text-align:right!important;
+}
+body.f2w-watch-modern .f2w-watch-share-status-v1.is-visible{display:block!important}
+@media(max-width:760px){
+  body.f2w-watch-modern .f2w-watch-share-status-v1{
+    grid-column:1/-1!important;text-align:left!important;padding:2px 3px!important;
+  }
+}

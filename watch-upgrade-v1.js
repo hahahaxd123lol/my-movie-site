@@ -238,4 +238,52 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
   else boot();
+
+  // Copy the current title URL without interrupting playback or changing the selected source.
+  window.f2wCopyWatchLinkV1=async function(){
+    const button=document.getElementById('f2w-watch-share-btn-v1');
+    const status=document.getElementById('f2w-watch-share-status-v1');
+    const original=button?.innerHTML||'<i class="fa-solid fa-link"></i> Copy Link';
+    let copied=false;
+    if(button)button.disabled=true;
+    try{
+      if(window.isSecureContext&&navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+        try{await navigator.clipboard.writeText(location.href);copied=true}catch{}
+      }
+      if(!copied){
+        let field=null;
+        try{
+          field=document.createElement('textarea');
+          field.value=location.href;
+          field.setAttribute('readonly','');
+          field.setAttribute('aria-hidden','true');
+          field.style.position='fixed';
+          field.style.left='-9999px';
+          field.style.top='0';
+          field.style.opacity='0';
+          document.body.appendChild(field);
+          field.select();
+          copied=Boolean(document.execCommand('copy'));
+        }catch{}
+        finally{field?.remove()}
+      }
+      if(button)button.innerHTML=copied
+        ?'<i class="fa-solid fa-check"></i> Copied'
+        :'<i class="fa-solid fa-link"></i> Copy Link';
+      if(status){
+        status.textContent=copied?'Link copied. Share this title with a friend.':'This browser could not copy the link.';
+        status.classList.add('is-visible');
+      }
+      window.setTimeout(()=>{
+        if(button){button.innerHTML=original;button.disabled=false}
+        if(status){status.classList.remove('is-visible');status.textContent=''}
+      },2200);
+      return copied;
+    }catch(error){
+      if(button){button.innerHTML=original;button.disabled=false}
+      if(status){status.textContent='This browser could not copy the link.';status.classList.add('is-visible')}
+      console.warn('Flix2Watch share-link copy failed:',error);
+      return false;
+    }
+  };
 })();
