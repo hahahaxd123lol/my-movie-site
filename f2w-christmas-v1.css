@@ -616,10 +616,7 @@ html.f2w-christmas-on .glass-chip{color:#e8d6bd!important}
     radial-gradient(circle at 96% 63%,rgba(255,255,255,.25) 0 1px,transparent 2px);
   background-size:83px 73px,117px 93px,101px 89px,139px 109px!important;
 }
-.f2w-holiday-premiere::after{
-  content:""!important;position:absolute!important;left:0!important;right:0!important;top:0!important;height:3px!important;
-  background:linear-gradient(90deg,#7b1c34,#dc304b 32%,#e8c77e 56%,#dc304b 76%,#7b1c34)!important;
-}
+/* Decorative red top strip removed: countdown panel stays clean. */
 .f2w-holiday-copy{position:relative!important;z-index:2!important;min-width:0!important}
 .f2w-holiday-eyebrow{
   display:inline-flex!important;align-items:center!important;gap:10px!important;margin-bottom:14px!important;color:#e8c77e!important;
@@ -796,11 +793,13 @@ body.f2w-christmas-catalog-on .movie-grid{
   }
 }
 
-/* v2.1: balanced spacing around the Christmas panel; remove the decorative red strip. */
+/* v2.2: match the upper gap to the existing 34px lower gap. */
 html.f2w-christmas-on .f2w-holiday-premiere{
-  margin:14px auto!important;
+  margin:34px auto!important;
 }
-html.f2w-christmas-on .f2w-holiday-premiere::after{
-  content:none!important;
-  display:none!important;
+/* Keep the same balanced breathing room on smaller screens. */
+@media(max-width:760px){
+  html.f2w-christmas-on .f2w-holiday-premiere{
+    margin:25px auto!important;
+  }
 }
