@@ -4,7 +4,6 @@
   window.__f2wChristmasSeasonV1=true;
   document.documentElement.classList.add('f2w-christmas-on');
 
-  const reduced=(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch{return false}})();
   const $=(selector,root=document)=>root.querySelector(selector);
   const $$=(selector,root=document)=>Array.from(root.querySelectorAll(selector));
 
@@ -53,12 +52,14 @@
     if(!hatTarget||!hatNode||!hatTarget.isConnected)return;
     const rect=hatTarget.getBoundingClientRect();
     if(rect.width<20||rect.height<12||rect.bottom<0||rect.top>innerHeight){hatNode.style.display='none';return}
-    const width=Math.max(45,Math.min(64,rect.width*.42));
+    const width=Math.max(32,Math.min(42,rect.width*.31));
+    const height=width*.82;
     hatNode.style.display='block';
     hatNode.style.width=width+'px';
-    hatNode.style.height=(width*.82)+'px';
-    hatNode.style.left=(rect.left+Math.min(12,rect.width*.08))+'px';
-    hatNode.style.top=Math.max(0,rect.top-width*.43)+'px';
+    hatNode.style.height=height+'px';
+    // Keep the hat at the upper-right edge so it never obscures the "Flix" wordmark.
+    hatNode.style.left=(rect.left+Math.max(0,rect.width-width-8))+'px';
+    hatNode.style.top=Math.max(0,rect.top-height+1)+'px';
   }
   function bindHat(){
     const next=findLogo();
@@ -92,8 +93,8 @@
     return {
       x:Math.random()*width,
       y:initial?Math.random()*height:-8-Math.random()*24,
-      r:.55+depth*2.25,
-      vy:.32+depth*1.08,
+      r:.7+depth*2.25,
+      vy:.62+depth*1.4,
       vx:-.22+Math.random()*.44,
       alpha:.22+depth*.56,
       phase:Math.random()*Math.PI*2,
@@ -108,7 +109,7 @@
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     canvas.style.width=width+'px';canvas.style.height=height+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=Math.max(44,Math.min(118,Math.round(width*height/19000)));
+    const count=Math.max(60,Math.min(150,Math.round(width*height/16000)));
     particles=Array.from({length:count},()=>makeParticle(true));
     drawSnow();
   }
@@ -170,11 +171,11 @@
     ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
     if(!ctx){canvas.remove();canvas=null;return}
     resizeSnow();
-    if(!reduced)raf=requestAnimationFrame(animateSnow);
+    raf=requestAnimationFrame(animateSnow);
   }
   function snowVisibility(){
     if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;lastFrame=0}
-    else if(!reduced&&ctx&&!raf)raf=requestAnimationFrame(animateSnow);
+    else if(ctx&&!raf)raf=requestAnimationFrame(animateSnow);
   }
 
   const capSelector=[
