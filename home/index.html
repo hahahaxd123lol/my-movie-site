@@ -3152,6 +3152,7 @@ body.f2w-smart-tv-home :is(input,button,a,[tabindex]):focus-visible{
 
 <main>
     <div class="filter-tabs">
+      <button class="tab-btn" id="f2w-christmas-filter-tab" type="button" onclick="f2wLoadChristmasCatalogV1(1,true)">🎄 Christmas</button>
       <button class="tab-btn active" onclick="switchCategory('trending',this)">Trending Today</button>
       <button class="tab-btn" onclick="switchCategory('movie',this)">Movies</button>
       <button class="tab-btn" onclick="switchCategory('tv',this)">TV Series</button>
@@ -3163,7 +3164,7 @@ body.f2w-smart-tv-home :is(input,button,a,[tabindex]):focus-visible{
       <button class="tab-btn" onclick="switchGenre(16,this)">Animation</button>
       <button class="tab-btn" onclick="switchGenre(99,this)">Documentary</button>
     </div>
-    <div class="section-header"><h2 id="section-title">Trending Today</h2></div>
+    <div class="section-header"><h2 id="section-title">Trending Today</h2><span id="f2w-christmas-sort-note" hidden>CHRISTMAS FILMS <i class="fa-solid fa-star" aria-hidden="true"></i> POPULARITY ORDER</span></div>
     
     <div class="genre-sort-row" id="genre-sort-row" style="display:none">
       <label class="genre-sort-label" for="genre-sort-select">
@@ -5221,7 +5222,9 @@ if(currentUser){
       button.disabled=disabled;
       button.innerHTML=label;
       if(!active&&!disabled)button.onclick=()=>{
-        if(catalogMode==='search'&&catalogQuery){
+        if(catalogMode==='christmas'){
+          f2wLoadChristmasCatalogV1(page,true);
+        }else if(catalogMode==='search'&&catalogQuery){
           f2wLoadMovieSearchV109(catalogQuery,page);
           requestAnimationFrame(()=>scrollCatalogToTop('auto'));
         }else if(catalogMode==='movie'||catalogMode==='tv'){
@@ -5309,6 +5312,126 @@ if(currentUser){
     }
   }
 
+  /* Seasonal Christmas catalogue: TMDB Christmas keyword plus a strict film-ID allowlist. */
+  const F2W_CHRISTMAS_HOME_END_AT = Date.UTC(2027,0,2,0,0,0);
+  const F2W_CHRISTMAS_HOME_ENABLED = Date.now() < F2W_CHRISTMAS_HOME_END_AT;
+  const F2W_CHRISTMAS_KEYWORD_ID = 207317;
+  const F2W_CHRISTMAS_CACHE_KEY = 'f2w_christmas_catalog_v1_20261214';
+  const F2W_CHRISTMAS_CACHE_TTL = 8 * 60 * 60 * 1000;
+  const F2W_CHRISTMAS_MOVIE_IDS = new Set([
+    771,772,9714,10719,5255,10557,5825,8871,360920,508,1581,9479,850,
+    51052,537996,10437,9279,9647,10147,927,1585,11881,12180,9043,
+    274167,287903,899112,527435,625568,520172,632856,645886,17979,9408
+  ]);
+  let f2wChristmasMoviesMemoryV1=null;
+  if(!F2W_CHRISTMAS_HOME_ENABLED){
+    document.getElementById('f2w-christmas-filter-tab')?.remove();
+  }
+
+  function f2wReadChristmasMoviesCacheV1(){
+    if(f2wChristmasMoviesMemoryV1?.length)return f2wChristmasMoviesMemoryV1;
+    try{
+      const cached=JSON.parse(localStorage.getItem(F2W_CHRISTMAS_CACHE_KEY)||'null');
+      if(cached?.ts && Date.now()-cached.ts<F2W_CHRISTMAS_CACHE_TTL &&
+         Array.isArray(cached.results) && cached.results.length){
+        f2wChristmasMoviesMemoryV1=cached.results;
+        return f2wChristmasMoviesMemoryV1;
+      }
+    }catch{}
+    return null;
+  }
+
+  async function f2wGetChristmasMoviesV1(){
+    const cached=f2wReadChristmasMoviesCacheV1();
+    if(cached)return cached;
+    const pages=[1,2,3,4,5];
+    const requests=await Promise.allSettled(pages.map(async page=>{
+      const url='https://api.themoviedb.org/3/discover/movie?api_key='+API_KEY+
+        '&with_keywords='+F2W_CHRISTMAS_KEYWORD_ID+
+        '&language=en-US&sort_by=popularity.desc&include_adult=false&include_video=false&page='+page;
+      const result=await f2wFetchJsonV101(url,7000);
+      if(!result.response?.ok || !Array.isArray(result.data?.results)){
+        throw new Error(result.data?.status_message||'Christmas catalogue request failed.');
+      }
+      return result.data.results;
+    }));
+    const found=new Map();
+    requests.forEach(result=>{
+      if(result.status!=='fulfilled')return;
+      result.value.forEach(item=>{
+        const id=Number(item?.id);
+        if(!F2W_CHRISTMAS_MOVIE_IDS.has(id)||!item.poster_path||item.adult)return;
+        if(f2wIsCopyrightBlockedMovie(item,'movie'))return;
+        if(!found.has(id))found.set(id,{...item,media_type:'movie'});
+      });
+    });
+    const movies=[...found.values()].sort((a,b)=>
+      (Number(b.popularity)||0)-(Number(a.popularity)||0)
+    );
+    if(!movies.length)throw new Error('No verified Christmas titles were returned by TMDB.');
+    f2wChristmasMoviesMemoryV1=movies;
+    try{localStorage.setItem(F2W_CHRISTMAS_CACHE_KEY,JSON.stringify({ts:Date.now(),results:movies}))}catch{}
+    return movies;
+  }
+
+  function f2wLeaveChristmasModeV1(){
+    const wasActive=window.__f2wChristmasHomeActive===true;
+    window.__f2wChristmasHomeActive=false;
+    document.body?.classList.remove('f2w-christmas-catalog-on');
+    const note=document.getElementById('f2w-christmas-sort-note');
+    if(note)note.hidden=true;
+    if(wasActive)window.dispatchEvent(new Event('f2wChristmasModeEnded'));
+  }
+
+  async function f2wLoadChristmasCatalogV1(page=1,scrollToGrid=false){
+    if(!F2W_CHRISTMAS_HOME_ENABLED)return;
+    const requestId=++catalogRequestGeneration;
+    const targetPage=Math.max(1,Number(page)||1);
+    window.__f2wChristmasHomeActive=true;
+    currentMode='christmas';catalogMode='christmas';catalogGenreId=null;catalogQuery='';
+    catalogLoading=true;catalogPage=targetPage;
+    document.body.classList.add('f2w-christmas-catalog-on');
+    setGenreSortVisibility(false);
+    document.querySelectorAll('.tab-btn').forEach(button=>button.classList.remove('active'));
+    document.getElementById('f2w-christmas-filter-tab')?.classList.add('active');
+    const title=document.getElementById('section-title');
+    if(title)title.textContent='Christmas Movies';
+    const note=document.getElementById('f2w-christmas-sort-note');
+    if(note)note.hidden=false;
+    const heroTitle=document.getElementById('hero-title');
+    const heroMeta=document.getElementById('hero-meta');
+    const heroOverview=document.getElementById('hero-overview');
+    if(heroTitle)heroTitle.textContent='Christmas Movie Night';
+    if(heroMeta)heroMeta.innerHTML='<span>HOLIDAY COLLECTION</span><span aria-hidden="true">•</span><span>POPULARITY RANKED</span>';
+    if(heroOverview)heroOverview.textContent='A hand-picked collection of Christmas favourites, ranked by TMDB popularity.';
+    grid.innerHTML='<p style="color:var(--text-muted);grid-column:1/-1;text-align:center;padding:42px;">Loading Christmas movies…</p>';
+    if(scrollToGrid)scrollCatalogToTop('smooth');
+    try{
+      const movies=await f2wGetChristmasMoviesV1();
+      if(requestId!==catalogRequestGeneration)return;
+      catalogTotalPages=Math.max(1,Math.ceil(movies.length/CATALOG_PAGE_SIZE));
+      catalogPage=Math.min(targetPage,catalogTotalPages);
+      const visible=movies.slice((catalogPage-1)*CATALOG_PAGE_SIZE,catalogPage*CATALOG_PAGE_SIZE);
+      if(!visible.length)throw new Error('No Christmas movies are available on this page.');
+      displayMedia(visible,false);
+      renderCatalogPagination();
+      window.__f2wChristmasHeroSlides=movies.slice(0,5).map(item=>({...item,media_type:'movie'}));
+      window.dispatchEvent(new Event('f2wChristmasMoviesReady'));
+      const url=new URL(window.location.href);
+      url.pathname='/home/';
+      url.searchParams.delete('search');url.searchParams.delete('genre');url.searchParams.delete('sort');url.searchParams.delete('tab');
+      url.searchParams.set('christmas','1');
+      if(catalogPage>1)url.searchParams.set('page',String(catalogPage));else url.searchParams.delete('page');
+      history.replaceState({f2wChristmasCatalogV1:true},'',url);
+    }catch(error){
+      if(requestId!==catalogRequestGeneration)return;
+      console.error('Christmas catalogue failed:',error);
+      grid.innerHTML='<p style="color:#f4c6ce;grid-column:1/-1;text-align:center;padding:42px;">Christmas movies could not be loaded right now. Please refresh to try again.</p>';
+      document.getElementById('catalog-pagination').innerHTML='';
+    }finally{if(requestId===catalogRequestGeneration)catalogLoading=false}
+  }
+  window.f2wLoadChristmasCatalogV1=f2wLoadChristmasCatalogV1;
+
   async function f2wLoadInitialTrendingV102(){
     if(window.__f2wInitialTrendingV102)return;
     window.__f2wInitialTrendingV102=true;
@@ -5319,6 +5442,11 @@ if(currentUser){
     const target=document.getElementById('movie-grid');
     if(!target)return;
 
+    if(F2W_CHRISTMAS_HOME_ENABLED){
+      f2wLoadChristmasCatalogV1(Math.max(1,Number(params.get('page'))||1),false);
+      return;
+    }
+    params.delete('christmas');
     catalogMode='trending';
     catalogGenreId=null;
     catalogQuery='';
@@ -5636,6 +5764,7 @@ if(currentUser){
   async function f2wLoadHomeCategoryV125(category,page=1){
     const requestId=++catalogRequestGeneration;
     const mode=category==='movie'?'movie':category==='tv'?'tv':'trending';
+    f2wLeaveChristmasModeV1();
     currentMode=mode;catalogMode=mode;catalogGenreId=null;catalogQuery='';catalogPage=Math.max(1,Number(page)||1);
     const labels={trending:'Trending Today',movie:'Trending Movies',tv:'Trending TV Series'};
     document.getElementById('section-title').textContent=labels[mode];
@@ -5659,7 +5788,7 @@ if(currentUser){
       catalogTotalPages=Math.min(500,Math.max(1,Number(data.total_pages)||1));
       renderCatalogPagination();
       const url=new URL(location.href);
-      url.searchParams.delete('genre');url.searchParams.delete('search');
+      url.searchParams.delete('genre');url.searchParams.delete('search');url.searchParams.delete('christmas');
       if(mode==='trending')url.searchParams.delete('tab');else url.searchParams.set('tab',mode);
       if(catalogPage>1)url.searchParams.set('page',String(catalogPage));else url.searchParams.delete('page');
       history.replaceState(null,'',url);
@@ -5672,12 +5801,19 @@ if(currentUser){
   window.f2wLoadHomeCategoryV200=f2wLoadHomeCategoryV125;
 
   function switchCategory(category,btn){
+    f2wLeaveChristmasModeV1();
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
     if(btn)btn.classList.add('active');
     setGenreSortVisibility(false);
     if(category==='trending'){
-      window.__f2wInitialTrendingV102=false;
-      f2wLoadInitialTrendingV102();
+      currentMode='trending';catalogMode='trending';catalogGenreId=null;catalogQuery='';catalogPage=1;
+      window.__f2wInitialTrendingV102=true;
+      const title=document.getElementById('section-title');
+      if(title)title.textContent='Trending Today';
+      const url=new URL(location.href);
+      url.searchParams.delete('christmas');url.searchParams.delete('tab');url.searchParams.delete('page');
+      history.replaceState(null,'',url);
+      loadCatalogPage(1,false);
     }else{
       f2wLoadHomeCategoryV125(category,1);
     }
@@ -5734,6 +5870,7 @@ if(currentUser){
   };
 
   async function f2wOpenGenreV91(id,page=1,scrollToGrid=false){
+    f2wLeaveChristmasModeV1();
     id=Number(id);
     if(!genreNames[id])return false;
 
@@ -5766,6 +5903,7 @@ if(currentUser){
     url.pathname='/home/';
     url.searchParams.delete('search');
     url.searchParams.delete('tab');
+    url.searchParams.delete('christmas');
     url.searchParams.set('genre',String(id));
     url.searchParams.set('page',String(catalogPage));
     history.replaceState({f2wGenreV91:true},'',url.pathname+'?'+url.searchParams.toString());
@@ -5789,6 +5927,7 @@ if(currentUser){
   }
 
   async function f2wLoadMovieSearchV109(query,page=1){
+    f2wLeaveChristmasModeV1();
     query=String(query||'').trim();
     const targetPage=Math.max(1,Number(page)||1);
     if(!query)return;
@@ -5858,6 +5997,7 @@ if(currentUser){
       else url.searchParams.delete('page');
       url.searchParams.delete('genre');
       url.searchParams.delete('tab');
+      url.searchParams.delete('christmas');
       history.replaceState({f2wMovieSearchV109:true},'',url.pathname+'?'+url.searchParams.toString());
 
       // Cache the successful raw TMDB response for repeated searches.
@@ -5898,6 +6038,10 @@ if(currentUser){
     query=String(query||'').trim();
 
     if(!query){
+      if(F2W_CHRISTMAS_HOME_ENABLED){
+        f2wLoadChristmasCatalogV1(1,false);
+        return;
+      }
       catalogMode='trending';
       catalogGenreId=null;
       setGenreSortVisibility(false);
@@ -8288,6 +8432,7 @@ body.f2w-auth-v67-open {
   }
 
   async function refreshTrending({initial=false}={}){
+    if(window.__f2wChristmasHomeActive)return;
     const seq=++loadSeq;
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),6500);
@@ -8363,11 +8508,24 @@ body.f2w-auth-v67-open {
     render(0);
   };
 
+  window.addEventListener('f2wChristmasMoviesReady',()=>{
+    const holidayItems=Array.isArray(window.__f2wChristmasHeroSlides)?window.__f2wChristmasHeroSlides:[];
+    if(!holidayItems.length)return;
+    slides=holidayItems.slice(0,5).map(item=>({...item,media_type:'movie'}));
+    index=0;rebuildDots();render(0);
+    window.v19FeaturedReady=true;lastRefresh=Date.now();scheduleRotate();
+  });
+  window.addEventListener('f2wChristmasModeEnded',()=>{
+    if(window.__f2wChristmasHomeActive)return;
+    refreshTrending({initial:true}).finally(scheduleRefresh);
+  });
+
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){
       clearTimeout(rotateTimer);
       return;
     }
+    if(window.__f2wChristmasHomeActive){scheduleRotate();return;}
     // Coming back to the tab never "catches up" missed slides. It simply waits
     // a fresh five seconds, so there are no rapid skips.
     scheduleRotate();
@@ -8375,6 +8533,15 @@ body.f2w-auth-v67-open {
   });
 
   const start=async()=>{
+    if(window.__f2wChristmasHomeActive){
+      const holidayItems=Array.isArray(window.__f2wChristmasHeroSlides)?window.__f2wChristmasHeroSlides:[];
+      if(holidayItems.length){
+        slides=holidayItems.slice(0,5).map(item=>({...item,media_type:'movie'}));
+        index=0;rebuildDots();render(0);
+        window.v19FeaturedReady=true;lastRefresh=Date.now();scheduleRotate();
+      }
+      return;
+    }
     try{const cache=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(cache?.slides?.length){slides=cache.slides.slice(0,5);index=0;rebuildDots();render(0);scheduleRotate()}}catch{}
     refreshTrending({initial:!slides.length}).finally(scheduleRefresh);
   };
