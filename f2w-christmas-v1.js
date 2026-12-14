@@ -124,19 +124,6 @@
     if(!document.body)return;
     addAtmosphere();addGarland();bindHat();makeSnow();installDecorations();
     window.addEventListener('resize',scheduleHatPosition,{passive:true});
-    let scrollIdleTimer=0;
-    let scrolling=false;
-    window.addEventListener('scroll',()=>{
-      if(!scrolling){
-        scrolling=true;
-        document.documentElement.classList.add('f2w-scroll-active');
-      }
-      clearTimeout(scrollIdleTimer);
-      scrollIdleTimer=setTimeout(()=>{
-        scrolling=false;
-        document.documentElement.classList.remove('f2w-scroll-active');
-      },180);
-    },{passive:true});
     if(!window.__f2wChristmasLogoObserverV2){
       const observer=new MutationObserver(()=>{
         addGarland();if(!hatTarget?.isConnected)bindHat();

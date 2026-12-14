@@ -46,17 +46,12 @@ html.f2w-transition-leaving body{
 /* v137 — keep long catalog pages cheaper to paint while scrolling */
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
 @supports (content-visibility:auto){
-  .movie-card,
-  .movie-grid>.movie-card,
-  .recent-section .movie-card,
-  .recent-strip>.movie-card,
   .media-card,
   .poster-card,
   .catalog-card,
-  .movie-row>.movie-card,
   .tv-card{
-    content-visibility:auto;
-    contain-intrinsic-size:auto 360px;
+    content-visibility:visible;
+    contain-intrinsic-size:auto;
   }
 }
 .recent-strip,

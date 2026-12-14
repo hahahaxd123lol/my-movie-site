@@ -20,7 +20,7 @@ html.f2w-christmas-on body {
     radial-gradient(ellipse 46% 34% at 0% 24%,rgba(112,31,54,.17),transparent 72%),
     radial-gradient(ellipse 44% 34% at 100% 66%,rgba(30,91,82,.14),transparent 72%),
     linear-gradient(180deg,#081723 0%,#07111b 54%,#060d15 100%)!important;
-  background-attachment:fixed!important;
+  background-attachment:scroll!important;
   color:#edf4f8!important;
 }
 html.f2w-christmas-on body::selection {background:rgba(216,75,90,.8)!important;color:#fff!important}
@@ -76,14 +76,14 @@ html.f2w-christmas-on .watch-extra-section,
 html.f2w-christmas-on .f2w-ultra-section,
 html.f2w-christmas-on .media-details-box {
   border-color:rgba(133,189,169,.18)!important;
-  box-shadow:0 16px 42px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  box-shadow:none!important;
 }
 html.f2w-christmas-on .movie-card:hover,
 html.f2w-christmas-on .show-card:hover,
 html.f2w-christmas-on .recent-card:hover,
 html.f2w-christmas-on .f2w-cw-card:hover {
   border-color:rgba(232,196,122,.4)!important;
-  box-shadow:0 18px 48px rgba(0,0,0,.32),0 0 24px rgba(50,137,104,.12)!important;
+  box-shadow:none!important;
 }
 html.f2w-christmas-on .progress-fill,
 html.f2w-christmas-on .progress-bar>i,
@@ -107,7 +107,8 @@ html.f2w-christmas-on select:focus {
   background:
     radial-gradient(ellipse 70% 22% at 50% 0%,rgba(76,154,127,.11),transparent 75%),
     radial-gradient(ellipse 35% 30% at 100% 100%,rgba(139,39,63,.08),transparent 75%);
-  mix-blend-mode:screen!important;
+  mix-blend-mode:normal!important;
+  display:none!important;
 }
 #f2w-christmas-snow-v1 {
   position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
@@ -371,8 +372,6 @@ html.f2w-christmas-on .f2w-xmas-snowcap {opacity:.95!important}
 #f2w-christmas-snow-v2 .f2w-xmas-flake-v2.crystal::after {
   transform:translate(-50%,-50%) rotate(60deg)!important;
 }
-html.f2w-scroll-active #f2w-christmas-snow-v2 {visibility:hidden!important}
-html.f2w-scroll-active #f2w-christmas-santa-hat-v2 {animation-play-state:paused!important}
 @keyframes f2wChristmasFallV2 {
   0% {transform:translate3d(0,-12vh,0) rotate(0deg)}
   100% {transform:translate3d(var(--f2w-drift),118vh,0) rotate(360deg)}

@@ -5108,7 +5108,7 @@ if(currentUser){
 
   /* ================= TMDB ================= */
 
-  const CATALOG_PAGE_SIZE=12;
+  const CATALOG_PAGE_SIZE=30;
   let catalogPage=1;
   let catalogTotalPages=1;
   let catalogMode='trending';
@@ -5508,7 +5508,7 @@ if(currentUser){
   }
 
   function displayMedia(items,append=false){
-    const visibleItems=(Array.isArray(items)?items:[]).filter(item=>!f2wIsCopyrightBlockedMovie(item)).slice(0,CATALOG_PAGE_SIZE);
+    const visibleItems=(Array.isArray(items)?items:[]).filter(item=>!f2wIsCopyrightBlockedMovie(item));
     if(!append)grid.innerHTML='';
 
     if(!visibleItems.length){
@@ -6015,7 +6015,7 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
 
       const items=(Array.isArray(data.results)?data.results:[])
         .filter(item=>item.poster_path&&!f2wIsCopyrightBlockedMovie(item,type))
-        .slice(0,4);
+        .slice(0,6);
 
       container.innerHTML='';
 
@@ -6569,7 +6569,7 @@ window.addEventListener('beforeinstallprompt',event=>{
     try{
       const response=await fetch(url);
       const data=await response.json();
-      const items=(data.results||[]).filter(item=>item.poster_path&&!f2wIsCopyrightBlockedMovie(item)).slice(0,6);
+      const items=(data.results||[]).filter(item=>item.poster_path&&!f2wIsCopyrightBlockedMovie(item)).slice(0,14);
       host.innerHTML=items.map(ultraPosterCard).join('')||'<div class="f2w-empty-loader">Nothing found right now.</div>';
     }catch(error){
       console.warn('Ultra shelf failed',error);
@@ -8707,66 +8707,22 @@ body.f2w-main-page.f2w-smart-tv-home>header :is(input,button,a,[tabindex]):focus
 }
 </style>
 <style id="f2w-home-performance-v1">
-/* Keep long home-page sections out of active layout/paint work until near view. */
-body.f2w-home-page :is(
-  #recently-viewed-section,
-  #staff-curated-section,
-  .home-extra > section,
-  .v17-about-flix2watch,
-  .site-footer,
-  #f2w-hidden-gems
-) {
-  content-visibility:auto;
-  contain-intrinsic-size:auto 420px;
+/* Remove costly page-wide compositing layers while leaving snowfall animated. */
+body.f2w-home-page::before {filter:none!important}
+body.f2w-home-page .site-shell-accent {display:none!important}
+body.f2w-home-page > header, body.f2w-home-page > header *, body.f2w-home-page .tool-btn,
+body.f2w-home-page .media-badge, body.f2w-home-page .f2w-network-pill,
+body.f2w-home-page .f2w-back-top, body.f2w-home-page .site-announcement {
+  -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
 }
-body.f2w-home-page #recently-viewed-section {contain-intrinsic-size:auto 320px}
-body.f2w-home-page .staff-curated-section {contain-intrinsic-size:auto 460px}
-body.f2w-home-page .v17-about-flix2watch {contain-intrinsic-size:auto 220px}
-body.f2w-home-page .site-footer {contain-intrinsic-size:auto 250px}
-body.f2w-home-page #f2w-hidden-gems {contain-intrinsic-size:auto 380px}
-
-/* Poster surfaces are opaque; avoid blur, expensive hover shadows and
-   repeated layout work in a large catalogue. */
-body.f2w-home-page :is(
-  .movie-card,
-  .media-badge,
-  .mini-media-card,
-  .f2w-ultra-card,
-  .staff-collection-card,
-  .recent-card
-) {
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-body.f2w-home-page > header {
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  background:rgba(2,2,4,.97)!important;
+body.f2w-home-page :is(.movie-card,.media-badge,.mini-media-card,.f2w-ultra-card,.staff-collection-card,.recent-card) {
+  -webkit-backdrop-filter:none!important; backdrop-filter:none!important; box-shadow:none!important;
 }
 body.f2w-home-page :is(.movie-card,.mini-media-card,.f2w-ultra-card,.staff-collection-card,.recent-card) {
-  contain:layout paint style;
+  content-visibility:visible!important; contain:none!important; transition:none!important;
 }
-body.f2w-home-page .movie-card {
-  content-visibility:auto;
-  contain-intrinsic-size:auto 430px;
-  transition:none!important;
-}
-body.f2w-home-page .movie-card:hover {
-  transform:none!important;
-  box-shadow:none!important;
-}
-html.f2w-scroll-active body.f2w-home-page * {
-  animation-play-state:paused!important;
-  transition:none!important;
-}
-html.f2w-scroll-active body.f2w-home-page > header {
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-@media(prefers-reduced-motion:reduce) {
-  body.f2w-home-page .movie-card {transition:none!important}
-  body.f2w-home-page .movie-card:hover {transform:none!important}
+body.f2w-home-page :is(.movie-card,.mini-media-card,.f2w-ultra-card,.staff-collection-card,.recent-card):hover {
+  transform:none!important; box-shadow:none!important;
 }
 </style>
 </body>
