@@ -152,7 +152,44 @@ function fixSocial(){
 }
 function forumIcons(){if(!false)return;const svg=(d)=>`<svg class="forum-v159-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;const map=[[/new discussion|start a thread/i,'M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4z'],[/browse titles/i,'M3 5h18v14H3V5zm3 3h4v8H6V8zm8 0h4v8h-4V8z'],[/rankings/i,'M7 3h10v3h4v3c0 3-2 5-5 5h-1v3h3v2H6v-2h3v-3H8c-3 0-5-2-5-5V6h4V3z'],[/my profile/i,'M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0H5z']];document.querySelectorAll('button,a').forEach(el=>{const t=(el.textContent||'').trim();for(const [re,d] of map){if(re.test(t)){el.querySelectorAll('i[class*="fa-"]').forEach(i=>i.remove());if(!el.querySelector('svg.forum-v159-icon'))el.insertAdjacentHTML('afterbegin',svg(d));break}}})}
 async function sync(session){setAuthHeader(session);ensureChatDot();normalizeRed();fixAuthTabs();fixSocial();forumIcons();await Promise.allSettled([bindNotifications(session),bindEnforcement(session),bindViewedProfileRoleRealtime()])}
-async function boot(){const c=db();if(!c?.auth)return;let session=null;try{session=(await timeout(c.auth.getSession(),1800)).data?.session||null}catch{}await sync(session);c.auth.onAuthStateChange?.((_e,s)=>{clearEnforcement();setTimeout(()=>sync(s),0)});const mo=new MutationObserver(m=>{ensureChatDot();normalizeRed();fixAuthTabs();forumIcons()});mo.observe(document.documentElement,{subtree:true,childList:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')c.auth.getSession().then(({data})=>{setAuthHeader(data?.session||null);refreshEnforcement(data?.session||null)})},{passive:true})}
+async function boot(){
+ const c=db();if(!c?.auth)return;
+ // Register the listener before restoring storage so refresh/sign-in events are not missed.
+ c.auth.onAuthStateChange?.((event,session)=>{
+   if(session?.user){
+     clearEnforcement();
+     setTimeout(()=>sync(session),0);
+   }else if(event==='SIGNED_OUT'){
+     clearEnforcement();
+     setTimeout(()=>sync(null),0);
+   }
+ });
+ let session=null,sessionRead=false;
+ try{
+   const {data,error}=await c.auth.getSession();
+   if(error)throw error;
+   session=data?.session||null;
+   sessionRead=true;
+ }catch(error){
+   // A slow Auth/refresh request is not proof that the visitor signed out.
+   // Keep the existing UI/session state and let the auth listener recover it.
+   console.warn('v160 session restore temporarily unavailable; retaining saved account state',error);
+ }
+ if(sessionRead)await sync(session);
+ else {ensureChatDot();normalizeRed();fixAuthTabs();fixSocial();forumIcons();}
+ const mo=new MutationObserver(m=>{ensureChatDot();normalizeRed();fixAuthTabs();forumIcons()});
+ mo.observe(document.documentElement,{subtree:true,childList:true});
+ document.addEventListener('visibilitychange',()=>{
+   if(document.visibilityState==='visible'){
+     c.auth.getSession().then(({data,error})=>{
+       if(error)throw error;
+       const recovered=data?.session||null;
+       if(recovered)setAuthHeader(recovered);
+       refreshEnforcement(recovered);
+     }).catch(error=>console.warn('v160 background session check unavailable; keeping current state',error));
+   }
+ },{passive:true});
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 

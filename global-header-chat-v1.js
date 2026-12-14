@@ -1569,12 +1569,18 @@
     const c=db();
     if(!c?.auth)return null;
 
-    let session=null;
+    let session=null,sessionRead=false;
     try{
-      const {data}=await c.auth.getSession();
+      const {data,error}=await c.auth.getSession();
+      if(error)throw error;
       session=data?.session||null;
-    }catch{}
-
+      sessionRead=true;
+    }catch(error){
+      console.warn('Account session check temporarily unavailable; retaining current account state',error);
+      const retainedUser=lastUser||window.currentUser||null;
+      return retainedUser?{user:retainedUser}:null;
+    }
+    if(!sessionRead)return lastUser?{user:lastUser}:null;
     const user=session?.user||null;
     lastUser=user;
 
