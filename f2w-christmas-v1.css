@@ -770,3 +770,28 @@ body.f2w-christmas-catalog-on main>.surprise-panel,
 body.f2w-christmas-catalog-on main>.v17-about-flix2watch{
   display:none!important;
 }
+
+
+/* The Christmas homepage collection is a balanced 24-film, six-column grid. */
+body.f2w-christmas-catalog-on .movie-grid{
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:20px!important;
+}
+@media(max-width:1120px){
+  body.f2w-christmas-catalog-on .movie-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:16px!important;
+  }
+}
+@media(max-width:760px){
+  body.f2w-christmas-catalog-on .movie-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+}
+@media(max-width:480px){
+  body.f2w-christmas-catalog-on .movie-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+  }
+}

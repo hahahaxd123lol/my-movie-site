@@ -2693,8 +2693,8 @@ body.f2w-smart-tv-home :is(input,button,a,[tabindex]):focus-visible{
 
 
 <script id="f2w-christmas-boot-v1">try{document.documentElement.classList.add('f2w-christmas-on')}catch(e){}</script>
-<link rel="stylesheet" href="/f2w-christmas-v1.css?v=20261214-neutral-service-notice-1">
-<script src="/f2w-christmas-v1.js?v=20261214-holiday-premiere-1" defer></script>
+<link rel="stylesheet" href="/f2w-christmas-v1.css?v=20261214-xmas-24-grid6-1">
+<script src="/f2w-christmas-v1.js?v=20261214-xmas-24-grid6-1" defer></script>
 
 </head>
 
@@ -5315,7 +5315,7 @@ if(currentUser){
   const F2W_CHRISTMAS_HOME_END_AT = Date.UTC(2027,0,2,0,0,0);
   const F2W_CHRISTMAS_HOME_ENABLED = Date.now() < F2W_CHRISTMAS_HOME_END_AT;
   const F2W_CHRISTMAS_KEYWORD_ID = 207317;
-  const F2W_CHRISTMAS_CACHE_KEY = 'f2w_christmas_catalog_v1_20261214';
+  const F2W_CHRISTMAS_CACHE_KEY = 'f2w_christmas_catalog_v2_24_20261214';
   const F2W_CHRISTMAS_CACHE_TTL = 8 * 60 * 60 * 1000;
   const F2W_CHRISTMAS_MOVIE_IDS = new Set([
     771,772,9714,10719,5255,10557,5825,8871,360920,508,1581,9479,850,
@@ -5366,7 +5366,7 @@ if(currentUser){
     });
     const movies=[...found.values()].sort((a,b)=>
       (Number(b.popularity)||0)-(Number(a.popularity)||0)
-    );
+    ).slice(0,24);
     if(!movies.length)throw new Error('No verified Christmas titles were returned by TMDB.');
     f2wChristmasMoviesMemoryV1=movies;
     try{localStorage.setItem(F2W_CHRISTMAS_CACHE_KEY,JSON.stringify({ts:Date.now(),results:movies}))}catch{}
