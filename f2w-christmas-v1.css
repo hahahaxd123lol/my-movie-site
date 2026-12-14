@@ -193,3 +193,202 @@ html.f2w-christmas-on .f2w-xmas-snowcap {opacity:.95!important}
   .f2w-xmas-snowcap i {animation:none!important}
   #f2w-christmas-atmosphere{display:none!important}
 }
+
+
+/* v225: one responsive shared header layout; no fixed ghost-button grid tracks. */
+@media(min-width:1181px) {
+  html body.f2w-main-page>header {
+    position:sticky!important;top:0!important;z-index:2147480000!important;
+    display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+    justify-content:flex-start!important;gap:12px!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:auto!important;min-height:84px!important;max-height:none!important;
+    margin:0!important;padding:10px 14px!important;box-sizing:border-box!important;
+    overflow:visible!important;transform:none!important;
+  }
+  html body.f2w-main-page>header>.logo {
+    position:relative!important;display:flex!important;flex:0 0 145px!important;
+    width:145px!important;min-width:145px!important;max-width:145px!important;
+    height:56px!important;margin:0!important;padding:0!important;
+    align-items:center!important;justify-content:flex-start!important;
+  }
+  html body.f2w-main-page>header>.logo img,
+  html body.f2w-main-page>header>.logo .logo-image {
+    display:block!important;width:145px!important;min-width:0!important;max-width:145px!important;
+    height:auto!important;max-height:56px!important;object-fit:contain!important;margin:0!important;
+  }
+  html body.f2w-main-page>header>.f2w-mobile-nav-toggle {display:none!important}
+  html body.f2w-main-page>header>.header-tools {
+    position:static!important;display:flex!important;flex:1 1 0!important;
+    flex-flow:row wrap!important;align-items:center!important;align-content:center!important;
+    justify-content:flex-start!important;gap:8px 10px!important;
+    width:auto!important;min-width:0!important;max-width:none!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+    transform:none!important;translate:none!important;
+  }
+  html body.f2w-main-page>header .f2w-primary-nav {
+    position:static!important;display:flex!important;flex:0 0 auto!important;
+    flex-flow:row nowrap!important;align-items:center!important;gap:2px!important;
+    width:auto!important;min-width:0!important;max-width:100%!important;
+    height:40px!important;margin:0!important;padding:0!important;
+    grid-column:auto!important;grid-row:auto!important;
+  }
+  html body.f2w-main-page>header .f2w-nav-link,
+  html body.f2w-main-page>header .f2w-nav-button {
+    display:inline-flex!important;flex:0 1 auto!important;
+    align-items:center!important;justify-content:center!important;gap:5px!important;
+    width:auto!important;min-width:0!important;max-width:100%!important;
+    height:38px!important;min-height:38px!important;max-height:38px!important;
+    margin:0!important;padding:0 8px!important;box-sizing:border-box!important;
+    font-size:10px!important;line-height:1!important;white-space:nowrap!important;
+    grid-column:auto!important;grid-row:auto!important;transform:none!important;
+  }
+  html body.f2w-main-page>header .f2w-search-pair {
+    position:static!important;display:flex!important;flex:1 1 260px!important;
+    flex-flow:row nowrap!important;align-items:center!important;gap:7px!important;
+    width:auto!important;min-width:220px!important;max-width:560px!important;
+    height:40px!important;margin:0!important;padding:0!important;
+    grid-column:auto!important;grid-row:auto!important;
+  }
+  html body.f2w-main-page>header .search-container,
+  html body.f2w-main-page>header .user-search-container {
+    position:relative!important;display:flex!important;flex:1 1 0!important;
+    width:auto!important;min-width:0!important;max-width:none!important;
+    height:40px!important;margin:0!important;padding:0!important;
+  }
+  html body.f2w-main-page>header #movie-search,
+  html body.f2w-main-page>header #user-search {
+    display:block!important;flex:1 1 auto!important;width:100%!important;
+    min-width:0!important;max-width:100%!important;height:40px!important;
+    margin:0!important;padding-left:32px!important;padding-right:8px!important;
+    box-sizing:border-box!important;font-size:11px!important;
+  }
+  html body.f2w-main-page>header .f2w-action-cluster {
+    position:static!important;display:flex!important;flex:0 1 auto!important;
+    flex-flow:row wrap!important;align-items:center!important;align-content:center!important;
+    justify-content:flex-end!important;gap:7px!important;column-gap:7px!important;
+    width:auto!important;min-width:0!important;max-width:100%!important;
+    height:auto!important;min-height:38px!important;max-height:none!important;
+    margin:0 0 0 auto!important;padding:0!important;overflow:visible!important;
+    grid-template-columns:none!important;grid-template-rows:none!important;
+    grid-auto-flow:unset!important;grid-column:auto!important;grid-row:auto!important;
+  }
+  html body.f2w-main-page>header .f2w-action-cluster>* {
+    position:relative!important;display:inline-flex!important;flex:0 1 auto!important;
+    align-items:center!important;justify-content:center!important;gap:6px!important;
+    grid-column:auto!important;grid-row:auto!important;
+    width:auto!important;min-width:0!important;max-width:100%!important;
+    height:38px!important;min-height:38px!important;max-height:38px!important;
+    margin:0!important;padding:0 9px!important;box-sizing:border-box!important;
+    white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+    transform:none!important;translate:none!important;
+  }
+  html body.f2w-main-page>header #notification-wrap {
+    position:relative!important;display:inline-flex!important;flex:0 1 auto!important;
+    align-items:center!important;justify-content:center!important;
+    width:auto!important;min-width:0!important;max-width:100%!important;
+    height:38px!important;min-height:38px!important;margin:0!important;padding:0!important;
+    grid-column:auto!important;grid-row:auto!important;overflow:visible!important;
+  }
+  html body.f2w-main-page>header #notification-wrap>#notification-btn {
+    display:inline-flex!important;flex:0 1 auto!important;
+    width:auto!important;min-width:0!important;max-width:100%!important;
+    height:38px!important;min-height:38px!important;margin:0!important;padding:0 9px!important;
+    white-space:nowrap!important;box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header #staff-control-nav {
+    width:auto!important;min-width:0!important;max-width:100%!important;
+    padding-left:9px!important;padding-right:9px!important;font-size:10px!important;
+  }
+  html body.f2w-main-page>header .f2w-action-cluster>[hidden],
+  html body.f2w-main-page>header #header-login-btn[style*="display:none"],
+  html body.f2w-main-page>header #header-login-btn[style*="display: none"],
+  html body.f2w-main-page>header #header-signup-btn[style*="display:none"],
+  html body.f2w-main-page>header #header-signup-btn[style*="display: none"],
+  html body.f2w-main-page>header #favorites-nav-btn[style*="display:none"],
+  html body.f2w-main-page>header #favorites-nav-btn[style*="display: none"],
+  html body.f2w-main-page>header #profile-nav-btn[style*="display:none"],
+  html body.f2w-main-page>header #profile-nav-btn[style*="display: none"],
+  html body.f2w-main-page>header #support-nav-btn[style*="display:none"],
+  html body.f2w-main-page>header #support-nav-btn[style*="display: none"],
+  html body.f2w-main-page>header #account-btn[style*="display:none"],
+  html body.f2w-main-page>header #account-btn[style*="display: none"],
+  html body.f2w-main-page>header #notification-wrap[style*="display:none"],
+  html body.f2w-main-page>header #notification-wrap[style*="display: none"],
+  html body.f2w-main-page>header #staff-control-nav[hidden] {
+    display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+  }
+}
+@media(min-width:1181px) and (max-width:1650px) {
+  html body.f2w-main-page>header {min-height:112px!important;height:auto!important}
+  html body.f2w-main-page>header>.header-tools {
+    display:grid!important;grid-template-columns:max-content minmax(220px,1fr)!important;
+    grid-template-rows:40px auto!important;align-items:center!important;
+    column-gap:10px!important;row-gap:8px!important;
+  }
+  html body.f2w-main-page>header .f2w-primary-nav {
+    grid-column:1!important;grid-row:1!important;min-width:0!important;max-width:100%!important;
+  }
+  html body.f2w-main-page>header .f2w-search-pair {
+    grid-column:2!important;grid-row:1!important;min-width:220px!important;
+    max-width:none!important;width:100%!important;
+  }
+  html body.f2w-main-page>header .f2w-action-cluster {
+    grid-column:1 / -1!important;grid-row:2!important;
+    width:100%!important;max-width:100%!important;margin:0!important;
+    justify-content:flex-end!important;flex-flow:row wrap!important;
+  }
+}
+@media(min-width:1651px) {
+  html body.f2w-main-page>header>.header-tools {display:flex!important;flex-flow:row wrap!important}
+  html body.f2w-main-page>header .f2w-action-cluster {margin-left:auto!important}
+}
+
+/* v2 snowfall uses independent CSS animations instead of a frozen canvas. */
+#f2w-christmas-snow-v2 {
+  position:fixed!important;inset:0!important;z-index:2147479000!important;
+  display:block!important;overflow:hidden!important;pointer-events:none!important;
+  contain:strict!important;isolation:isolate!important;
+}
+#f2w-christmas-snow-v2 .f2w-xmas-flake-v2 {
+  position:absolute!important;top:-12vh!important;left:var(--f2w-x)!important;
+  display:block!important;width:var(--f2w-size)!important;height:var(--f2w-size)!important;
+  min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:50%!important;pointer-events:none!important;
+  opacity:var(--f2w-opacity)!important;
+  background:radial-gradient(circle at 36% 32%,rgba(255,255,255,1) 0%,rgba(246,252,255,.94) 28%,rgba(218,239,249,.5) 63%,rgba(205,231,244,0) 100%)!important;
+  box-shadow:0 0 4px rgba(240,250,255,.64),0 0 10px rgba(210,237,249,.27)!important;
+  animation:f2wChristmasFallV2 var(--f2w-duration) linear var(--f2w-delay) infinite!important;
+  will-change:transform!important;
+}
+#f2w-christmas-snow-v2 .f2w-xmas-flake-v2.crystal::before,
+#f2w-christmas-snow-v2 .f2w-xmas-flake-v2.crystal::after {
+  content:""!important;position:absolute!important;left:50%!important;top:50%!important;
+  width:1px!important;height:190%!important;border:0!important;border-radius:2px!important;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.9) 20%,rgba(255,255,255,.94) 50%,rgba(255,255,255,.9) 80%,transparent)!important;
+  box-shadow:0 0 3px rgba(241,250,255,.55)!important;transform:translate(-50%,-50%)!important;
+}
+#f2w-christmas-snow-v2 .f2w-xmas-flake-v2.crystal::after {
+  transform:translate(-50%,-50%) rotate(60deg)!important;
+}
+@keyframes f2wChristmasFallV2 {
+  0% {transform:translate3d(0,-12vh,0) rotate(0deg)}
+  100% {transform:translate3d(var(--f2w-drift),118vh,0) rotate(360deg)}
+}
+#f2w-christmas-santa-hat-v2 {
+  position:fixed!important;z-index:2147482002!important;pointer-events:none!important;
+  width:26px!important;height:22px!important;overflow:visible!important;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.38))!important;
+  animation:f2wXmasHatBobV2 3.2s ease-in-out infinite!important;
+}
+#f2w-christmas-santa-hat-v2 svg {display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
+@keyframes f2wXmasHatBobV2 {0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+html.f2w-christmas-on .account-modal,
+html.f2w-christmas-on .chat-modal,
+html.f2w-christmas-on .modal-overlay,
+html.f2w-christmas-on .watch-login-overlay,
+html.f2w-christmas-on .content-block-overlay {z-index:2147479500!important}
+@media(prefers-reduced-motion:reduce) {
+  #f2w-christmas-snow-v2 .f2w-xmas-flake-v2 {animation-duration:calc(var(--f2w-duration) * 1.8)!important}
+}

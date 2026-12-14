@@ -1,12 +1,12 @@
 /* Flix2Watch v255 — unified sitewide service worker */
-const CACHE='f2w-v256-christmas-season-20261214';
+const CACHE='f2w-v257-header-christmas-repair-20261214';
 const CORE=[
   '/home/','/profile/index.html','/chat/','/watch/','/movies/search/','/leaderboard/',
   '/v159-core.js','/v160-bootstrap.js','/v174-viewport-popups.js','/v176-sitewide.js','/v176-sitewide.css','/final-v35.js',
   '/page-transitions-v135.css','/page-transitions-v135.js',
   '/v177-watch-realtime.js','/v177-profile-playback.js',
   '/f2w-christmas-v1.css','/f2w-christmas-v1.js',
-  '/watch-revamp-v2.css','/watch-revamp-v2.js'
+  /* v2 header repair restored the original watch markup; no revamp assets */
 ];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
