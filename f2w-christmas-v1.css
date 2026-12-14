@@ -795,3 +795,12 @@ body.f2w-christmas-catalog-on .movie-grid{
     gap:10px!important;
   }
 }
+
+/* v2.1: balanced spacing around the Christmas panel; remove the decorative red strip. */
+html.f2w-christmas-on .f2w-holiday-premiere{
+  margin:14px auto!important;
+}
+html.f2w-christmas-on .f2w-holiday-premiere::after{
+  content:none!important;
+  display:none!important;
+}
