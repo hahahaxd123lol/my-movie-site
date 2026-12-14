@@ -844,3 +844,14 @@ body.f2w-christmas-catalog-on #f2w-christmas-filter-tab{
 @media(max-width:760px){
   #f2w-christmas-sort-note{font-size:8px;padding:6px 8px;letter-spacing:.07em}
 }
+
+
+/* While the Christmas-only collection is active, remove the ordinary mixed-content
+   shelves beneath the catalogue. They reappear as soon as a visitor changes category. */
+body.f2w-christmas-catalog-on #recently-viewed-section,
+body.f2w-christmas-catalog-on main>.extra-section,
+body.f2w-christmas-catalog-on main>.f2w-ultra-section,
+body.f2w-christmas-catalog-on main>.surprise-panel,
+body.f2w-christmas-catalog-on main>.v17-about-flix2watch{
+  display:none!important;
+}
