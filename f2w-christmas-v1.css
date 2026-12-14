@@ -803,3 +803,23 @@ html.f2w-christmas-on .f2w-holiday-premiere{
     margin:25px auto!important;
   }
 }
+
+
+/* v2.3: remove the full-width Christmas header accent and any red divider above the countdown. */
+html.f2w-christmas-on body.f2w-home-page>header::before,
+html.f2w-christmas-on body.f2w-home-page>header::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+html.f2w-christmas-on body.f2w-home-page>header{
+  border-bottom:0!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.24)!important;
+}
+html.f2w-christmas-on body.f2w-home-page #f2w-holiday-premiere{
+  border-top:0!important;
+}
+html.f2w-christmas-on body.f2w-home-page #f2w-holiday-premiere::after{
+  content:none!important;
+  display:none!important;
+}
