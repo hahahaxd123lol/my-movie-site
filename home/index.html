@@ -2693,8 +2693,8 @@ body.f2w-smart-tv-home :is(input,button,a,[tabindex]):focus-visible{
 
 
 <script id="f2w-christmas-boot-v1">try{document.documentElement.classList.add('f2w-christmas-on')}catch(e){}</script>
-<link rel="stylesheet" href="/f2w-christmas-v1.css?v=20261214-smooth-scroll-1">
-<script src="/f2w-christmas-v1.js?v=20261214-smooth-scroll-1" defer></script>
+<link rel="stylesheet" href="/f2w-christmas-v1.css?v=20261214-scroll-priority-2">
+<script src="/f2w-christmas-v1.js?v=20261214-scroll-priority-2" defer></script>
 
 </head>
 
@@ -5108,7 +5108,7 @@ if(currentUser){
 
   /* ================= TMDB ================= */
 
-  const CATALOG_PAGE_SIZE=20;
+  const CATALOG_PAGE_SIZE=12;
   let catalogPage=1;
   let catalogTotalPages=1;
   let catalogMode='trending';
@@ -5283,7 +5283,7 @@ if(currentUser){
       if(cached?.results?.length){
         const items=cached.results
           .filter(item=>item&&item.media_type!=='person'&&item.poster_path)
-          .slice(0,20);
+          .slice(0,CATALOG_PAGE_SIZE);
 
         displayMedia(items,false);
         catalogTotalPages=Math.max(1,Math.ceil(Number(cached.total_results||items.length)/CATALOG_PAGE_SIZE));
@@ -5318,7 +5318,7 @@ if(currentUser){
 
       const items=data.results
         .filter(item=>item&&item.media_type!=='person'&&item.poster_path)
-        .slice(0,20);
+        .slice(0,CATALOG_PAGE_SIZE);
 
       displayMedia(items,false);
       catalogTotalPages=Math.max(1,Math.ceil(Number(data.total_results||items.length)/CATALOG_PAGE_SIZE));
@@ -5508,7 +5508,7 @@ if(currentUser){
   }
 
   function displayMedia(items,append=false){
-    const visibleItems=(Array.isArray(items)?items:[]).filter(item=>!f2wIsCopyrightBlockedMovie(item));
+    const visibleItems=(Array.isArray(items)?items:[]).filter(item=>!f2wIsCopyrightBlockedMovie(item)).slice(0,CATALOG_PAGE_SIZE);
     if(!append)grid.innerHTML='';
 
     if(!visibleItems.length){
@@ -6015,7 +6015,7 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
 
       const items=(Array.isArray(data.results)?data.results:[])
         .filter(item=>item.poster_path&&!f2wIsCopyrightBlockedMovie(item,type))
-        .slice(0,6);
+        .slice(0,4);
 
       container.innerHTML='';
 
@@ -6569,7 +6569,7 @@ window.addEventListener('beforeinstallprompt',event=>{
     try{
       const response=await fetch(url);
       const data=await response.json();
-      const items=(data.results||[]).filter(item=>item.poster_path&&!f2wIsCopyrightBlockedMovie(item)).slice(0,14);
+      const items=(data.results||[]).filter(item=>item.poster_path&&!f2wIsCopyrightBlockedMovie(item)).slice(0,6);
       host.innerHTML=items.map(ultraPosterCard).join('')||'<div class="f2w-empty-loader">Nothing found right now.</div>';
     }catch(error){
       console.warn('Ultra shelf failed',error);
@@ -8160,7 +8160,7 @@ body.f2w-auth-v67-open {
     if(!nextItem?.backdrop_path)return;
     const img=new Image();
     img.decoding='async';
-    img.src=`https://image.tmdb.org/t/p/original${nextItem.backdrop_path}`;
+    img.src=`https://image.tmdb.org/t/p/w1280${nextItem.backdrop_path}`;
   }
 
   function render(i,{restart=false}={}){
@@ -8183,7 +8183,7 @@ body.f2w-auth-v67-open {
     ].filter(Boolean).join('<span aria-hidden="true">•</span>');
 
     if(item.backdrop_path){
-      banner.style.backgroundImage=`linear-gradient(90deg,rgba(2,9,20,.94) 0%,rgba(2,9,20,.66) 46%,rgba(2,9,20,.20) 100%),url("https://image.tmdb.org/t/p/original${item.backdrop_path}")`;
+      banner.style.backgroundImage=`linear-gradient(90deg,rgba(2,9,20,.94) 0%,rgba(2,9,20,.66) 46%,rgba(2,9,20,.20) 100%),url("https://image.tmdb.org/t/p/w1280${item.backdrop_path}")`;
       banner.style.backgroundSize='cover';
       banner.style.backgroundPosition='center';
     }
@@ -8201,14 +8201,27 @@ body.f2w-auth-v67-open {
 
   // A single chained timeout is intentional. setInterval could bunch callbacks after
   // a stalled/backgrounded tab, which made the hero skip and jump backwards.
+  let isScrolling=false;
+  let scrollIdleTimer=0;
   function scheduleRotate(){
     clearTimeout(rotateTimer);
-    if(slides.length<2||document.hidden)return;
+    if(slides.length<2||document.hidden||isScrolling)return;
     rotateTimer=setTimeout(()=>{
       render(index+1);
       scheduleRotate();
     },ROTATE_MS);
   }
+  // Do not replace the hero background or decode another banner while
+  // the visitor is actively scrolling the page.
+  window.addEventListener('scroll',()=>{
+    isScrolling=true;
+    clearTimeout(rotateTimer);
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer=setTimeout(()=>{
+      isScrolling=false;
+      scheduleRotate();
+    },220);
+  },{passive:true});
 
   function rebuildDots(){
     if(!dots)return;
@@ -8712,8 +8725,8 @@ body.f2w-home-page .v17-about-flix2watch {contain-intrinsic-size:auto 220px}
 body.f2w-home-page .site-footer {contain-intrinsic-size:auto 250px}
 body.f2w-home-page #f2w-hidden-gems {contain-intrinsic-size:auto 380px}
 
-/* Poster surfaces are already opaque; backdrop blur needlessly repaints artwork
-   behind every card while the grid moves. */
+/* Poster surfaces are opaque; avoid blur, expensive hover shadows and
+   repeated layout work in a large catalogue. */
 body.f2w-home-page :is(
   .movie-card,
   .media-badge,
@@ -8725,12 +8738,31 @@ body.f2w-home-page :is(
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+body.f2w-home-page > header {
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background:rgba(2,2,4,.97)!important;
+}
+body.f2w-home-page :is(.movie-card,.mini-media-card,.f2w-ultra-card,.staff-collection-card,.recent-card) {
+  contain:layout paint style;
+}
 body.f2w-home-page .movie-card {
-  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+  content-visibility:auto;
+  contain-intrinsic-size:auto 430px;
+  transition:none!important;
 }
 body.f2w-home-page .movie-card:hover {
-  transform:translate3d(0,-3px,0)!important;
-  box-shadow:0 8px 18px rgba(0,0,0,.32)!important;
+  transform:none!important;
+  box-shadow:none!important;
+}
+html.f2w-scroll-active body.f2w-home-page * {
+  animation-play-state:paused!important;
+  transition:none!important;
+}
+html.f2w-scroll-active body.f2w-home-page > header {
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
 }
 @media(prefers-reduced-motion:reduce) {
   body.f2w-home-page .movie-card {transition:none!important}

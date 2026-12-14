@@ -75,10 +75,10 @@
     const layer=document.createElement('div');
     layer.id='f2w-christmas-snow-v2';
     layer.setAttribute('aria-hidden','true');
-    const count=Math.max(34,Math.min(72,Math.round(innerWidth*innerHeight/30000)));
+    const count=Math.max(18,Math.min(30,Math.round(innerWidth*innerHeight/65000)));
     for(let i=0;i<count;i++){
       const flake=document.createElement('span');
-      flake.className='f2w-xmas-flake-v2'+(Math.random()<.22?' crystal':'');
+      flake.className='f2w-xmas-flake-v2'+(Math.random()<.08?' crystal':'');
       const duration=9+Math.random()*11;
       flake.style.setProperty('--f2w-x',(Math.random()*100).toFixed(2)+'%');
       flake.style.setProperty('--f2w-size',(1.4+Math.random()*4.2).toFixed(1)+'px');
@@ -123,8 +123,20 @@
   function boot(){
     if(!document.body)return;
     addAtmosphere();addGarland();bindHat();makeSnow();installDecorations();
-    window.addEventListener('scroll',scheduleHatPosition,{passive:true});
     window.addEventListener('resize',scheduleHatPosition,{passive:true});
+    let scrollIdleTimer=0;
+    let scrolling=false;
+    window.addEventListener('scroll',()=>{
+      if(!scrolling){
+        scrolling=true;
+        document.documentElement.classList.add('f2w-scroll-active');
+      }
+      clearTimeout(scrollIdleTimer);
+      scrollIdleTimer=setTimeout(()=>{
+        scrolling=false;
+        document.documentElement.classList.remove('f2w-scroll-active');
+      },180);
+    },{passive:true});
     if(!window.__f2wChristmasLogoObserverV2){
       const observer=new MutationObserver(()=>{
         addGarland();if(!hatTarget?.isConnected)bindHat();
