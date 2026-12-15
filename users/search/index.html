@@ -243,9 +243,7 @@ body.f2w-user-search-page{background:radial-gradient(circle at 92% 0%,rgba(229,9
       </div>
 
       <div class="f2w-action-cluster">
-        <button class="tool-btn chat-button" onclick="openGlobalChat(); return false;">
-          <i class="fa-regular fa-message"></i> Chat 
-        </button>
+        
 
         
 
@@ -435,7 +433,7 @@ body.f2w-user-search-page{background:radial-gradient(circle at 92% 0%,rgba(229,9
   const users=document.getElementById('user-search');
   if(movie){movie.removeAttribute('readonly');movie.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const q=String(movie.value||'').trim();if(q)location.href=`/movies/search/?q=${encodeURIComponent(q)}&page=1`}})}
   if(users){users.removeAttribute('readonly');users.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const q=String(users.value||'').trim().replace(/[^A-Za-z0-9]/g,'');if(q)location.href=`/users/search/?q=${encodeURIComponent(q)}&page=1`}})}
-  window.openGlobalChat=()=>{location.href='/chat/'};
+  
   window.openMyProfile=()=>{location.href='/profile/'};
   window.toggleF2WGenreMenu=e=>{e?.stopPropagation?.();document.getElementById('f2w-genre-menu')?.classList.toggle('show')};
 })();

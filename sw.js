@@ -1,7 +1,7 @@
 /* Flix2Watch v255 — unified sitewide service worker */
 const CACHE='f2w-v275-final-tv-search-20261215';
 const CORE=[
-  '/home/','/profile/index.html','/chat/','/watch/','/movies/search/','/leaderboard/',
+  '/home/','/profile/index.html','/watch/','/movies/search/','/leaderboard/',
   '/v159-core.js','/v160-bootstrap.js','/v174-viewport-popups.js','/v176-sitewide.js','/v176-sitewide.css','/final-v35.js',
   '/page-transitions-v135.css','/page-transitions-v135.js',
   '/v177-watch-realtime.js','/v177-profile-playback.js',

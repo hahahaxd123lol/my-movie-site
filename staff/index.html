@@ -1415,8 +1415,6 @@ body.f2w-main-page>header #staff-control-nav{font-size:9.5px!important;letter-sp
           <div class="card moderation-action-card">
             <div class="card-head"><strong>Instant restrictions</strong><span>Realtime / autosave</span></div>
             <div class="instant-controls">
-              <div class="instant-row"><div class="instant-copy"><strong>Public chat ban</strong><span>Blocks public chat sending only.</span></div><label class="staff-switch"><input id="quick-public-chat-ban" type="checkbox" data-action="public-chat-ban" onchange="applyInstantRestriction(this)"><span aria-hidden="true"></span></label></div>
-              <div class="instant-row"><div class="instant-copy"><strong>Chat mute</strong><span>Temporarily stops chat messages.</span></div><label class="staff-switch"><input id="quick-chat-mute" type="checkbox" data-action="chat-mute" onchange="applyInstantRestriction(this)"><span aria-hidden="true"></span></label></div>
               <div class="instant-row danger"><div class="instant-copy"><strong>Site suspension</strong><span>Locks the website immediately while the user remains signed in.</span></div><label class="staff-switch"><input id="quick-site-suspension" type="checkbox" data-action="site-suspension" onchange="applyInstantRestriction(this)"><span aria-hidden="true"></span></label></div>
               <div class="instant-row danger"><div class="instant-copy"><strong>Account login ban</strong><span>Signs the account out and blocks future password login.</span></div><label class="staff-switch"><input id="quick-account-ban" type="checkbox" data-action="account-ban" onchange="applyInstantRestriction(this)"><span aria-hidden="true"></span></label></div>
             </div>
@@ -1578,29 +1576,6 @@ body.f2w-main-page>header #staff-control-nav{font-size:9.5px!important;letter-sp
           </div>
           <div class="staff-role-summary"><strong id="staff-role-summary-title">Public roles</strong><span id="staff-role-summary-copy"></span></div>
           <div class="staff-profile-help">These badges appear publicly on the profile. Core Owner/Staff access is still managed separately through the existing Staff controls.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" id="panel-chat">
-      <div class="help-inline"><strong>Chat controls:</strong> Lock pauses member chat, slow mode adds a delay between messages, and Clear removes the current 24-hour public chat window.</div>
-      <div class="card">
-        <div class="card-head"><strong>Chat controls</strong><span>Worker-enforced</span></div>
-        <div class="row">
-          <button class="btn red" onclick="setSetting('chat_locked',true)">Lock chat</button>
-          <button class="btn green" onclick="setSetting('chat_locked',false)">Unlock chat</button>
-          <button class="btn red" onclick="clearChat()">Clear last 24h</button>
-        </div>
-        <div class="row" style="margin-top:10px">
-          <div class="field"><label>SLOW MODE SECONDS</label><input id="slow-seconds" type="number" min="0" max="3600" value="0"></div>
-          <button class="btn" onclick="setSlowMode()">Apply slow mode</button>
-          <button class="btn" onclick="toggleUploads(true)">Enable uploads</button>
-          <button class="btn" onclick="toggleUploads(false)">Disable uploads</button>
-        </div>
-        <div class="row" style="margin-top:10px">
-          <div class="field"><label>PIN MESSAGE UUID</label><input id="pin-message-id" placeholder="chat message UUID"></div>
-          <button class="btn purple" onclick="pinChat()">Pin</button>
-          <button class="btn" onclick="unpinChat()">Unpin</button>
         </div>
       </div>
     </section>

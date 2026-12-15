@@ -1,4 +1,4 @@
-/* F2W chat removal v1 — remove public chat UI without touching presence/watch features. */
+/* F2W public chat permanently retired. */
 (()=>{
   'use strict';
   const selectors=[
@@ -6,28 +6,26 @@
     '#chat-modal','.chat-modal','.global-chat','.global-chat-box','#global-chat',
     '#global-chat-box','[data-public-chat]','.public-chat','.public-chat-box',
     '.chat-widget','.chat-launcher','.v17-chat-hub','[data-chat-panel]',
-    '#dm-modal','.dm-modal','.direct-message-modal'
+    '#dm-modal','.dm-modal','.direct-message-modal','#panel-chat',
+    '.owner-chat-auth','.chat-online-dot','.chat-status-dot'
   ];
-  const style=document.createElement('style');
-  style.id='f2w-chat-removed-v1';
-  style.textContent=selectors.join(',')+'{display:none!important;visibility:hidden!important;pointer-events:none!important}';
-  (document.head||document.documentElement).appendChild(style);
-  function removeChatUI(){
+  function removeRetiredChat(){
     try{document.querySelectorAll(selectors.join(',')).forEach(el=>el.remove())}catch{}
     try{
-      document.querySelectorAll('a[href]').forEach(a=>{
-        if(/^\/chat\/?(?:[?#].*)?$/.test(a.getAttribute('href')||''))a.remove();
+      document.querySelectorAll('a[href],button').forEach(el=>{
+        const href=el.getAttribute('href')||'';
+        const label=(el.textContent||'').trim().toLowerCase();
+        if(href==='/chat/'||href==='/chat'||label==='chat')el.remove();
       });
     }catch{}
   }
-  try{window.openChat=()=>false}catch{}
-  try{window.openGlobalChat=()=>false}catch{}
-  try{window.goChat=()=>false}catch{}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeChatUI,{once:true});
-  else removeChatUI();
-  try{new MutationObserver(removeChatUI).observe(document.documentElement,{subtree:true,childList:true})}catch{}
+  for(const name of ['openChat','openGlobalChat','goChat','sendChatMessage','switchChatMode','closeChat']){
+    try{window[name]=()=>false}catch{}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeRetiredChat,{once:true});
+  else removeRetiredChat();
+  try{new MutationObserver(removeRetiredChat).observe(document.documentElement,{subtree:true,childList:true})}catch{}
 })();
-// f2w-update-marker: global-chat-removed-v1// f2w-force-save:1788208311
 
 /* F2W responsive navigation stability v9 */
 (()=>{
