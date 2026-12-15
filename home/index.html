@@ -5926,7 +5926,7 @@ if(currentUser){
 
   function scheduleMediaSearch(query){
     clearTimeout(mediaSearchDebounceTimer);
-    mediaSearchDebounceTimer=setTimeout(()=>searchMedia(query),180);
+    mediaSearchDebounceTimer=setTimeout(()=>searchMedia(query),300);
   }
 
   async function f2wLoadMovieSearchV109(query,page=1){
@@ -6078,6 +6078,24 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
     if(requestedSearch){
       const headerSearch=document.getElementById('movie-search');
       if(headerSearch)headerSearch.value=requestedSearch;
+    }
+
+    // Restore live movie results while typing, including TV on-screen keyboards.
+    const liveMovieSearchInput=document.getElementById('movie-search');
+    if(liveMovieSearchInput&&!liveMovieSearchInput.dataset.f2wLiveSearchBound){
+      liveMovieSearchInput.dataset.f2wLiveSearchBound='1';
+      let movieSearchComposing=false;
+      liveMovieSearchInput.addEventListener('compositionstart',()=>{
+        movieSearchComposing=true;
+      });
+      liveMovieSearchInput.addEventListener('compositionend',()=>{
+        movieSearchComposing=false;
+        scheduleMediaSearch(liveMovieSearchInput.value);
+      });
+      liveMovieSearchInput.addEventListener('input',event=>{
+        if(movieSearchComposing||event.isComposing)return;
+        scheduleMediaSearch(liveMovieSearchInput.value);
+      });
     }
 
     const quickPassword=document.getElementById('home-quick-password');
