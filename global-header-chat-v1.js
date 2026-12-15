@@ -1826,7 +1826,7 @@
   window.__f2wMovieSearchV130=true;
 
   const ua=String(navigator.userAgent||'');
-  const tvUA=/(smart[- ]?tv|tizen|web0s|webos|netcast|hbbtv|bravia|android\\s?tv|google\\s?tv|aft[a-z0-9]*|appletv|roku|viera|vidaa|hisense|philips tv)/i.test(ua);
+  const tvUA=/(smart[- ]?tv|tizen|web0s|webos|netcast|hbbtv|bravia|android\s?tv|google\s?tv|aft[a-z0-9]*|appletv|roku|viera|vidaa|hisense|philips tv)/i.test(ua);
   const tvInput=!!(window.matchMedia&&window.matchMedia('(hover: none) and (pointer: coarse) and (min-width: 1000px)').matches);
   if(tvUA||tvInput)document.documentElement.classList.add('f2w-tv-search-device');
 
