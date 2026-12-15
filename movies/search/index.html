@@ -687,6 +687,17 @@ body.f2w-movie-search-page{
     return false;
   }
 
+  window.protectMovieSearchField=function(input){
+    if(!input)return;
+    input.readOnly=false;
+    input.removeAttribute('readonly');
+  };
+  window.v18HeaderMovieSearch=function(value){
+    if(!movie)return;
+    const q=clean(value??movie.value);
+    if(movie.value!==q)movie.value=q;
+  };
+
   if(movie){
     movie.removeAttribute('readonly');
     movie.setAttribute('autocomplete','off');
