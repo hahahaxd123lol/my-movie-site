@@ -1825,6 +1825,11 @@
   if(window.__f2wMovieSearchV130)return;
   window.__f2wMovieSearchV130=true;
 
+  const ua=String(navigator.userAgent||'');
+  const tvUA=/(smart[- ]?tv|tizen|web0s|webos|netcast|hbbtv|bravia|android\\s?tv|google\\s?tv|aft[a-z0-9]*|appletv|roku|viera|vidaa|hisense|philips tv)/i.test(ua);
+  const tvInput=!!(window.matchMedia&&window.matchMedia('(hover: none) and (pointer: coarse) and (min-width: 1000px)').matches);
+  if(tvUA||tvInput)document.documentElement.classList.add('f2w-tv-search-device');
+
   let navigating=false;
   let lastSubmitted='';
   let lastSubmittedAt=0;
@@ -1944,7 +1949,8 @@
         border-color:var(--accent,#e50914)!important;
         background:rgba(229,9,20,.2)!important;color:#fff!important
       }
-      body.f2w-main-page.f2w-smart-tv-home .movie-search-submit{
+      body.f2w-main-page.f2w-smart-tv-home .movie-search-submit,
+      html.f2w-tv-search-device body .movie-search-submit{
         right:10px!important;width:50px!important;height:50px!important;
         min-width:50px!important;min-height:50px!important;font-size:19px!important;
         border-radius:11px!important
