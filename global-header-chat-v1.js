@@ -2866,3 +2866,16 @@ window.f2wOpenGuestDmAuthV98=function(mode){
     window.__f2wHeaderLayoutObserverV225=observer;
   }
 })();
+
+
+/* F2W unified movie search controller loader v1 */
+(()=>{
+  'use strict';
+  if(window.__f2wUnifiedSearchLoaderV1 || window.__f2wUnifiedMovieSearchV1) return;
+  window.__f2wUnifiedSearchLoaderV1 = true;
+  const script = document.createElement('script');
+  script.src = '/f2w-search-unified-v1.js?v=20261215-unified-search-v1';
+  script.async = true;
+  script.dataset.f2wUnifiedSearch = '1';
+  (document.head || document.documentElement).appendChild(script);
+})();
