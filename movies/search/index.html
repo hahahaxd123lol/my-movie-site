@@ -725,10 +725,8 @@ body.f2w-movie-search-page{
     input.readOnly=false;
     input.removeAttribute('readonly');
   };
-  window.v18HeaderMovieSearch=function(value){
-    if(!movie)return;
-    const q=clean(value??movie.value);
-    if(movie.value!==q)movie.value=q;
+  window.v18HeaderMovieSearch=function(){
+    // Do not alter the input while a TV on-screen keyboard is composing.
   };
 
   if(movie){
@@ -736,8 +734,7 @@ body.f2w-movie-search-page{
     movie.setAttribute('autocomplete','off');
     movie.setAttribute('inputmode','search');
     movie.setAttribute('enterkeyhint','search');
-    movie.addEventListener('input',()=>{const q=clean(movie.value);if(movie.value!==q)movie.value=q;});
-    movie.addEventListener('compositionend',()=>{const q=clean(movie.value);if(movie.value!==q)movie.value=q;});
+    // Let TV/IME keyboards finish composing. Query cleanup happens on submit.
     movie.addEventListener('keydown',event=>{
       if(event.isComposing||event.keyCode===229)return;
       if(!['Enter','Search','Go'].includes(event.key)&&event.code!=='NumpadEnter')return;
