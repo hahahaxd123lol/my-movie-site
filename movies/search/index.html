@@ -458,8 +458,38 @@ body.f2w-movie-search-page{
   'use strict';
 
   const API_KEY='925c48dd6e24fd5e975fe224238bbb45';
+  function normaliseRepeatedQuery(value){
+    const raw=String(value??'').trim().replace(/\\s+/g,' ');
+    if(!raw)return '';
+    const compact=raw.replace(/\\s/g,'');
+    const lower=compact.toLocaleLowerCase();
+    for(let size=3;size<=Math.floor(compact.length/2);size++){
+      if(compact.length%size!==0)continue;
+      const count=compact.length/size;
+      if(count<2)continue;
+      const unit=compact.slice(0,size);
+      if(unit.repeat(count).toLocaleLowerCase()===lower)return unit;
+    }
+    const words=raw.split(' ');
+    for(let block=1;block<=Math.floor(words.length/3);block++){
+      if(words.length%block!==0)continue;
+      if(words.length/block<3)continue;
+      let same=true;
+      for(let i=block;i<words.length;i++){
+        if(words[i].toLocaleLowerCase()!==words[i%block].toLocaleLowerCase()){same=false;break;}
+      }
+      if(same)return words.slice(0,block).join(' ');
+    }
+    return raw;
+  }
+  window.f2wNormalizeMovieSearchQuery=normaliseRepeatedQuery;
   const params=new URLSearchParams(location.search);
-  const query=String(params.get('q')||'').trim();
+  const rawQuery=String(params.get('q')||'').trim();
+  const query=normaliseRepeatedQuery(rawQuery);
+  if(query&&query!==rawQuery){
+    params.set('q',query);
+    history.replaceState(null,'',location.pathname+'?'+params.toString());
+  }
   const page=Math.max(1,Number(params.get('page'))||1);
 
   const queryEl=document.getElementById('f2w-ms-query');
@@ -635,15 +665,59 @@ body.f2w-movie-search-page{
 
   const movie=document.getElementById('movie-search');
   const users=document.getElementById('user-search');
+  let navigating=false;
+  let lastQuery='';
+  let lastQueryAt=0;
+
+  const clean=value=>{
+    const normaliser=window.f2wNormalizeMovieSearchQuery;
+    const raw=String(value||'').trim().replace(/\\s+/g,' ');
+    return (typeof normaliser==='function'?normaliser(raw):raw).slice(0,120);
+  };
+
+  function submitMovieSearch(){
+    if(navigating||!movie)return false;
+    const q=clean(movie.value);
+    if(!q)return false;
+    movie.value=q;
+    const now=Date.now();
+    if(q.toLowerCase()===lastQuery.toLowerCase()&&now-lastQueryAt<1800)return false;
+    lastQuery=q;lastQueryAt=now;navigating=true;
+    location.assign(`/movies/search/?q=${encodeURIComponent(q)}&page=1`);
+    return false;
+  }
 
   if(movie){
     movie.removeAttribute('readonly');
+    movie.setAttribute('autocomplete','off');
+    movie.setAttribute('inputmode','search');
+    movie.setAttribute('enterkeyhint','search');
+    movie.addEventListener('input',()=>{const q=clean(movie.value);if(movie.value!==q)movie.value=q;});
+    movie.addEventListener('compositionend',()=>{const q=clean(movie.value);if(movie.value!==q)movie.value=q;});
     movie.addEventListener('keydown',event=>{
-      if(event.key!=='Enter'||event.isComposing)return;
-      event.preventDefault();
-      const q=String(movie.value||'').trim();
-      if(q)location.href=`/movies/search/?q=${encodeURIComponent(q)}&page=1`;
-    });
+      if(event.isComposing||event.keyCode===229)return;
+      if(!['Enter','Search','Go'].includes(event.key)&&event.code!=='NumpadEnter')return;
+      event.preventDefault();event.stopImmediatePropagation();submitMovieSearch();
+    },true);
+    movie.addEventListener('keyup',event=>{
+      if(event.key==='Search'||event.key==='Go'){
+        event.preventDefault();event.stopImmediatePropagation();submitMovieSearch();
+      }
+    },true);
+    movie.addEventListener('search',event=>{
+      event.preventDefault();event.stopImmediatePropagation();submitMovieSearch();
+    },true);
+
+    const container=movie.closest('.search-container');
+    if(container&&!container.querySelector('.movie-search-submit')){
+      const button=document.createElement('button');
+      button.type='button';button.className='movie-search-submit';
+      button.setAttribute('aria-label','Search movies and TV shows');
+      button.title='Search movies and TV shows';
+      button.innerHTML='<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>';
+      button.addEventListener('click',submitMovieSearch);
+      container.appendChild(button);
+    }
   }
 
   if(users){
@@ -665,12 +739,19 @@ body.f2w-movie-search-page{
   window.openMyProfile=function(){ location.href='/profile/'; };
 
   document.addEventListener('click',event=>{
+    const button=event.target?.closest?.('.movie-search-submit');
+    if(button){
+      event.preventDefault();event.stopImmediatePropagation();submitMovieSearch();
+      return;
+    }
     if(!event.target.closest('.f2w-genre-wrap')){
       document.getElementById('f2w-genre-menu')?.classList.remove('show');
     }
-  });
+  },true);
+
+  window.addEventListener('pageshow',()=>{navigating=false;lastQuery='';lastQueryAt=0;},{passive:true});
 })();
-/* f2w-force-save:movie-search-header-v114:1788291301 */
+ /* f2w-force-save:movie-search-single-submit-v130 */
 </script>
 
 <script src="/page-transitions-v135.js?v=183-20260902" defer></script>
