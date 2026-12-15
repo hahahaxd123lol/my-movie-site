@@ -1960,16 +1960,9 @@
   }
 
   function normaliseLiveInput(event){
-    const input=event.target?.closest?.('#movie-search,.movie-search-container input');
-    if(!input)return;
-    const query=clean(input.value);
-    if(input.value!==query){
-      const start=Number.isInteger(input.selectionStart)?input.selectionStart:null;
-      input.value=query;
-      if(start!==null){
-        try{input.setSelectionRange(query.length,query.length)}catch{}
-      }
-    }
+    // Do not rewrite the field while a TV on-screen keyboard is composing.
+    // Repetition cleanup is applied once, at the submission boundary.
+    return;
   }
 
   function interceptKeyboard(event){
