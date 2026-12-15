@@ -8786,70 +8786,192 @@ body.f2w-auth-v67-open {
 
 
 
-<script id="f2w-smart-tv-home-v2">
+<script id="f2w-search-controller-v3">
 (()=>{
  'use strict';
- if(window.__f2wSmartTVHomeV2)return;
- window.__f2wSmartTVHomeV2=true;
+ if(window.__f2wSearchControllerV3)return;
+ window.__f2wSearchControllerV3=true;
+
  const ua=String(navigator.userAgent||'');
- const tvUA=/(smart[- ]?tv|tizen|web0s|webos|netcast|hbbtv|bravia|android\s?tv|google\s?tv|aft[a-z0-9]*|appletv|roku|viera|vidaa|hisense|philips tv)/i.test(ua);
- // Many TV browsers report a generic Chromium UA. Their remote-control
- // environment is typically coarse/no-hover on a wide landscape viewport.
- const tvInput=window.matchMedia&&window.matchMedia('(hover: none) and (pointer: coarse) and (min-width: 1000px)').matches;
- if(!tvUA&&!tvInput)return;
- document.documentElement.classList.add('f2w-smart-tv');
- document.body?.classList.add('f2w-smart-tv-home');
+ const tvUA=/(smart[- ]?tv|tizen|web0s|webos|netcast|hbbtv|bravia|android\\s?tv|google\\s?tv|aft[a-z0-9]*|appletv|roku|viera|vidaa|hisense|philips tv)/i.test(ua);
+ const tvInput=!!(window.matchMedia&&window.matchMedia('(hover: none) and (pointer: coarse) and (min-width: 1000px)').matches);
+ const isTV=tvUA||tvInput;
+ if(isTV){
+   document.documentElement.classList.add('f2w-smart-tv');
+   document.body?.classList.add('f2w-smart-tv-home');
+ }
+
  const inputId='movie-search';
- let timer=0,lastSearch='';
+ let lastSubmittedQuery='';
+ let lastSubmittedAt=0;
+
  function collapseRepeatedWholeQuery(value){
-   const raw=String(value||'');
-   const lower=raw.toLocaleLowerCase();
-   for(let size=6;size<=Math.floor(raw.length/2);size++){
-     if(raw.length%size!==0)continue;
-     const count=raw.length/size;
+   const raw=String(value??'');
+   const clean=raw.trim();
+   if(!clean)return raw;
+   const lower=clean.toLocaleLowerCase();
+
+   // Some TV on-screen keyboards append the complete query more than once.
+   // Detect any repeated chunk size, including short words such as "hello".
+   for(let size=1;size<=Math.floor(clean.length/2);size++){
+     if(clean.length%size!==0)continue;
+     const count=clean.length/size;
      if(count<2)continue;
-     const unit=lower.slice(0,size);
-     if(unit.repeat(count)===lower)return raw.slice(0,size);
+     const unit=clean.slice(0,size);
+     if(unit.repeat(count).toLocaleLowerCase()===lower)return unit;
+   }
+
+   // Also catch repeated phrases separated by spaces (for example,
+   // "hello hello hello") while leaving ordinary two-word titles alone.
+   const words=clean.split(/\\s+/);
+   for(let block=1;block<=Math.floor(words.length/3);block++){
+     if(words.length%block!==0)continue;
+     const count=words.length/block;
+     if(count<3)continue;
+     let repeated=true;
+     for(let i=block;i<words.length;i++){
+       if(words[i].toLocaleLowerCase()!==words[i%block].toLocaleLowerCase()){
+         repeated=false;break;
+       }
+     }
+     if(repeated)return words.slice(0,block).join(' ');
    }
    return raw;
  }
- function submit(value){
-   const query=String(value||'').trim();
-   if(!query||query===lastSearch)return;
-   lastSearch=query;
-   if(typeof window.searchMedia==='function')window.searchMedia(query);
+
+ function cleanQuery(value){
+   return collapseRepeatedWholeQuery(value).trim().replace(/\\s+/g,' ');
  }
- function handle(value){
+
+ function syncInput(value){
    const input=document.getElementById(inputId);
-   const clean=collapseRepeatedWholeQuery(value);
+   const clean=collapseRepeatedWholeQuery(value??input?.value??'');
    if(input&&input.value!==clean)input.value=clean;
-   clearTimeout(timer);
-   if(!clean.trim()){lastSearch='';return;}
-   timer=setTimeout(()=>submit(clean),650);
+   return clean;
  }
- window.v18HeaderMovieSearch=handle;
+
+ function submitMovieSearch(value){
+   const input=document.getElementById(inputId);
+   const query=cleanQuery(value??input?.value??'');
+   if(!query)return false;
+   if(input&&input.value!==query)input.value=query;
+
+   // TV keyboards may emit Enter, Search and a native "search" event
+   // for the same action. Treat those as one submission.
+   const now=Date.now();
+   if(query.toLocaleLowerCase()===lastSubmittedQuery.toLocaleLowerCase()&&now-lastSubmittedAt<1800)return false;
+   lastSubmittedQuery=query;
+   lastSubmittedAt=now;
+
+   if(typeof window.searchMedia!=='function'){
+     console.warn('Movie search is not ready yet.');
+     return false;
+   }
+   try{
+     input?.blur();
+     window.searchMedia(query);
+     return true;
+   }catch(error){
+     console.error('Could not submit movie search:',error);
+     return false;
+   }
+ }
+
+ window.v18HeaderMovieSearch=function(value){
+   // Typing only updates the field. Search runs once after an explicit
+   // Enter/Search key or a click on the Search button.
+   syncInput(value);
+ };
  window.protectMovieSearchField=function(input){
-   if(!input){return;}
+   if(!input)return;
    input.readOnly=false;
    input.removeAttribute('readonly');
  };
+ window.f2wSubmitMovieSearch=()=>submitMovieSearch();
+
+ function installSearchButton(input){
+   const container=input?.closest('.search-container');
+   if(!container||container.querySelector('.movie-search-submit'))return;
+   const button=document.createElement('button');
+   button.type='button';
+   button.className='movie-search-submit';
+   button.setAttribute('aria-label','Search movies and TV shows');
+   button.setAttribute('title','Search movies and TV shows');
+   button.innerHTML='<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>';
+   button.addEventListener('click',()=>submitMovieSearch(input.value));
+   container.appendChild(button);
+ }
+
+ function installStyles(){
+   const id='f2w-search-controller-v3-style';
+   let style=document.getElementById(id);
+   if(!style){style=document.createElement('style');style.id=id;}
+   style.textContent=`
+     body.f2w-main-page>header .search-container{position:relative!important}
+     body.f2w-main-page>header #movie-search{padding-right:48px!important}
+     body.f2w-main-page>header .movie-search-submit{
+       position:absolute!important;right:6px!important;top:50%!important;
+       transform:translateY(-50%)!important;z-index:5!important;
+       display:grid!important;place-items:center!important;
+       width:34px!important;height:34px!important;min-width:34px!important;
+       min-height:34px!important;margin:0!important;padding:0!important;
+       border:1px solid rgba(255,255,255,.14)!important;border-radius:8px!important;
+       background:rgba(255,255,255,.07)!important;color:#f8fafc!important;
+       font-size:13px!important;cursor:pointer!important;
+     }
+     body.f2w-main-page>header .movie-search-submit:hover,
+     body.f2w-main-page>header .movie-search-submit:focus-visible{
+       border-color:var(--accent,#e50914)!important;
+       background:rgba(229,9,20,.2)!important;color:#fff!important;
+     }
+     body.f2w-main-page.f2w-smart-tv-home>header .movie-search-submit{
+       right:10px!important;width:50px!important;height:50px!important;
+       min-width:50px!important;min-height:50px!important;font-size:19px!important;
+       border-radius:11px!important;
+     }
+   `;
+   (document.head||document.documentElement).appendChild(style);
+ }
+
  function init(){
    const input=document.getElementById(inputId);
    if(input){
-     input.readOnly=false;input.removeAttribute('readonly');
+     input.readOnly=false;
+     input.removeAttribute('readonly');
      input.setAttribute('autocomplete','off');
-     input.addEventListener('keydown',event=>{
-       if(event.key==='Enter'&&!event.isComposing){
-         event.preventDefault();clearTimeout(timer);
-         submit(collapseRepeatedWholeQuery(input.value));
-       }
-     },true);
-     input.addEventListener('search',()=>handle(input.value));
+     input.setAttribute('inputmode','search');
+     input.setAttribute('enterkeyhint','search');
+     installSearchButton(input);
+     if(!input.dataset.f2wSearchControllerV3){
+       input.dataset.f2wSearchControllerV3='1';
+       input.addEventListener('input',()=>syncInput(input.value));
+       input.addEventListener('compositionend',()=>syncInput(input.value));
+       input.addEventListener('keydown',event=>{
+         if(event.isComposing||event.keyCode===229)return;
+         if(event.key==='Enter'||event.key==='Search'||event.key==='Go'){
+           event.preventDefault();
+           event.stopPropagation();
+           submitMovieSearch(input.value);
+         }
+       },true);
+       input.addEventListener('keyup',event=>{
+         if(event.key==='Search'||event.key==='Go')submitMovieSearch(input.value);
+       },true);
+       input.addEventListener('search',()=>submitMovieSearch(input.value));
+     }
    }
    const userInput=document.getElementById('user-search');
-   if(userInput){userInput.readOnly=false;userInput.removeAttribute('readonly');}
+   if(isTV&&userInput){
+     userInput.readOnly=false;
+     userInput.removeAttribute('readonly');
+   }
+   installStyles();
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
+ window.addEventListener('load',init,{once:true});
+ window.addEventListener('pageshow',()=>setTimeout(init,0),{passive:true});
 })();
 </script>
 
