@@ -1830,12 +1830,12 @@
   let lastSubmittedAt=0;
 
   function normaliseRepeatedQuery(value){
-    const raw=String(value??'').trim().replace(/\\s+/g,' ');
+    const raw=String(value??'').trim().replace(/\s+/g,' ');
     if(!raw)return '';
 
     // Detect concatenated repeats of the entire query, including short
     // titles such as "hellohellohello" from some TV on-screen keyboards.
-    const compact=raw.replace(/\\s/g,'');
+    const compact=raw;
     const lower=compact.toLocaleLowerCase();
     for(let size=3;size<=Math.floor(compact.length/2);size++){
       if(compact.length%size!==0)continue;
