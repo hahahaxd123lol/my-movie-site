@@ -663,6 +663,11 @@ body.f2w-movie-search-page{
 (() => {
   'use strict';
 
+  const ua=String(navigator.userAgent||'');
+  const tvUA=/(smart[- ]?tv|tizen|web0s|webos|netcast|hbbtv|bravia|android\\s?tv|google\\s?tv|aft[a-z0-9]*|appletv|roku|viera|vidaa|hisense|philips tv)/i.test(ua);
+  const tvInput=!!(window.matchMedia&&window.matchMedia('(hover: none) and (pointer: coarse) and (min-width: 1000px)').matches);
+  if(tvUA||tvInput)document.documentElement.classList.add('f2w-tv-search-device');
+
   const movie=document.getElementById('movie-search');
   const users=document.getElementById('user-search');
   let navigating=false;
@@ -686,6 +691,34 @@ body.f2w-movie-search-page{
     location.assign(`/movies/search/?q=${encodeURIComponent(q)}&page=1`);
     return false;
   }
+
+  const searchStyle=document.createElement('style');
+  searchStyle.id='f2w-movie-search-submit-v130';
+  searchStyle.textContent=`
+    body.f2w-main-page .search-container{position:relative!important}
+    body.f2w-main-page #movie-search{padding-right:48px!important}
+    body.f2w-main-page .movie-search-submit{
+      position:absolute!important;right:6px!important;top:50%!important;
+      transform:translateY(-50%)!important;z-index:5!important;
+      display:grid!important;place-items:center!important;
+      width:34px!important;height:34px!important;min-width:34px!important;
+      min-height:34px!important;margin:0!important;padding:0!important;
+      border:1px solid rgba(255,255,255,.14)!important;border-radius:8px!important;
+      background:rgba(255,255,255,.07)!important;color:#f8fafc!important;
+      font-size:13px!important;cursor:pointer!important
+    }
+    body.f2w-main-page .movie-search-submit:hover,
+    body.f2w-main-page .movie-search-submit:focus-visible{
+      border-color:var(--accent,#e50914)!important;
+      background:rgba(229,9,20,.2)!important;color:#fff!important
+    }
+    html.f2w-tv-search-device body .movie-search-submit{
+      right:10px!important;width:50px!important;height:50px!important;
+      min-width:50px!important;min-height:50px!important;font-size:19px!important;
+      border-radius:11px!important
+    }
+  `;
+  (document.head||document.documentElement).appendChild(searchStyle);
 
   window.protectMovieSearchField=function(input){
     if(!input)return;
