@@ -8793,7 +8793,7 @@ body.f2w-auth-v67-open {
  window.__f2wSearchControllerV3=true;
 
  const ua=String(navigator.userAgent||'');
- const tvUA=/(smart[- ]?tv|tizen|web0s|webos|netcast|hbbtv|bravia|android\\s?tv|google\\s?tv|aft[a-z0-9]*|appletv|roku|viera|vidaa|hisense|philips tv)/i.test(ua);
+ const tvUA=/(smart[- ]?tv|tizen|web0s|webos|netcast|hbbtv|bravia|android\s?tv|google\s?tv|aft[a-z0-9]*|appletv|roku|viera|vidaa|hisense|philips tv)/i.test(ua);
  const tvInput=!!(window.matchMedia&&window.matchMedia('(hover: none) and (pointer: coarse) and (min-width: 1000px)').matches);
  const isTV=tvUA||tvInput;
  if(isTV){
@@ -8823,7 +8823,7 @@ body.f2w-auth-v67-open {
 
    // Also catch repeated phrases separated by spaces (for example,
    // "hello hello hello") while leaving ordinary two-word titles alone.
-   const words=clean.split(/\\s+/);
+   const words=clean.split(/\s+/);
    for(let block=1;block<=Math.floor(words.length/3);block++){
      if(words.length%block!==0)continue;
      const count=words.length/block;
@@ -8840,7 +8840,7 @@ body.f2w-auth-v67-open {
  }
 
  function cleanQuery(value){
-   return collapseRepeatedWholeQuery(value).trim().replace(/\\s+/g,' ');
+   return collapseRepeatedWholeQuery(value).trim().replace(/\s+/g,' ');
  }
 
  function syncInput(value){
