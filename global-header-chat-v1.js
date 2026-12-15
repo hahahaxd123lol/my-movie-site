@@ -1817,17 +1817,55 @@
 // f2w-force-save:autocomplete-display-name-v83:1788226300
 
 /* ============================================================
-   F2W v111 — DEDICATED SITE-WIDE MOVIE SEARCH PAGE
+   F2W v130 — SINGLE SITE-WIDE MOVIE SEARCH HANDLER
+   Normalise duplicated TV keyboard text and submit exactly once.
    ============================================================ */
 (() => {
   'use strict';
-  if(window.__f2wMovieSearchV111)return;
-  window.__f2wMovieSearchV111=true;
+  if(window.__f2wMovieSearchV130)return;
+  window.__f2wMovieSearchV130=true;
 
   let navigating=false;
+  let lastSubmitted='';
+  let lastSubmittedAt=0;
+
+  function normaliseRepeatedQuery(value){
+    const raw=String(value??'').trim().replace(/\\s+/g,' ');
+    if(!raw)return '';
+
+    // Detect concatenated repeats of the entire query, including short
+    // titles such as "hellohellohello" from some TV on-screen keyboards.
+    const compact=raw.replace(/\\s/g,'');
+    const lower=compact.toLocaleLowerCase();
+    for(let size=3;size<=Math.floor(compact.length/2);size++){
+      if(compact.length%size!==0)continue;
+      const repeats=compact.length/size;
+      if(repeats<2)continue;
+      const unit=compact.slice(0,size);
+      if(unit.repeat(repeats).toLocaleLowerCase()===lower)return unit;
+    }
+
+    // Detect repeated whole phrases separated by spaces. Require at least
+    // three copies so ordinary two-word titles/searches are not changed.
+    const words=raw.split(' ');
+    for(let block=1;block<=Math.floor(words.length/3);block++){
+      if(words.length%block!==0)continue;
+      const repeats=words.length/block;
+      if(repeats<3)continue;
+      let same=true;
+      for(let i=block;i<words.length;i++){
+        if(words[i].toLocaleLowerCase()!==words[i%block].toLocaleLowerCase()){
+          same=false;break;
+        }
+      }
+      if(same)return words.slice(0,block).join(' ');
+    }
+
+    return raw;
+  }
 
   function clean(value){
-    return String(value||'').trim().replace(/\s+/g,' ').slice(0,120);
+    return normaliseRepeatedQuery(value).slice(0,120);
   }
 
   function findInput(){
@@ -1853,41 +1891,137 @@
     const query=clean(input?.value);
     if(!query)return false;
 
+    if(input&&input.value!==query)input.value=query;
+
+    const now=Date.now();
+    if(query.toLocaleLowerCase()===lastSubmitted.toLocaleLowerCase()&&now-lastSubmittedAt<1800){
+      return false;
+    }
+    lastSubmitted=query;
+    lastSubmittedAt=now;
+
     hideAutocomplete(input);
     navigating=true;
 
-    // Real dedicated page. Same tab/window.
+    // One route for desktop, mobile and TV remote keyboards.
     location.assign(`/movies/search/?q=${encodeURIComponent(query)}&page=1`);
     return false;
   }
 
-  window.submitMovieDirectorySearch=submit;
+  function installSearchButton(){
+    const input=findInput();
+    const container=input?.closest?.('.search-container,.movie-search-container');
+    if(!input||!container||container.querySelector('.movie-search-submit'))return;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='movie-search-submit';
+    button.setAttribute('aria-label','Search movies and TV shows');
+    button.setAttribute('title','Search movies and TV shows');
+    button.innerHTML='<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>';
+    container.appendChild(button);
+  }
 
-  document.addEventListener('keydown',event=>{
+  function installSearchButtonStyles(){
+    const id='f2w-movie-search-submit-v130';
+    let style=document.getElementById(id);
+    if(!style){style=document.createElement('style');style.id=id;}
+    style.textContent=`
+      body.f2w-main-page .search-container,
+      body.f2w-main-page .movie-search-container{position:relative!important}
+      body.f2w-main-page #movie-search{padding-right:48px!important}
+      body.f2w-main-page .movie-search-submit{
+        position:absolute!important;right:6px!important;top:50%!important;
+        transform:translateY(-50%)!important;z-index:5!important;
+        display:grid!important;place-items:center!important;
+        width:34px!important;height:34px!important;min-width:34px!important;
+        min-height:34px!important;margin:0!important;padding:0!important;
+        border:1px solid rgba(255,255,255,.14)!important;border-radius:8px!important;
+        background:rgba(255,255,255,.07)!important;color:#f8fafc!important;
+        font-size:13px!important;cursor:pointer!important
+      }
+      body.f2w-main-page .movie-search-submit:hover,
+      body.f2w-main-page .movie-search-submit:focus-visible{
+        border-color:var(--accent,#e50914)!important;
+        background:rgba(229,9,20,.2)!important;color:#fff!important
+      }
+      body.f2w-main-page.f2w-smart-tv-home .movie-search-submit{
+        right:10px!important;width:50px!important;height:50px!important;
+        min-width:50px!important;min-height:50px!important;font-size:19px!important;
+        border-radius:11px!important
+      }
+    `;
+    (document.head||document.documentElement).appendChild(style);
+  }
+
+  function normaliseLiveInput(event){
     const input=event.target?.closest?.('#movie-search,.movie-search-container input');
-    if(!input || event.key!=='Enter' || event.isComposing)return;
+    if(!input)return;
+    const query=clean(input.value);
+    if(input.value!==query){
+      const start=Number.isInteger(input.selectionStart)?input.selectionStart:null;
+      input.value=query;
+      if(start!==null){
+        try{input.setSelectionRange(query.length,query.length)}catch{}
+      }
+    }
+  }
 
+  function interceptKeyboard(event){
+    const input=event.target?.closest?.('#movie-search,.movie-search-container input');
+    if(!input||event.isComposing||event.keyCode===229)return;
+    if(!['Enter','Search','Go'].includes(event.key)&&event.code!=='NumpadEnter')return;
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
     submit();
+  }
+
+  function interceptNativeSearch(event){
+    const input=event.target?.closest?.('#movie-search,.movie-search-container input');
+    if(!input)return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    submit();
+  }
+
+  document.addEventListener('input',normaliseLiveInput,true);
+  document.addEventListener('compositionend',normaliseLiveInput,true);
+  document.addEventListener('keydown',interceptKeyboard,true);
+  document.addEventListener('keyup',event=>{
+    if(event.key==='Search'||event.key==='Go'){
+      interceptKeyboard(event);
+    }
   },true);
+  document.addEventListener('search',interceptNativeSearch,true);
 
   document.addEventListener('click',event=>{
     const button=event.target?.closest?.(
       '.movie-search-submit,[data-movie-search-submit],button[onclick*="submitMovieDirectorySearch"]'
     );
     if(!button)return;
-
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
     submit();
   },true);
 
-  window.addEventListener('pageshow',()=>{navigating=false;},{passive:true});
+  function boot(){
+    installSearchButton();
+    installSearchButtonStyles();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
+  else boot();
+  window.addEventListener('pageshow',()=>{
+    navigating=false;
+    lastSubmitted='';
+    lastSubmittedAt=0;
+    boot();
+  },{passive:true});
+
+  window.submitMovieDirectorySearch=submit;
 })();
-// f2w-force-save:dedicated-movie-search-v111:1788290601
+// f2w-force-save:movie-search-single-submit-v130:20261215
 
 /* ============================================================
    F2W v91 — SITE-WIDE GENRE NAVIGATION
