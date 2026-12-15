@@ -671,7 +671,7 @@ body.f2w-movie-search-page{
 
   const clean=value=>{
     const normaliser=window.f2wNormalizeMovieSearchQuery;
-    const raw=String(value||'').trim().replace(/\\s+/g,' ');
+    const raw=String(value||'').trim().replace(/\s+/g,' ');
     return (typeof normaliser==='function'?normaliser(raw):raw).slice(0,120);
   };
 
