@@ -8832,10 +8832,9 @@ body.f2w-auth-v67-open {
    return raw;
  }
 
- window.v18HeaderMovieSearch=function(value){
-   const input=document.getElementById('movie-search');
-   const clean=cleanRepeatedQuery(value??input?.value??'');
-   if(input&&input.value!==clean)input.value=clean;
+ window.v18HeaderMovieSearch=function(){
+   // Keep TV keyboard composition untouched. The shared submit handler
+   // removes duplicated text only when the user submits the search.
  };
 
  window.protectMovieSearchField=function(input){
