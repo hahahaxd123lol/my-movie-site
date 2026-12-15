@@ -8793,7 +8793,7 @@ body.f2w-auth-v67-open {
  window.__f2wSearchControllerV3=true;
 
  const ua=String(navigator.userAgent||'');
- const tvUA=/(smart[- ]?tv|tizen|web0s|webos|netcast|hbbtv|bravia|android\\s?tv|google\\s?tv|aft[a-z0-9]*|appletv|roku|viera|vidaa|hisense|philips tv)/i.test(ua);
+ const tvUA=/(smart[- ]?tv|tizen|web0s|webos|netcast|hbbtv|bravia|android\s?tv|google\s?tv|aft[a-z0-9]*|appletv|roku|viera|vidaa|hisense|philips tv)/i.test(ua);
  const tvInput=!!(window.matchMedia&&window.matchMedia('(hover: none) and (pointer: coarse) and (min-width: 1000px)').matches);
  const isTV=tvUA||tvInput;
 
@@ -8803,9 +8803,9 @@ body.f2w-auth-v67-open {
  }
 
  function cleanRepeatedQuery(value){
-   const raw=String(value??'').trim().replace(/\\s+/g,' ');
+   const raw=String(value??'').trim().replace(/\s+/g,' ');
    if(!raw)return '';
-   const compact=raw.replace(/\\s/g,'');
+   const compact=raw;
    const lower=compact.toLocaleLowerCase();
 
    for(let size=3;size<=Math.floor(compact.length/2);size++){
