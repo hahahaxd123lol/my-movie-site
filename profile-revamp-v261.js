@@ -82,7 +82,10 @@
    items.forEach((item,index)=>{item.card.style.order=String(index)});
    state.cards.forEach(x=>x.card.classList.toggle('f2w-v261-hidden',!visible.has(x.card)));
    if(empty.parentElement!==grid)grid.appendChild(empty);
-   empty.hidden=items.length!==0;result.textContent=items.length?'Showing '+shown.length+' of '+items.length+' titles':'No titles found';
+   const notice=$('.profile-state,.private-profile-state',grid);
+   const waitingForContent=state.cards.length===0&&Boolean(notice);
+   empty.hidden=items.length!==0||waitingForContent;
+   result.textContent=waitingForContent?(notice.textContent||'').trim().replace(/\\s+/g,' ').slice(0,110):(items.length?'Showing '+shown.length+' of '+items.length+' titles':'No titles found');
    more.hidden=shown.length>=items.length||items.length===0;more.textContent='Show more ('+Math.max(0,items.length-shown.length)+' left)';
    root.classList.toggle('f2w-v261-compact-grid',state.compact);
    const density=$('#f2w-v261-density');if(density){density.setAttribute('aria-pressed',String(state.compact));density.innerHTML=state.compact?'<i class="fa-solid fa-grip"></i> Comfortable':'<i class="fa-solid fa-table-cells-large"></i> Compact'}
@@ -92,7 +95,7 @@
    state.cards=$$('.profile-fav-card',grid).map((card,index)=>{
     const title=$('.profile-fav-title',card)?.textContent?.trim()||'Untitled',type=(($('.profile-fav-type',card)?.textContent||'').toLowerCase().includes('tv')?'tv':'movie');
     const img=$('img',card);if(img){img.loading='lazy';img.decoding='async';img.fetchPriority='low'}
-    card.setAttribute('tabindex','0');card.setAttribute('role','link');card.setAttribute('aria-label','Open '+title);
+    card.setAttribute('tabindex','0');card.setAttribute('role','link');card.setAttribute('aria-label','Open '+title);if(!card.dataset.f2wV261Keybound){card.dataset.f2wV261Keybound='1';card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();card.click()}})}
     return {card,title:title.toLowerCase(),type:type,index:index};
    });state.page=1;apply();
   }
