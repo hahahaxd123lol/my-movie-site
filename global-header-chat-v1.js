@@ -2864,3 +2864,116 @@ window.f2wOpenGuestDmAuthV98=function(mode){
     window.__f2wHeaderLayoutObserverV225=observer;
   }
 })();
+
+
+/* F2W v278 — resilient desktop/TV header + mobile guest auth menu */
+(()=>{
+  'use strict';
+  if(window.__f2wHeaderGuardV278)return;
+  window.__f2wHeaderGuardV278=true;
+
+  const style=document.createElement('style');
+  style.id='f2w-header-guard-v278';
+  style.textContent=String.raw\`
+    @media(min-width:1181px){
+      body.f2w-main-page>header{
+        display:flex!important;flex-flow:row wrap!important;align-items:center!important;
+        width:100%!important;max-width:100%!important;height:auto!important;
+        min-height:82px!important;max-height:none!important;overflow:visible!important;
+        gap:8px!important;padding:10px 12px!important;box-sizing:border-box!important
+      }
+      body.f2w-main-page>header>.logo{
+        flex:0 0 126px!important;width:126px!important;min-width:126px!important;max-width:126px!important
+      }
+      body.f2w-main-page>header>.logo .logo-image{width:126px!important;max-width:126px!important}
+      body.f2w-main-page>header>.header-tools{
+        display:flex!important;position:static!important;flex:1 1 calc(100% - 145px)!important;
+        flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;
+        align-content:center!important;gap:7px!important;width:auto!important;min-width:0!important;
+        height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+        padding:0!important;margin:0!important;transform:none!important
+      }
+      body.f2w-main-page>header .f2w-primary-nav{
+        display:flex!important;flex:0 1 auto!important;flex-flow:row nowrap!important;
+        align-items:center!important;min-width:0!important;width:auto!important;height:42px!important;gap:2px!important
+      }
+      body.f2w-main-page>header .f2w-search-pair{
+        display:flex!important;flex:1 1 260px!important;min-width:240px!important;
+        width:auto!important;max-width:520px!important;height:40px!important;gap:7px!important;margin:0 2px!important
+      }
+      body.f2w-main-page>header .f2w-action-cluster{
+        position:relative!important;display:flex!important;flex:0 1 auto!important;
+        flex-flow:row wrap!important;align-items:center!important;justify-content:flex-end!important;
+        grid-template-columns:none!important;grid-template-rows:none!important;
+        width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important;
+        gap:6px!important;margin:0 0 0 auto!important;overflow:visible!important
+      }
+      body.f2w-main-page>header .f2w-action-cluster>button[style*="display:none"],
+      body.f2w-main-page>header .f2w-action-cluster>button[style*="display: none"],
+      body.f2w-main-page>header .f2w-action-cluster>div[style*="display:none"],
+      body.f2w-main-page>header .f2w-action-cluster>div[style*="display: none"],
+      body.f2w-main-page>header #staff-control-nav[hidden]{
+        display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important
+      }
+      body.f2w-main-page>header .f2w-action-cluster>button,
+      body.f2w-main-page>header .f2w-action-cluster>.v17-notification-wrap,
+      body.f2w-main-page>header .f2w-action-cluster>.v17-notification-wrap>button{
+        position:static!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;
+        max-width:100%!important;height:40px!important;min-height:40px!important;
+        margin:0!important;transform:none!important;translate:none!important;box-sizing:border-box!important
+      }
+    }
+    @media(max-width:1180px){
+      body.f2w-home-page .f2w-mobile-auth-menu{
+        display:block!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;
+        margin:2px 0 0!important;padding:12px!important;border:1px solid rgba(120,150,180,.22)!important;
+        border-radius:14px!important;background:rgba(255,255,255,.035)!important
+      }
+      body.f2w-home-page .f2w-mobile-auth-menu-title{
+        margin:0 0 10px!important;color:#e8eef8!important;font:800 12px/1.3 Inter,system-ui,sans-serif!important;
+        letter-spacing:.08em!important;text-transform:uppercase!important
+      }
+      body.f2w-home-page .f2w-mobile-auth-menu .f2w-guest-brand{
+        display:block!important;width:100%!important;max-width:none!important;margin:0!important
+      }
+    }
+  \`;
+
+  let authCard=null,homeRail=null,originalNext=null,authMenu=null;
+  function syncGuestAuth(){
+    if(!document.body?.classList.contains('f2w-home-page'))return;
+    if(!authCard){
+      authCard=document.querySelector('.f2w-guest-rail>.f2w-guest-brand');
+      if(!authCard)return;
+      homeRail=authCard.parentNode;
+      originalNext=authCard.nextSibling;
+    }
+    const mobile=window.matchMedia?.('(max-width: 1180px)').matches||window.innerWidth<=1180;
+    if(mobile){
+      const tools=document.querySelector('body.f2w-main-page>header>.header-tools');
+      if(!tools)return;
+      if(!authMenu){
+        authMenu=document.createElement('section');
+        authMenu.className='f2w-mobile-auth-menu';
+        authMenu.setAttribute('aria-label','Account access');
+        const heading=document.createElement('div');
+        heading.className='f2w-mobile-auth-menu-title';
+        heading.textContent='Account access';
+        authMenu.appendChild(heading);
+      }
+      if(authCard.parentNode!==authMenu)authMenu.appendChild(authCard);
+      if(authMenu.parentNode!==tools)tools.appendChild(authMenu);
+    }else{
+      if(homeRail&&authCard.parentNode!==homeRail){
+        homeRail.insertBefore(authCard,originalNext&&originalNext.parentNode===homeRail?originalNext:null);
+      }
+      authMenu?.remove();
+    }
+  }
+  function ready(){syncGuestAuth();setTimeout(syncGuestAuth,250)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});
+  else ready();
+  window.addEventListener('resize',syncGuestAuth,{passive:true});
+  window.addEventListener('orientationchange',()=>setTimeout(syncGuestAuth,100),{passive:true});
+  window.addEventListener('pageshow',syncGuestAuth,{passive:true});
+})();
