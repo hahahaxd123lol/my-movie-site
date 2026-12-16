@@ -3051,3 +3051,153 @@ body.f2w-main-page>header #notification-menu,
     margin-left:0!important;
   }
 }
+
+
+/* F2W v226 — search fields keep their own space at every viewport. */
+@media (min-width:1181px) {
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair {
+    display:flex!important;
+    flex:1 1 360px!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    gap:8px!important;
+    width:100%!important;
+    min-width:360px!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container {
+    position:relative!important;
+    display:flex!important;
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:176px!important;
+    max-width:none!important;
+    height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>#movie-search,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container>#user-search {
+    display:block!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:40px!important;
+    min-height:40px!important;
+    padding-left:34px!important;
+    padding-right:46px!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>.movie-search-submit {
+    position:absolute!important;
+    top:50%!important;
+    right:5px!important;
+    transform:translateY(-50%)!important;
+    display:grid!important;
+    place-items:center!important;
+    width:30px!important;
+    min-width:30px!important;
+    max-width:30px!important;
+    height:30px!important;
+    min-height:30px!important;
+    max-height:30px!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+  }
+}
+@media (max-width:1180px) {
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container {
+    display:flex!important;
+    position:relative!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:42px!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>#movie-search,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container>#user-search {
+    display:block!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:42px!important;
+    min-height:42px!important;
+    padding-left:34px!important;
+    padding-right:46px!important;
+    box-sizing:border-box!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>.movie-search-submit {
+    position:absolute!important;
+    top:50%!important;
+    right:5px!important;
+    transform:translateY(-50%)!important;
+    width:30px!important;
+    min-width:30px!important;
+    max-width:30px!important;
+    height:30px!important;
+    min-height:30px!important;
+    max-height:30px!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+  }
+}
+@media (max-width:620px) {
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+    flex:0 0 auto!important;
+  }
+}
+@media (min-width:1000px) and (hover:none) and (pointer:coarse) {
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair {
+    min-width:400px!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container {
+    min-width:196px!important;
+  }
+  html.f2w-tv-search-device body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>#movie-search,
+  body.f2w-main-page.f2w-smart-tv-home>header>.header-tools>.f2w-search-pair>.search-container>#movie-search {
+    padding-right:70px!important;
+  }
+  html.f2w-tv-search-device body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>.movie-search-submit,
+  body.f2w-main-page.f2w-smart-tv-home>header>.header-tools>.f2w-search-pair>.search-container>.movie-search-submit {
+    right:10px!important;
+    width:50px!important;
+    min-width:50px!important;
+    max-width:50px!important;
+    height:50px!important;
+    min-height:50px!important;
+    max-height:50px!important;
+  }
+}
+/* f2w-force-save:header-search-fit-v226:20261216 */
