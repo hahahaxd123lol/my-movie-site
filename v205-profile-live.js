@@ -94,7 +94,12 @@ function paintWatch(full=false){
  const clock=host.querySelector('.f2w-v201-clock'),badge=host.querySelector('.f2w-v201-state');
  const track=host.querySelector('.f2w-v205-progress-track'),fill=host.querySelector('.f2w-v205-progress-fill');
  const activity=host.querySelector('.f2w-current-watching-live');
- if(activity)activity.textContent=activityLabel(st);
+ if(activity){
+  const dot=activity.querySelector('i');
+  activity.replaceChildren();
+  if(dot)activity.appendChild(dot);
+  activity.appendChild(document.createTextNode(' '+activityLabel(st)));
+ }
  if(clock)clock.textContent=pos==null?(dur?'— / '+fmt(dur):'Timestamp unavailable'):fmt(pos)+(dur?' / '+fmt(dur):'');
  if(badge){
   badge.className='f2w-v201-state '+st;

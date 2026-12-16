@@ -9,6 +9,7 @@ const $=s=>document.querySelector(s);
 const frame=()=>$('#video-frame');
 let telemetry={position:0,duration:0,status:'unknown',positionAt:0,statusKnown:false,positionKnown:false,source:'',updatedAt:0};
 let heartbeatTimer=0,busy=false,immediateTimer=0,lastImmediateAt=0,telemetryWatchdog=0,lastPositionSample=null,lastPositionSampleAt=0,stablePositionSince=0;
+let pendingExitHeartbeat=false;
 let creditBucket=0,lastCreditSampleAt=Date.now(),creditUserId='',creditAuthClient=null;
 let bc=null;
 try{bc=new BroadcastChannel('f2w-playback-v182')}catch{}
@@ -234,6 +235,7 @@ async function touchWatchPresence(){
 async function leaveWatchPresence(){const c=client();if(!presenceSessionId||!c?.rpc)return;try{await c.rpc('leave_presence_v203',{p_session_id:presenceSessionId})}catch{}}
 async function heartbeat(force=false){
   if(busy||(!force&&!visiblePlayback()))return;
+  if(pendingExitHeartbeat)pendingExitHeartbeat=false;
   const c=client();if(!c?.rpc||!c?.auth)return;const {id,type}=identity();if(!id)return;busy=true;
   try{
     const {data,error:sessionError}=await c.auth.getSession();
@@ -256,7 +258,7 @@ async function heartbeat(force=false){
     if(error)throw error;
     if(credit>0)creditBucket=Math.max(0,creditBucket-credit);
     broadcast({persisted:true});
-  }catch(err){console.warn('v182 playback heartbeat unavailable:',err?.message||err)}finally{busy=false}
+  }catch(err){console.warn('v182 playback heartbeat unavailable:',err?.message||err)}finally{busy=false;if(pendingExitHeartbeat)void heartbeat(true)}
 }
 
 let statePollTimer=0;
@@ -298,7 +300,16 @@ function start(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 window.addEventListener('pageshow',()=>{bindAuthRepair();lastCreditSampleAt=Date.now();if(!(window.__f2wGlobalPresenceAuthorityV224||window.__f2wGlobalPresenceAuthorityV210))touchWatchPresence();heartbeat()});
 document.addEventListener('visibilitychange',()=>{accrue();lastCreditSampleAt=Date.now();if(document.visibilityState==='visible')heartbeat()});
-window.addEventListener('pagehide',()=>{accrue();clearInterval(telemetryWatchdog);clearInterval(statePollTimer);clearInterval(presenceTimer);void heartbeat(true);if(!(window.__f2wGlobalPresenceAuthorityV224||window.__f2wGlobalPresenceAuthorityV210))void leaveWatchPresence()});
+window.addEventListener('pagehide',event=>{
+  accrue();
+  clearInterval(telemetryWatchdog);clearInterval(statePollTimer);clearInterval(presenceTimer);
+  if(telemetry.positionKnown){telemetry.position=Math.max(0,estimatedPosition());telemetry.positionAt=Date.now()}
+  telemetry.status=event.persisted?'paused':'stopped';
+  telemetry.statusKnown=true;telemetry.updatedAt=Date.now();
+  pendingExitHeartbeat=true;
+  void heartbeat(true);
+  if(!(window.__f2wGlobalPresenceAuthorityV224||window.__f2wGlobalPresenceAuthorityV210))void leaveWatchPresence()
+});
 })();
 // f2w-force-save:v182-watch-telemetry-pause-poster:20260902
 

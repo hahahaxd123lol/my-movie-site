@@ -11773,6 +11773,12 @@ body.profile-authenticated-owner #profile-root #profile-avatar-menu-btn.avatar-e
 
 <style id="f2w-profile-live-watch-layout-v206-css">
 /* Keep member activity visible inside the main identity card. */
+#profile-root .f2w-profile-presence{display:inline-flex!important;align-items:center!important;gap:7px!important;min-height:30px!important;white-space:nowrap!important}
+#profile-root .f2w-profile-presence-dot{display:inline-block!important;width:7px!important;height:7px!important;min-width:7px!important;border-radius:50%!important;background:#7b8798!important;box-shadow:0 0 0 3px rgba(123,135,152,.13)!important}
+#profile-root .f2w-profile-presence.online{color:#4ade80!important;border-color:rgba(74,222,128,.3)!important;background:rgba(74,222,128,.07)!important}
+#profile-root .f2w-profile-presence.online .f2w-profile-presence-dot{background:#4ade80!important;box-shadow:0 0 0 3px rgba(74,222,128,.13),0 0 12px rgba(74,222,128,.45)!important}
+#profile-root .f2w-profile-presence.offline{color:#a0aabd!important}
+#profile-root .f2w-profile-presence.offline .f2w-profile-presence-dot{background:#7b8798!important;box-shadow:0 0 0 3px rgba(123,135,152,.13)!important}
 #profile-root #profile-hero{grid-template-columns:150px minmax(0,1fr) minmax(265px,310px)!important;gap:clamp(18px,2.1vw,28px)!important;align-items:start!important}
 #profile-root #profile-hero>.f2w-profile-watching-in-hero{grid-column:3!important;grid-row:1!important;align-self:start!important;min-width:0!important;width:100%!important;margin:0!important;padding:15px!important;border:1px solid color-mix(in srgb,var(--accent) 28%,rgba(255,255,255,.12))!important;border-radius:17px!important;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),#080d15!important;box-shadow:0 15px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.04)!important;text-align:left!important}
 #profile-root .f2w-profile-watching-in-hero .profile-v16-panel-head{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px!important;padding:0 0 11px!important;margin:0 0 12px!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
