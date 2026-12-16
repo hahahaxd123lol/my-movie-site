@@ -202,7 +202,8 @@ html{overflow-y:scroll}
       if(profileMatch){
         // Some static hosts send unknown pretty URLs to /index.html. Load the
         // profile shell in-place so /profile/@username remains in the address bar.
-        fetch('/profile/index.html',{cache:'no-cache'}).then(r=>{
+        const profileShellUrl='/profile/index.html?v=267-profile-shell-cache-20261216';
+        fetch(profileShellUrl,{cache:'force-cache'}).then(r=>{
           if(!r.ok) throw new Error('profile shell unavailable');
           return r.text();
         }).then(html=>{document.open();document.write(html);document.close();}).catch(()=>{

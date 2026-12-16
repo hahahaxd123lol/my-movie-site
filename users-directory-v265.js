@@ -11,6 +11,26 @@
   const queryLabel=$('#f2w-us-query'), heading=$('#f2w-us-heading');
   const grid=$('#f2w-us-grid'), pages=$('#f2w-us-pages');
   if(!input||!grid||!pages)return;
+
+  const PROFILE_SHELL_URL='/profile/index.html?v=267-profile-shell-cache-20261216';
+  let profileShellWarmPromise=null;
+  function warmProfileShell(){
+    if(profileShellWarmPromise)return profileShellWarmPromise;
+    profileShellWarmPromise=fetch(PROFILE_SHELL_URL,{cache:'force-cache',credentials:'same-origin'})
+      .then(response=>{
+        if(!response.ok)throw new Error('Profile shell prefetch failed');
+        return response.arrayBuffer();
+      })
+      .catch(()=>{profileShellWarmPromise=null;});
+    return profileShellWarmPromise;
+  }
+  grid.addEventListener('pointerover',event=>{
+    if(event.target?.closest?.('a.f2w-us-card'))void warmProfileShell();
+  },{passive:true});
+  grid.addEventListener('focusin',event=>{
+    if(event.target?.closest?.('a.f2w-us-card'))void warmProfileShell();
+  });
+
   let client=window.f2wSupabase||window.chatSupabase||window.supabaseClient||null;
   if(!client&&window.supabase?.createClient){
     client=window.supabase.createClient(API,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});

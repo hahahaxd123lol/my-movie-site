@@ -6585,6 +6585,21 @@ setTimeout(loadLibraryFavorites,0);
     return Boolean(profileName&&accountName&&profileName===accountName);
   }
 
+  function isOwnFollowTarget(){
+    if(!viewedProfile)return false;
+    const profileId=String(viewedProfile.user_id||'').trim().toLowerCase();
+    const accountId=String(currentUser?.id||'').trim().toLowerCase();
+    if(profileId&&accountId&&profileId===accountId)return true;
+    let accountName='';
+    try{
+      accountName=String(
+        typeof currentProfileUsername==='function'?currentProfileUsername():''
+      ).trim().replace(/^@/,'').toLowerCase();
+    }catch{}
+    const profileName=String(viewedProfile.username||'').trim().replace(/^@/,'').toLowerCase();
+    return Boolean(profileName&&accountName&&profileName===accountName);
+  }
+
   function renderViewedProfile(){
     const root=document.getElementById('profile-hero');
     const name=document.getElementById('profile-name');
@@ -6850,10 +6865,9 @@ setTimeout(loadLibraryFavorites,0);
        * response still controls the public identity; the favorites RPC applies
        * its own private-profile ownership check in the database.
        */
-      await authReady;
       const controller=new AbortController();
       const timeout=setTimeout(()=>controller.abort(),6000);
-      favoritesPromise=Promise.resolve(chatSupabase.rpc('get_public_profile_favorites_v228',{p_username:username}));
+      favoritesPromise=authReady.then(()=>chatSupabase.rpc('get_public_profile_favorites_v228',{p_username:username}));
 
       let result;
       try{
@@ -6996,6 +7010,14 @@ setTimeout(loadLibraryFavorites,0);
       return;
     }
 
+    // The public profile is now painted. Finish auth hydration before deciding
+    // whether private favorites and personalized social controls are available.
+    await authReady;
+    if(requestGeneration!==f2wProfileLoadGeneration)return;
+    if(!viewedProfile || String(viewedProfile.username||'').toLowerCase()!==wantedUsername)return;
+    renderProfilePrivacy();
+    renderViewedFavorites();
+
     // Social counts load alongside favorites; neither blocks the other.
     void loadProfileSocial();
 
@@ -7091,7 +7113,7 @@ setTimeout(loadLibraryFavorites,0);
     toggle?.classList.toggle('active',isPrivate);
 
     if(followBtn){
-      const canFollow=Boolean(currentUser?.id&&viewedProfile?.user_id&&!own&&socialFeaturesAvailable);
+      const canFollow=Boolean(currentUser?.id&&viewedProfile?.user_id&&!isOwnFollowTarget()&&socialFeaturesAvailable);
       followBtn.hidden=!canFollow;
       followBtn.setAttribute('aria-hidden',String(!canFollow));
       followBtn.style.display=canFollow?'inline-flex':'none';
@@ -7169,7 +7191,7 @@ setTimeout(loadLibraryFavorites,0);
       return;
     }
 
-    if(!viewedProfile || isOwnViewedProfile() || !socialFeaturesAvailable)return;
+    if(!viewedProfile || isOwnFollowTarget() || !socialFeaturesAvailable)return;
 
     const button=document.getElementById('profile-follow-btn');
     if(button)button.disabled=true;
