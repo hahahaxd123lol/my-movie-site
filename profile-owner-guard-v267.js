@@ -88,33 +88,24 @@
     if (lastVerifiedProfileId === wantedProfileId) return authorised;
 
     const auth = client()?.auth;
-    if (!auth?.getSession) {
+    if (!auth?.getUser) {
       lastVerifiedProfileId = wantedProfileId;
       hideOwnerControls();
       return false;
     }
 
     try {
-      // The main profile page has already hydrated the signed-in user. Prefer that
-      // in-memory identity; otherwise read the locally cached Supabase session.
-      // This is UI visibility only. Profile writes remain protected by auth.uid()/RLS.
-      let sessionUser = knownSignedInUser();
-      if (!sessionUser?.id) {
-        const { data, error } = await auth.getSession();
-        if (run !== verificationRun) return false;
-        if (error) throw error;
-        sessionUser = data?.session?.user || null;
-      }
-
+      const { data, error } = await auth.getUser();
       if (run !== verificationRun) return false;
+
       const latestProfileId = profileId();
       if (latestProfileId !== wantedProfileId) {
         scheduleSync();
         return false;
       }
 
-      const sessionUserId = String(sessionUser?.id || '').trim();
-      const ok = Boolean(sessionUserId) && sessionUserId === wantedProfileId;
+      const sessionUserId = String(data?.user?.id || '').trim();
+      const ok = !error && Boolean(sessionUserId) && sessionUserId === wantedProfileId;
       lastVerifiedProfileId = wantedProfileId;
 
       if (ok) showOwnerControls();

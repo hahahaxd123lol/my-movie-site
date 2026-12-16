@@ -8518,9 +8518,12 @@ document.body.classList.remove('profile-authenticated-owner');
 
   async function revealProfileOwnerControlsIfAuthorized(){
     if(!viewedProfile)return false;
+
     try{
-      const {data,error}=await chatSupabase.auth.getSession();
-      const user=data?.session?.user||null;
+      // getUser() validates against Supabase Auth rather than trusting stale local session UI.
+      const {data,error}=await chatSupabase.auth.getUser();
+      const user=data?.user||null;
+
       if(error||!user||!viewedProfile||String(user.id)!==String(viewedProfile.user_id)){
         hideProfileOwnerControls();
         const editButton=document.getElementById('v199-edit-profile-btn');
@@ -8528,17 +8531,17 @@ document.body.classList.remove('profile-authenticated-owner');
         document.getElementById('f2w-v264-completion')?.remove();
         return false;
       }
+
       currentUser=user;
       document.body.classList.add('profile-authenticated-owner');
-      const avatarLabel=document.querySelector('.avatar-edit-label');
+
+          const avatarLabel=document.querySelector('.avatar-edit-label');
       const editPanel=document.querySelector('.profile-edit-panel');
       const privateControl=document.querySelector('.profile-private-control');
-      if(avatarLabel)avatarLabel.hidden=false;
+if(avatarLabel)avatarLabel.hidden=false;
       if(editPanel)editPanel.hidden=false;
       if(privateControl)privateControl.hidden=false;
-      const editButton=document.getElementById('v199-edit-profile-btn');
-      if(editButton)editButton.hidden=false;
-      return true;
+return true;
     }catch(error){
       console.error('Profile owner UI authorization failed:',error);
       hideProfileOwnerControls();
@@ -10984,16 +10987,6 @@ let f2wEditorLoadPromiseV225=null;
 
 async function ensureEditorDataV225(){
   if(f2wEditorDataReadyV225)return profileObj()||{};
-
-  const cached=profileObj();
-  // The profile page has already loaded this user's complete editable fields
-  // through get_public_profile_v160. Reuse that object instead of issuing two
-  // duplicate RPCs every time the owner opens the editor.
-  if(cached?.user_id&&cached?.username&&isOwner()){
-    f2wEditorDataReadyV225=true;
-    return cached;
-  }
-
   if(f2wEditorLoadPromiseV225)return f2wEditorLoadPromiseV225;
 
   f2wEditorLoadPromiseV225=(async()=>{
@@ -11040,42 +11033,15 @@ async function openEditor(){
   const m=document.getElementById('v199-profile-editor');
   if(!m)return;
 
-  // Keep the dialog at the document root of the page and give it its own
-  // viewport-sized centring box when it opens.
-  if(m.parentElement!==document.body)document.body.appendChild(m);
-  m.classList.remove('f2w-viewport-popup');
-  m.hidden=false;
-  m.removeAttribute('hidden');
-  m.setAttribute('aria-hidden','false');
-  document.documentElement.style.overflow='hidden';
-  document.body.style.overflow='hidden';
-
-  const card=m.querySelector('.v200-editor-card');
-  if(card){
-    card.style.setProperty('position','relative','important');
-    card.style.setProperty('inset','auto','important');
-    card.style.setProperty('margin','0 auto','important');
-    card.style.setProperty('transform','none','important');
-    card.style.setProperty('translate','none','important');
-  }
-
   const save=document.getElementById('v199-editor-save');
   const status=document.getElementById('v199-editor-status');
 
   selectTab('profile');
 
-  // The owner's profile object is already hydrated by the profile page.
-  // Fill the form immediately and avoid waiting for redundant network reads.
-  if(profileObj()?.user_id&&isOwner()){
-    f2wEditorDataReadyV225=true;
-    fillEditor();
-    if(status)status.textContent='';
-    if(save)save.disabled=false;
-    requestAnimationFrame(()=>{
-      try{document.getElementById('v199-username')?.focus({preventScroll:true})}catch{}
-    });
-    return;
-  }
+  m.hidden=false;
+  m.setAttribute('aria-hidden','false');
+  document.documentElement.style.overflow='hidden';
+  document.body.style.overflow='hidden';
 
   if(save)save.disabled=true;
   if(status){
@@ -11805,5 +11771,5 @@ body.profile-authenticated-owner #profile-root #profile-avatar-menu-btn.avatar-e
 }
 </style>
 
-<script src="/profile-owner-guard-v267.js?v=272-20261216-fast-session" defer></script>
+<script src="/profile-owner-guard-v267.js?v=273-restore-original-editor-auth" defer></script>
 
