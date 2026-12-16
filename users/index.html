@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="f2w-users-route-v264">
+(() => {
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  if (path !== '/users') return;
+  const params = new URLSearchParams(location.search);
+  const target = new URL('/users/search/', location.origin);
+  ['q', 'page', 'sort'].forEach((key) => {
+    const value = params.get(key);
+    if (value !== null) target.searchParams.set(key, value);
+  });
+  if (location.hash) target.hash = location.hash;
+  location.replace(target.pathname + target.search + target.hash);
+})();
+</script>
 <script id="f2w-discord-link-authority-v250">
 (()=>{
   'use strict';

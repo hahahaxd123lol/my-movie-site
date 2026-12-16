@@ -54,7 +54,7 @@
     paintSavedButton();toast(exists?'Profile removed from saved profiles.':'Profile saved on this device.');
    });bar.appendChild(b);
   }
-  if(!$('#f2w-v261-directory',bar)){const a=document.createElement('a');a.id='f2w-v261-directory';a.href='/users/';a.className='profile-action-btn';a.innerHTML='<i class="fa-solid fa-users"></i> <span>Members</span>';bar.appendChild(a)}
+  if(!$('#f2w-v261-directory',bar)){const a=document.createElement('a');a.id='f2w-v261-directory';a.href='/users/search/';a.className='profile-action-btn';a.innerHTML='<i class="fa-solid fa-users"></i> <span>Members</span>';bar.appendChild(a)}
   paintSavedButton();
  }
  function setupCollectionTools(){
