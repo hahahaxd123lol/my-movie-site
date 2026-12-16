@@ -254,14 +254,14 @@ async function recoverStuckProfile(){
 
 function start(){
   void fetchLive();
-  setTimeout(()=>{if(profileStillLoading())void recoverStuckProfile()},250);
+  setTimeout(()=>{if(profileStillLoading())void recoverStuckProfile()},6500);
   clearInterval(poll);
   // Realtime presence/playback events are primary; poll once a minute as a fallback.
   poll=setInterval(()=>{if(document.visibilityState==='visible')void fetchLive()},60000);
   clearInterval(tick);
   tick=setInterval(()=>paint(false),1000);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void fetchLive()});
-  window.addEventListener('focus',()=>{void fetchLive()},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleLiveRefresh()});
+  window.addEventListener('focus',()=>scheduleLiveRefresh(),{passive:true});
   window.addEventListener('pagehide',()=>{clearInterval(poll);clearInterval(tick);clearTimeout(liveRefreshTimer);try{if(channel)db()?.removeChannel?.(channel)}catch{}},{passive:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
