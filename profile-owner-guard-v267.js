@@ -165,10 +165,24 @@
     const protectedControl = target.closest(
       '#v199-edit-profile-btn, #f2w-v264-edit-profile, .avatar-edit-label, #profile-avatar-upload, #profile-private-toggle, #v199-editor-save'
     );
-    if (!protectedControl || authorised) return;
+    if (!protectedControl) return;
+    const currentProfileId = profileId();
+    const stillVerified = Boolean(
+      authorised &&
+      currentProfileId &&
+      currentProfileId === activeProfileId &&
+      lastVerifiedProfileId === currentProfileId &&
+      document.body.classList.contains('f2w-v267-profile-owner')
+    );
+    if (stillVerified) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     hideOwnerControls();
+    if (currentProfileId && currentProfileId !== activeProfileId) {
+      activeProfileId = currentProfileId;
+      lastVerifiedProfileId = null;
+      void verifyOwner();
+    }
   }, true);
 
   const profileRoot = $('#profile-root');
