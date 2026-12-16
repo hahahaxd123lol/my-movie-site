@@ -140,7 +140,21 @@
   const optimise=()=>$$('img',grid).forEach(img=>{img.loading='lazy';img.decoding='async';img.fetchPriority='low'});
   optimise();new MutationObserver(optimise).observe(grid,{childList:true,subtree:true});
  }
+ function syncPrivateProfileControl(){
+  const control=$('.profile-private-control',root);
+  if(!control)return;
+  // Require BOTH an owner profile identity and the separately verified owner-auth state.
+  // This prevents a stale body class from exposing the switch on someone else's profile.
+  control.hidden=!(root.classList.contains('profile-own')&&document.body.classList.contains('profile-authenticated-owner'));
+ }
  function boot(){
+  const privateControl=$('.profile-private-control',root);
+  if(privateControl)privateControl.hidden=true;
+  syncPrivateProfileControl();
+  const ownerObserver=new MutationObserver(syncPrivateProfileControl);
+  ownerObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
+  ownerObserver.observe(root,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('pageshow',syncPrivateProfileControl,{passive:true});
   arrangeActions();setupCollectionTools();setupEditorPreview();optimisePosterImages();
   let tries=0;const sync=setInterval(()=>{arrangeActions();paintSavedButton();if(currentUsername()&&$('#profile-name')?.dataset?.username){clearInterval(sync)}else if(++tries>=30)clearInterval(sync)},250);
  }

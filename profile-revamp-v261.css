@@ -199,3 +199,9 @@
  #f2w-current-watching-card[data-v205-live="1"]{grid-template-columns:72px minmax(0,1fr)!important}
  #f2w-current-watching-card[data-v205-live="1"] img{width:72px!important;height:108px!important}
 }
+
+
+/* v262 privacy fail-safe: the owner-only switch must remain hidden unless JS authorises it. */
+#profile-root .profile-private-control[hidden]{
+ display:none!important;
+}
