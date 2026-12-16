@@ -3201,3 +3201,257 @@ body.f2w-main-page>header #notification-menu,
   }
 }
 /* f2w-force-save:header-search-fit-v226:20261216 */
+
+
+
+/* F2W v227 — centre the shared search pair and keep both controls in their own lanes. */
+@media (min-width:1181px) and (max-width:1749px) {
+  html body.f2w-main-page>header>.header-tools {
+    grid-template-columns:max-content minmax(0,1fr)!important;
+    grid-template-rows:40px auto!important;
+    column-gap:14px!important;
+    row-gap:10px!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-primary-nav {
+    grid-column:1!important;
+    grid-row:1!important;
+    min-width:0!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair {
+    grid-column:2!important;
+    grid-row:1!important;
+    justify-self:center!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    flex:none!important;
+    width:min(100%,760px)!important;
+    min-width:0!important;
+    max-width:760px!important;
+    height:40px!important;
+    margin:0 auto!important;
+    padding:0!important;
+    gap:10px!important;
+    box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-action-cluster {
+    grid-column:1 / -1!important;
+    grid-row:2!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    justify-content:flex-end!important;
+  }
+}
+@media (min-width:1750px) {
+  html body.f2w-main-page>header>.header-tools {
+    grid-template-columns:max-content minmax(0,1fr) max-content!important;
+    grid-template-rows:42px!important;
+    column-gap:16px!important;
+    row-gap:0!important;
+    align-items:center!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-primary-nav {
+    grid-column:1!important;
+    grid-row:1!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair {
+    grid-column:2!important;
+    grid-row:1!important;
+    justify-self:center!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    flex:none!important;
+    width:min(100%,760px)!important;
+    min-width:0!important;
+    max-width:760px!important;
+    height:40px!important;
+    margin:0 auto!important;
+    padding:0!important;
+    gap:10px!important;
+    box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-action-cluster {
+    grid-column:3!important;
+    grid-row:1!important;
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    flex:0 0 auto!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    justify-content:flex-end!important;
+  }
+}
+@media (min-width:1181px) {
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container {
+    position:relative!important;
+    display:flex!important;
+    flex:1 1 0!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>#movie-search,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>#user-search,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>#movie-search,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container>#user-search {
+    display:block!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin:0!important;
+    padding:0 46px 0 36px!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+  }
+}
+@media (max-width:1180px) {
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    gap:9px!important;
+    box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container {
+    position:relative!important;
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:42px!important;
+    min-height:42px!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    box-sizing:border-box!important;
+  }
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>#movie-search,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>#user-search,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>#movie-search,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container>#user-search {
+    display:block!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:42px!important;
+    min-height:42px!important;
+    margin:0!important;
+    padding:0 44px 0 36px!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+  }
+}
+@media (max-width:620px) {
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+  }
+}
+html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>i:first-child,
+html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container>i:first-child {
+  position:absolute!important;
+  left:12px!important;
+  right:auto!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:grid!important;
+  place-items:center!important;
+  width:16px!important;
+  min-width:16px!important;
+  height:16px!important;
+  min-height:16px!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1!important;
+  z-index:4!important;
+  pointer-events:none!important;
+}
+html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>.movie-search-submit,
+html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container>.user-search-submit {
+  position:absolute!important;
+  top:50%!important;
+  right:5px!important;
+  left:auto!important;
+  transform:translateY(-50%)!important;
+  display:grid!important;
+  place-items:center!important;
+  width:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  max-height:32px!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  line-height:1!important;
+  z-index:8!important;
+}
+html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>.movie-search-submit>i,
+html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container>.user-search-submit>i {
+  position:static!important;
+  inset:auto!important;
+  display:block!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  line-height:1!important;
+}
+html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container {
+  position:relative!important;
+  overflow:visible!important;
+}
+html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container>.user-search-results,
+html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container>#user-search-results {
+  position:absolute!important;
+  top:calc(100% + 8px)!important;
+  left:0!important;
+  right:auto!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:min(420px,calc(100vw - 24px))!important;
+  margin:0!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+  z-index:2147482500!important;
+}
+@media (min-width:1000px) and (hover:none) and (pointer:coarse) {
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.search-container>.movie-search-submit,
+  html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-container>.user-search-submit {
+    width:44px!important;
+    min-width:44px!important;
+    max-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    max-height:44px!important;
+    right:6px!important;
+  }
+}
