@@ -875,7 +875,7 @@
     const results=ensureResults(input);
     if(!results)return;
 
-    const query=String(input.value||'').trim().replace(/[^A-Za-z0-9]/g,'');
+    const query=String(input.value||'').replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().slice(0,30);
     if(input.value!==query)input.value=query;
 
     const seq=++requestSeq;
@@ -900,7 +900,7 @@
       let data,error;
       if(hot&&Date.now()-hot.at<60000){data=hot.data;error=null}
       else{
-        const res=await c.rpc('search_public_users_v159',{p_query:query,p_page:1,p_page_size:8});
+        const res=await c.rpc('search_public_members_v264',{p_query:query,p_page:1,p_page_size:8,p_sort:'recent'});
         data=res.data;error=res.error;if(!error)userSearchCache.set(ck,{at:Date.now(),data:data||[]});
       }
       if(seq!==requestSeq)return;
@@ -1759,7 +1759,7 @@
   let busy=false;
 
   function clean(value){
-    return String(value||'').trim().replace(/[^A-Za-z0-9]/g,'').slice(0,30);
+    return String(value||'').replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().slice(0,30);
   }
 
   function hideAutocomplete(input){

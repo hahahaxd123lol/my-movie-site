@@ -57,25 +57,6 @@
     });
   }
 
-  function getCoverUrl(items) {
-    const p = profileData();
-    const fromList = items.find((item) => item.image)?.image;
-    let source = fromList || '';
-    if (!source && p.favorite_movie_poster_path) {
-      source = 'https://image.tmdb.org/t/p/w780' + String(p.favorite_movie_poster_path);
-    }
-    try {
-      const url = new URL(source, location.origin);
-      return url.protocol === 'https:' || url.origin === location.origin ? url.href : '';
-    } catch (_) { return ''; }
-  }
-
-  function addHeroCover(items) {
-    const hero = $('#profile-hero');
-    const url = getCoverUrl(items);
-    if (!hero || !url) return;
-    hero.style.setProperty('--f2w-v264-cover', 'url("' + url.replace(/["\\\n\r]/g, '') + '")');
-  }
 
   async function writeClipboard(value) {
     try {
@@ -358,7 +339,7 @@
   function sync() {
     const items = favoriteItems();
     root.classList.add('f2w-v264-ready');
-    addHeroCover(items);
+    $('#profile-hero')?.style.removeProperty('--f2w-v264-cover');
     renderFeatured(items);
     renderBreakdown(items);
     renderCompletion();
