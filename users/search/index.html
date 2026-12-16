@@ -41,7 +41,7 @@ try{document.documentElement.classList.add('f2w-transition-boot')}catch(e){}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e50914">
 <meta name="color-scheme" content="dark">
-<title>User Search | Flix2Watch</title>
+<title>Members | Flix2Watch</title>
   <!-- Flix2Watch SEO / social authority v214 -->
   <meta name="description" content="Search Flix2Watch member profiles by username.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -89,7 +89,7 @@ try{document.documentElement.classList.add('f2w-transition-boot')}catch(e){}
 <link rel="stylesheet" href="/final-v34.css">
 <link rel="stylesheet" href="/final-v35.css?v=125-1788300576">
 <link rel="stylesheet" href="/final-v26.css">
-<link rel="stylesheet" href="/global-header-v1.css?v=227-centered-search-20261216">
+<link rel="stylesheet" href="/global-header-v1.css?v=227-centered-search-20261216">\n<link rel="stylesheet" href="/users-directory-v263.css?v=263-20261216">
 
 <style id="f2w-user-search-lean-v116-css">
 html,body{margin:0!important;min-height:100%!important;background:#020914!important;color:#fff!important}
@@ -280,81 +280,95 @@ body.f2w-user-search-page{background:radial-gradient(circle at 92% 0%,rgba(229,9
     </div>
   </header>
 
-<main class="f2w-us-main">
+<main class="f2w-us-main f2w-members-v263">
   <section class="f2w-us-head">
-    <div class="f2w-us-kicker"><i class="fa-solid fa-users"></i> USER SEARCH</div>
-    <h1 id="f2w-us-heading">Search Flix2Watch users</h1>
-    <p>Matches usernames containing the letters or numbers you typed. Up to 30 per page.</p>
+    <div class="f2w-us-kicker"><i class="fa-solid fa-users"></i> FLIX2WATCH COMMUNITY</div>
+    <h1 id="f2w-us-heading">Meet the members</h1>
+    <p>Find people on Flix2Watch. Search by username or display name, or browse the community below.</p>
+    <form id="f2w-members-search-form" class="f2w-members-search" role="search">
+      <label class="f2w-members-search-input">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="f2w-members-search" type="search" maxlength="30" autocomplete="off" spellcheck="false"
+          placeholder="Search usernames or display names…" aria-label="Search members by username or display name">
+        <button type="button" id="f2w-members-clear" aria-label="Clear search" title="Clear search"><i class="fa-solid fa-xmark"></i></button>
+      </label>
+      <button class="f2w-members-submit" type="submit"><i class="fa-solid fa-search"></i><span>Search members</span></button>
+    </form>
   </section>
-  <section class="f2w-us-status">
-    <div>Searching for <strong id="f2w-us-query">—</strong></div>
-    <div id="f2w-us-count">Starting search…</div>
+  <section class="f2w-members-toolbar" aria-label="Member results controls">
+    <div class="f2w-members-status">
+      <span class="f2w-members-status-label" id="f2w-us-query">ALL MEMBERS</span>
+      <span class="f2w-members-status-count" id="f2w-us-count">Loading the community…</span>
+    </div>
+    <label class="f2w-members-sort-label">SORT
+      <select id="f2w-members-sort" aria-label="Sort members">
+        <option value="recent">Recently joined</option>
+        <option value="az">Username A–Z</option>
+      </select>
+    </label>
   </section>
-  <section id="f2w-us-grid" aria-live="polite">
-    <div class="f2w-us-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading users…</div>
+  <section id="f2w-us-grid" aria-live="polite" aria-busy="true">
+    <div class="f2w-us-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading members…</div>
   </section>
-  <nav id="f2w-us-pages" aria-label="User search pages"></nav>
+  <nav id="f2w-us-pages" aria-label="Member directory pages"></nav>
 </main>
 
 
-<script id="f2w-user-search-core-v116">
-(() => {
+<script id="f2w-user-search-core-v263">\n(() => {
   'use strict';
   const SUPABASE_URL='https://viqufxlcxwgboyxbdhjb.supabase.co';
   const KEY='sb_publishable_zdfvnwwgL9LI3yTK0-1Sbg_RsYRvNge';
   const LIMIT=30;
   const OWNER_UUID='f5454804-a2a6-4602-9086-51cf51f11c77';
-
   const params=new URLSearchParams(location.search);
-  const query=String(params.get('q')||'').trim().replace(/[^A-Za-z0-9]/g,'').slice(0,30);
-  const page=Math.max(1,Number(params.get('page'))||1);
-  if(!query){location.replace('/users/');return}
-
+  const cleanQuery=value=>String(value||'').replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().slice(0,30);
+  let query=cleanQuery(params.get('q')||'');
+  let page=Math.max(1,Number(params.get('page'))||1);
+  let sort=params.get('sort')==='az'?'az':'recent';
   const qEl=document.getElementById('f2w-us-query');
   const countEl=document.getElementById('f2w-us-count');
   const heading=document.getElementById('f2w-us-heading');
   const grid=document.getElementById('f2w-us-grid');
   const pages=document.getElementById('f2w-us-pages');
-  const userInput=document.getElementById('user-search');
-  if(userInput)userInput.value=query;
-  qEl.textContent=query;
-  heading.textContent=`Users matching “${query}”`;
-  countEl.textContent='Searching…';
-
+  const input=document.getElementById('f2w-members-search');
+  const sortInput=document.getElementById('f2w-members-sort');
+  const clearButton=document.getElementById('f2w-members-clear');
+  if(input)input.value=query;
+  if(sortInput)sortInput.value=sort;
   const esc=(v='')=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]));
-  const initials=v=>String(v||'?').slice(0,2).toUpperCase();
-
-  const roleColors={
-    owner:'#ff2638',staff:'#c05cff',moderator:'#62b4ff',support:'#32c8ff',
-    developer:'#31d9ad',verified:'#579dff',contributor:'#ffc13d',curator:'#ff6be1'
-  };
-
+  const initials=v=>String(v||'?').trim().slice(0,2).toUpperCase();
+  const roleColors={owner:'#ff2638',staff:'#c05cff',moderator:'#62b4ff',support:'#32c8ff',developer:'#31d9ad',verified:'#579dff',contributor:'#ffc13d',curator:'#ff6be1'};
   function roleWrap(text,username,role,cls){
     role=String(role||'').toLowerCase();
-    const safe=esc(text);
-    const user=esc(username);
-    if(!roleColors[role])return `<span class="${cls}" data-username="${user}">${safe}</span>`;
-    return `<span class="${cls} f2w-role-name f2w-role-${role}" data-role="${role}" data-username="${user}" style="--f2w-role-color:${roleColors[role]};color:${roleColors[role]}!important;-webkit-text-fill-color:${roleColors[role]}!important">${safe}</span>`;
+    const safe=esc(text),user=esc(username);
+    if(!roleColors[role])return '<span class="'+cls+'" data-username="'+user+'">'+safe+'</span>';
+    return '<span class="'+cls+' f2w-role-name f2w-role-'+role+'" data-role="'+role+'" data-username="'+user+'" style="--f2w-role-color:'+roleColors[role]+';color:'+roleColors[role]+'!important;-webkit-text-fill-color:'+roleColors[role]+'!important">'+safe+'</span>';
   }
-
   function card(p){
     const username=String(p.username||'');
     const display=String(p.display_name||username||'Member');
     const role=String(p.user_id||'')===OWNER_UUID?'owner':String(p.top_role||'').toLowerCase();
     const avatar=p.avatar_url
-      ? `<img src="${esc(p.avatar_url)}" alt="${esc(display)} profile picture" loading="lazy" decoding="async">`
-      : `<span>${esc(initials(username))}</span>`;
-    return `<a class="f2w-us-card" href="/profile/@${encodeURIComponent(username)}">
-      <div class="f2w-us-avatar">${avatar}</div>
-      <div class="f2w-us-copy">
-        ${roleWrap(display,username,role,'f2w-us-display display-name')}
-        ${roleWrap('@'+username,username,role,'f2w-us-handle username')}
-        ${p.bio?`<div class="f2w-us-bio">${esc(p.bio)}</div>`:''}
-      </div>
-      <span class="f2w-us-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-    </a>`;
+      ? '<img src="'+esc(p.avatar_url)+'" alt="'+esc(display)+' profile picture" loading="lazy" decoding="async">'
+      : '<span>'+esc(initials(username))+'</span>';
+    const joined=p.created_at?new Date(p.created_at):null;
+    const joinedLabel=joined&&!Number.isNaN(joined.getTime())?'Member since '+joined.toLocaleDateString(undefined,{month:'short',year:'numeric'}):'Flix2Watch member';
+    return '<a class="f2w-us-card" href="/profile/@'+encodeURIComponent(username)+'" aria-label="Open '+esc(display)+'’s profile">'+
+      '<div class="f2w-us-avatar">'+avatar+'</div>'+
+      '<div class="f2w-us-copy">'+
+        '<div class="f2w-us-name-line">'+roleWrap(display,username,role,'f2w-us-display display-name')+'</div>'+
+        roleWrap('@'+username,username,role,'f2w-us-handle username')+
+        (p.bio?'<div class="f2w-us-bio">'+esc(p.bio)+'</div>':'')+
+        '<div class="f2w-us-joined"><i class="fa-regular fa-calendar"></i>'+esc(joinedLabel)+'</div>'+
+      '</div><span class="f2w-us-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>';
   }
-
+  function makeUrl(targetPage=1){
+    const next=new URL('/users/search/',location.origin);
+    if(query)next.searchParams.set('q',query);
+    next.searchParams.set('page',String(Math.max(1,targetPage)));
+    next.searchParams.set('sort',sort);
+    return next.pathname+next.search;
+  }
   function pagination(total){
     const totalPages=Math.max(1,Math.ceil(total/LIMIT));
     pages.innerHTML='';
@@ -363,68 +377,91 @@ body.f2w-user-search-page{background:radial-gradient(circle at 92% 0%,rgba(229,9
       const node=document.createElement(disabled?'span':'a');
       node.className='f2w-us-page'+(active?' active':'')+(disabled?' disabled':'');
       node.textContent=label;
-      if(!disabled)node.href=`/users/search/?q=${encodeURIComponent(query)}&page=${target}`;
+      if(!disabled)node.href=makeUrl(target);
+      if(active)node.setAttribute('aria-current','page');
       pages.appendChild(node);
     };
-    add('Prev',Math.max(1,page-1),false,page<=1);
-    for(let n=Math.max(1,page-2);n<=Math.min(totalPages,page+2);n++)add(String(n),n,n===page);
-    add('Next',Math.min(totalPages,page+1),false,page>=totalPages);
+    add('Previous',page-1,false,page<=1);
+    const start=Math.max(1,page-2),end=Math.min(totalPages,page+2);
+    if(start>1){add('1',1,page===1);if(start>2){const dots=document.createElement('span');dots.className='f2w-us-ellipsis';dots.textContent='…';pages.appendChild(dots)}}
+    for(let n=start;n<=end;n++)add(String(n),n,n===page);
+    if(end<totalPages){if(end<totalPages-1){const dots=document.createElement('span');dots.className='f2w-us-ellipsis';dots.textContent='…';pages.appendChild(dots)}add(String(totalPages),totalPages,page===totalPages)}
+    add('Next',page+1,false,page>=totalPages);
   }
-
+  function updateHeading(){
+    const all=!query;
+    if(qEl)qEl.textContent=all?'ALL MEMBERS':'SEARCH: '+query.toUpperCase();
+    if(heading)heading.textContent=all?'Meet the members':'Members matching “'+query+'”';
+    const clear=Boolean(query);
+    if(clearButton)clearButton.hidden=!clear;
+  }
   async function load(){
+    updateHeading();
+    if(countEl)countEl.textContent='Loading members…';
+    if(grid){grid.setAttribute('aria-busy','true');grid.innerHTML='<div class="f2w-us-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading members…</div>'}
+    if(pages)pages.innerHTML='';
     const from=(page-1)*LIMIT;
     const rest=new URLSearchParams();
-    rest.set('select','user_id,username,display_name,avatar_url,bio');
-    rest.set('username',`ilike.*${query}*`);
-    rest.set('order','username.asc');
+    rest.set('select','user_id,username,display_name,avatar_url,bio,created_at');
+    if(query){
+      const safe=query.replace(/[%_*]/g,' ').trim();
+      if(safe)rest.set('or','(username.ilike.*'+safe+'*,display_name.ilike.*'+safe+'*)');
+    }
+    rest.set('order',sort==='az'?'username.asc':'created_at.desc');
     rest.set('offset',String(from));
     rest.set('limit',String(LIMIT));
-
     const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),5000);
+    const timer=setTimeout(()=>controller.abort(),6500);
     try{
-      const response=await fetch(`${SUPABASE_URL}/rest/v1/profiles?${rest.toString()}`,{
+      const response=await fetch(SUPABASE_URL+'/rest/v1/profiles?'+rest.toString(),{
         method:'GET',cache:'no-store',signal:controller.signal,
-        headers:{apikey:KEY,Authorization:`Bearer ${KEY}`,Prefer:'count=exact',Accept:'application/json'}
+        headers:{apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'count=exact',Accept:'application/json'}
       });
       const rows=await response.json().catch(()=>[]);
-      if(!response.ok)throw new Error(rows?.message||`HTTP ${response.status}`);
-
+      if(!response.ok)throw new Error(rows?.message||'HTTP '+response.status);
       let total=Array.isArray(rows)?rows.length:0;
       const range=response.headers.get('content-range')||'';
       const match=range.match(/\/(\d+)$/);
       if(match)total=Number(match[1]);
-
-      // Resolve roles separately. Search still renders if role lookup fails.
       let effects={};
       try{
         const usernames=(rows||[]).map(x=>x.username).filter(Boolean);
         if(usernames.length){
-          const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_public_name_effects`,{
+          const roleResponse=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_public_name_effects',{
             method:'POST',cache:'no-store',
-            headers:{apikey:KEY,Authorization:`Bearer ${KEY}`,'Content-Type':'application/json'},
+            headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},
             body:JSON.stringify({p_usernames:usernames})
           });
-          const e=await r.json().catch(()=>[]);
-          if(r.ok&&Array.isArray(e))e.forEach(x=>{effects[String(x.username||'').toLowerCase()]=String(x.top_role||'').toLowerCase()});
+          const roleRows=await roleResponse.json().catch(()=>[]);
+          if(roleResponse.ok&&Array.isArray(roleRows))roleRows.forEach(x=>{effects[String(x.username||'').toLowerCase()]=String(x.top_role||'').toLowerCase()});
         }
-      }catch{}
-
+      }catch(error){console.warn('Member role labels unavailable:',error)}
       const decorated=(rows||[]).map(x=>({...x,top_role:effects[String(x.username||'').toLowerCase()]||''}));
-      countEl.textContent=total?`${total} matching user${total===1?'':'s'}`:'No matching users';
-      grid.innerHTML=decorated.length?decorated.map(card).join(''):'<div class="f2w-us-state"><i class="fa-regular fa-face-meh"></i> No matching users found.</div>';
+      if(countEl)countEl.textContent=total?total.toLocaleString()+' member'+(total===1?'':'s')+(query?' found':' in the community'):'No matching members';
+      if(grid){
+        grid.innerHTML=decorated.length?decorated.map(card).join(''):'<div class="f2w-us-state"><i class="fa-regular fa-face-meh"></i> '+(query?'No members match that search. Try another name.':'No members to show yet.')+'</div>';
+        grid.setAttribute('aria-busy','false');
+      }
       pagination(total);
+      try{window.decorateNames?.()}catch{}
     }catch(error){
-      console.error('User search failed:',error);
-      countEl.textContent='Search failed';
-      grid.innerHTML=`<div class="f2w-us-state"><i class="fa-solid fa-triangle-exclamation"></i> ${error?.name==='AbortError'?'User search timed out. Please try again.':'Could not load users. Please try again.'}</div>`;
-      pages.innerHTML='';
+      console.error('Members directory failed:',error);
+      if(countEl)countEl.textContent='Members could not be loaded';
+      if(grid){grid.innerHTML='<div class="f2w-us-state"><i class="fa-solid fa-triangle-exclamation"></i> '+(error?.name==='AbortError'?'The member search timed out. Please try again.':'Could not load members. Please try again.')+'</div>';grid.setAttribute('aria-busy','false')}
     }finally{clearTimeout(timer)}
   }
+  const form=document.getElementById('f2w-members-search-form');
+  if(form)form.addEventListener('submit',event=>{
+    event.preventDefault();
+    query=cleanQuery(input?.value||'');
+    page=1;
+    location.href=makeUrl(1);
+  });
+  if(input)input.addEventListener('input',()=>{if(clearButton)clearButton.hidden=!input.value});
+  if(clearButton)clearButton.addEventListener('click',()=>{location.href='/users/search/'});
+  if(sortInput)sortInput.addEventListener('change',()=>{sort=sortInput.value==='az'?'az':'recent';location.href=makeUrl(1)});
   load();
-})();
-/* f2w-force-save:user-search-core-v116:1788295578 */
-</script>
+})();\n/* Members directory v263: browse, substring search, sort, pagination; one data request per page plus existing role lookup. */\n</script>
 
 
 <script id="f2w-user-search-header-v116">

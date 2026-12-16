@@ -784,15 +784,13 @@ body.f2w-users-page > footer + a[href="/privacy/"] {
 </style>
 
 
-<script id="f2w-users-landing-route-v104">
+<script id="f2w-users-landing-route-v263">
 (() => {
   const params=new URLSearchParams(location.search);
-  const q=String(params.get('q')||'').trim().replace(/[^A-Za-z0-9]/g,'').slice(0,30);
-  if(q){
-    location.replace(`/users/search/?q=${encodeURIComponent(q)}&page=${Math.max(1,Number(params.get('page'))||1)}`);
-  }
+  const next=new URL('/users/search/',location.origin);
+  ['q','page','sort'].forEach(key=>{const value=params.get(key);if(value)next.searchParams.set(key,value)});
+  location.replace(next.pathname+next.search);
 })();
-/* f2w-force-save:users-landing-route-v104:1788289281 */
 </script>
 
   <link rel="stylesheet" href="/v145-sitewide-fixes.css?v=145">
