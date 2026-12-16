@@ -6576,7 +6576,13 @@ setTimeout(loadLibraryFavorites,0);
   }
 
   function isOwnViewedProfile(){
-    return Boolean(currentUser&&viewedProfile&&String(viewedProfile.user_id)===String(currentUser.id));
+    if(!viewedProfile)return false;
+    const profileId=String(viewedProfile.user_id||'').trim().toLowerCase();
+    const accountId=String(currentUser?.id||'').trim().toLowerCase();
+    if(profileId&&accountId)return profileId===accountId;
+    const profileName=String(viewedProfile.username||'').trim().replace(/^@/,'').toLowerCase();
+    const accountName=String(currentProfileUsername?.()||'').trim().replace(/^@/,'').toLowerCase();
+    return Boolean(profileName&&accountName&&profileName===accountName);
   }
 
   function renderViewedProfile(){
@@ -6768,6 +6774,14 @@ setTimeout(loadLibraryFavorites,0);
 
   async function loadViewedProfile(){
     clearViewedProfileRoleBadge();
+    const authReady=currentUser?Promise.resolve(currentUser):(async()=>{
+      try{
+        const {data}=await chatSupabase.auth.getSession();
+        currentUser=data?.session?.user||null;
+      }catch{}
+      return currentUser;
+    })();
+    let favoritesPromise=null;
     let username=viewedUsernameFromURL();
 
     // Always show the clean public URL once the real profile page is loaded.
@@ -6832,18 +6846,20 @@ setTimeout(loadLibraryFavorites,0);
 
     try{
       /*
-       * v105: select('*') is intentional.
-       * The old query explicitly named many optional profile columns. If even one
-       * column had not been migrated on production yet, PostgREST rejected the
-       * WHOLE request and the catch block incorrectly changed a valid profile into
-       * "Profile Not Found".
+       * Start the independent profile and favorites reads together. The profile
+       * response still controls the public identity; the favorites RPC applies
+       * its own private-profile ownership check in the database.
        */
+      await authReady;
       const controller=new AbortController();
       const timeout=setTimeout(()=>controller.abort(),6000);
+      favoritesPromise=Promise.resolve(chatSupabase.rpc('get_public_profile_favorites_v228',{p_username:username}));
 
       let result;
       try{
-        const rpcResult=await chatSupabase.rpc('get_public_profile_v160',{p_username:username});
+        let profileRequest=chatSupabase.rpc('get_public_profile_v160',{p_username:username});
+        if(typeof profileRequest.abortSignal==='function')profileRequest=profileRequest.abortSignal(controller.signal);
+        const rpcResult=await profileRequest;
         result={data:rpcResult?.data||null,error:rpcResult?.error||null};
       }finally{
         clearTimeout(timeout);
@@ -6935,7 +6951,6 @@ setTimeout(loadLibraryFavorites,0);
       renderViewedProfile();
       renderViewedFavorites();
       try{window.renderProfilePresence?.();}catch{}
-      loadViewedProfileRoleBadge();
 
     }catch(error){
       if(requestGeneration!==f2wProfileLoadGeneration)return;
@@ -6981,8 +6996,8 @@ setTimeout(loadLibraryFavorites,0);
       return;
     }
 
-    // Followers/private features are optional and cannot hide the main profile.
-    await loadProfileSocial();
+    // Social counts load alongside favorites; neither blocks the other.
+    void loadProfileSocial();
 
     if(!canViewPrivateContent()){
       viewedProfileFavorites=[];
@@ -6991,8 +7006,8 @@ setTimeout(loadLibraryFavorites,0);
     }
 
     try{
-      const {data:favorites,error:favError}=await chatSupabase
-        .rpc('get_public_profile_favorites_v228',{p_username:viewedProfile.username});
+      const favoritesResult=await (favoritesPromise||chatSupabase.rpc('get_public_profile_favorites_v228',{p_username:viewedProfile.username}));
+      const {data:favorites,error:favError}=favoritesResult;
 
       if(favError)throw favError;
 
@@ -7076,10 +7091,10 @@ setTimeout(loadLibraryFavorites,0);
     toggle?.classList.toggle('active',isPrivate);
 
     if(followBtn){
-      followBtn.style.display=
-        currentUser && viewedProfile && !own && socialFeaturesAvailable
-          ? 'inline-flex'
-          : 'none';
+      const canFollow=Boolean(currentUser?.id&&viewedProfile?.user_id&&!own&&socialFeaturesAvailable);
+      followBtn.hidden=!canFollow;
+      followBtn.setAttribute('aria-hidden',String(!canFollow));
+      followBtn.style.display=canFollow?'inline-flex':'none';
 
       followBtn.classList.toggle('following',Boolean(viewedSocial.is_following));
       followBtn.innerHTML=viewedSocial.is_following
@@ -11431,7 +11446,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="/profile-revamp-v263.js?v=263-20261216" defer></script>
 <link rel="stylesheet" href="/profile-revamp-v264.css?v=264-20261216">
 <script src="/profile-revamp-v264.js?v=265-20261216" defer></script>
-<link rel="stylesheet" href="/profile-revamp-v265.css?v=265-20261216">
+<link rel="stylesheet" href="/profile-revamp-v265.css?v=266-20261216">
 </body>
 </html>
 <!-- f2w-force-push-20260831-batch2:profile:5d50be77aa -->

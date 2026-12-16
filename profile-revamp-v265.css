@@ -51,3 +51,5 @@
 #f2w-v264-featured .f2w-v264-featured-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
 }
 @media(prefers-reduced-motion:reduce){#profile-root #profile-avatar-shell:before,#profile-root .f2w-v264-tool-btn,#profile-root .profile-action-btn{animation:none!important;transition:none!important}}
+/* v266: hidden state must win over older inline-flex profile button rules. */
+#profile-root #profile-follow-btn[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
