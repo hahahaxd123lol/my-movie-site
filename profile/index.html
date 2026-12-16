@@ -4626,6 +4626,15 @@ body.profile-authenticated-owner .avatar-edit-label:not([hidden]) {
         </div>
       </div>
     </div>
+    <section class="profile-v16-panel f2w-current-watching-panel f2w-profile-watching-in-hero" id="f2w-current-watching-panel" aria-label="Currently watching">
+      <div class="profile-v16-panel-head">
+        <h2><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Currently Watching</h2>
+        <span class="f2w-watch-panel-status"><i class="fa-solid fa-circle" aria-hidden="true"></i> Live account activity</span>
+      </div>
+      <div id="f2w-current-watching-card" class="f2w-current-watching-empty" aria-live="polite">
+        Not watching anything right now.
+      </div>
+    </section>
   </section>
 
 
@@ -4652,15 +4661,6 @@ body.profile-authenticated-owner .avatar-edit-label:not([hidden]) {
     </div>
   </section>
 
-  <section class="profile-v16-panel f2w-current-watching-panel" id="f2w-current-watching-panel">
-    <div class="profile-v16-panel-head">
-      <h2><i class="fa-solid fa-circle-play" style="color:#22c55e"></i> Currently Watching</h2>
-      <span><i class="fa-solid fa-circle" style="color:#22c55e;font-size:7px"></i> refreshes every 30 seconds</span>
-    </div>
-    <div id="f2w-current-watching-card" class="f2w-current-watching-empty">
-      Not watching anything right now.
-    </div>
-  </section>
 
   <section class="profile-v16-panel" id="v16-profile-badges-panel">
     <div class="profile-v16-panel-head">
@@ -11284,7 +11284,7 @@ window.togglePrivateProfile=async function(){
 
 <!-- f2w-force-save:v202-profile-socials-genres-editor-private:20260902 -->
 
-<script src="/v205-profile-live.js?v=205-20260902" defer></script>
+<script src="/v205-profile-live.js?v=206-20261216" defer></script>
 
 <script id="f2w-profile-ratings-v218-rail-js">
 (() => {
@@ -11769,6 +11769,48 @@ body.profile-authenticated-owner #profile-root #profile-avatar-menu-btn.avatar-e
     max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;
   }
 }
+</style>
+
+<style id="f2w-profile-live-watch-layout-v206-css">
+/* Keep member activity visible inside the main identity card. */
+#profile-root #profile-hero{grid-template-columns:150px minmax(0,1fr) minmax(265px,310px)!important;gap:clamp(18px,2.1vw,28px)!important;align-items:start!important}
+#profile-root #profile-hero>.f2w-profile-watching-in-hero{grid-column:3!important;grid-row:1!important;align-self:start!important;min-width:0!important;width:100%!important;margin:0!important;padding:15px!important;border:1px solid color-mix(in srgb,var(--accent) 28%,rgba(255,255,255,.12))!important;border-radius:17px!important;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),#080d15!important;box-shadow:0 15px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.04)!important;text-align:left!important}
+#profile-root .f2w-profile-watching-in-hero .profile-v16-panel-head{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px!important;padding:0 0 11px!important;margin:0 0 12px!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+#profile-root .f2w-profile-watching-in-hero .profile-v16-panel-head h2{display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;color:#f5f7fb!important;font-size:.86rem!important;font-weight:900!important}
+#profile-root .f2w-profile-watching-in-hero .profile-v16-panel-head h2>i{color:#4ade80!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-watch-panel-status{display:inline-flex!important;align-items:center!important;gap:6px!important;color:#8795a8!important;font-size:.56rem!important;font-weight:750!important;letter-spacing:.04em!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-watch-panel-status>i{color:#4ade80!important;font-size:6px!important}
+#profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card.f2w-current-watching-empty{padding:16px 12px!important;border:1px dashed rgba(148,163,184,.23)!important;border-radius:12px!important;background:rgba(0,0,0,.14)!important;color:#8997aa!important;font-size:.68rem!important;line-height:1.5!important;text-align:center!important}
+#profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card[data-v205-live="1"]{grid-template-columns:76px minmax(0,1fr)!important;gap:11px!important;padding:0!important;border:0!important;background:transparent!important;cursor:pointer!important;outline-offset:4px!important}
+#profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card[data-v205-live="1"]:focus-visible{outline:2px solid var(--accent)!important}
+#profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card[data-v205-live="1"] img{width:76px!important;height:114px!important;object-fit:cover!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:9px!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-current-watching-copy{min-width:0!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-current-watching-copy>strong{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;line-height:1.35!important;font-size:.76rem!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-current-watching-copy>span.f2w-current-watching-live{display:block!important;margin-top:5px!important;font-size:.62rem!important;line-height:1.35!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-v201-progress{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important;margin-top:9px!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-v201-clock{color:#fff!important;font-size:.68rem!important;font-weight:850!important;font-family:var(--font-mono,"JetBrains Mono",monospace)!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-v201-state{display:inline-flex!important;align-items:center!important;gap:4px!important;padding:3px 6px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:999px!important;color:#a8b9cb!important;font-size:.53rem!important;font-weight:800!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-v201-state.playing{color:#4ade80!important;border-color:rgba(74,222,128,.28)!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-v201-state.paused{color:#facc15!important;border-color:rgba(250,204,21,.28)!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-v205-progress-track{width:100%!important;height:4px!important;margin-top:9px!important;overflow:hidden!important;border-radius:99px!important;background:rgba(255,255,255,.11)!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-v205-progress-track[hidden]{display:none!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-v205-progress-fill{display:block!important;width:0;height:100%;border-radius:inherit!important;background:linear-gradient(90deg,var(--accent),#4ade80)!important;transition:width .35s linear!important}
+#profile-root .f2w-profile-watching-in-hero .f2w-v201-source{display:block!important;margin-top:8px!important;color:#71859a!important;font-size:.53rem!important;overflow-wrap:anywhere!important}
+@media(max-width:1100px){
+  #profile-root #profile-hero{grid-template-columns:145px minmax(0,1fr)!important}
+  #profile-root #profile-hero>.f2w-profile-watching-in-hero{grid-column:1/-1!important;grid-row:auto!important;margin-top:0!important;max-width:none!important}
+  #profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card[data-v205-live="1"]{grid-template-columns:82px minmax(0,1fr)!important}
+  #profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card[data-v205-live="1"] img{width:82px!important;height:123px!important}
+}
+@media(max-width:760px){
+  #profile-root #profile-hero{grid-template-columns:minmax(0,1fr)!important}
+  #profile-root #profile-hero>.f2w-profile-watching-in-hero{grid-column:1!important;grid-row:auto!important;width:100%!important}
+}
+@media(max-width:390px){
+  #profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card[data-v205-live="1"]{grid-template-columns:68px minmax(0,1fr)!important;gap:9px!important}
+  #profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card[data-v205-live="1"] img{width:68px!important;height:102px!important}
+}
+@media(prefers-reduced-motion:reduce){#profile-root .f2w-profile-watching-in-hero .f2w-v205-progress-fill{transition:none!important}}
 </style>
 
 <script src="/profile-owner-guard-v267.js?v=273-restore-original-editor-auth" defer></script>

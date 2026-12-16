@@ -16,35 +16,95 @@ function fmt(v){let n=Math.max(0,Math.floor(Number(v)||0));const h=Math.floor(n/
 function status(v){v=String(v||'unknown').toLowerCase();if(v==='seeked')return 'playing';return ['playing','paused','buffering','completed','stopped'].includes(v)?v:'unknown'}
 function stateLabel(v){return v==='playing'?'Playing':v==='paused'?'Paused':v==='buffering'?'Buffering':v==='completed'?'Finished':v==='stopped'?'Stopped':'Live'}
 function stateIcon(v){return v==='paused'?'fa-pause':v==='buffering'?'fa-spinner fa-spin':v==='completed'?'fa-check':'fa-play'}
+function validTimestamp(value){
+ const time=Date.parse(value||'');
+ return Number.isFinite(time)&&time>Date.parse('2000-01-01')?time:0;
+}
 function paintPresence(){
  const badge=document.getElementById('v17-profile-presence');if(!badge||!snapshot)return;
  const label=badge.querySelector('span');
- const seenAt=snapshot.last_seen_at?new Date(snapshot.last_seen_at).getTime():0;
- // Presence has a 75-second server lease. Never leave an old "Online" badge on screen.
- const fresh=!seenAt||Date.now()-seenAt<=80000;
+ const seenAt=validTimestamp(snapshot.last_seen_at),age=seenAt?Date.now()-seenAt:Infinity;
+ const fresh=seenAt>0&&age<=80000&&age>=-30000;
  const on=Boolean(snapshot.online)&&fresh;
+ const text=on?'Online':seenAt?('Last online '+rel(snapshot.last_seen_at)):'Offline';
  badge.classList.toggle('online',on);badge.classList.toggle('offline',!on);
- if(label)label.textContent=on?'Online':(snapshot.last_seen_at?('Last online '+rel(snapshot.last_seen_at)):'Offline');
+ if(label)label.textContent=text;
+ badge.title=on?'Active on Flix2Watch':text;
+ badge.setAttribute('aria-label','Account status: '+text);
 }
-function position(){if(!snapshot||snapshot.watching_position_seconds==null)return null;let p=Math.max(0,Number(snapshot.watching_position_seconds)||0);const st=status(snapshot.watching_playback_status);if(st==='playing'){
-  const base=snapshot.watching_progress_updated_at?new Date(snapshot.watching_progress_updated_at).getTime():receivedAt;
-  if(Number.isFinite(base)&&base>0)p+=Math.max(0,(Date.now()-base)/1000);
+function position(){
+ if(!snapshot||snapshot.watching_position_seconds==null)return null;
+ let p=Math.max(0,Number(snapshot.watching_position_seconds)||0);
+ const st=status(snapshot.watching_playback_status);
+ if(st==='playing'){
+  const base=validTimestamp(snapshot.watching_progress_updated_at)||receivedAt;
+  if(base>0)p+=Math.max(0,(Date.now()-base)/1000);
+ }
+ const d=Math.max(0,Number(snapshot.watching_duration_seconds)||0);
+ return d?Math.min(p,d):p;
 }
-const d=Math.max(0,Number(snapshot.watching_duration_seconds)||0);return d?Math.min(p,d):p}
-function hasWatch(){return Boolean(snapshot?.watching_media_id)}
-function paintWatch(full=false){const host=document.getElementById('f2w-current-watching-card');if(!host)return;if(!hasWatch()){
-  host.className='f2w-current-watching-empty';host.removeAttribute('data-v205-live');host.innerHTML='Not watching anything right now.';host.onclick=null;host.style.cursor='';return;
+function hasWatch(){
+ const seenAt=validTimestamp(snapshot?.watching_last_seen_at);
+ const age=seenAt?Date.now()-seenAt:Infinity;
+ const st=status(snapshot?.watching_playback_status);
+ return Boolean(snapshot?.watching_media_id&&seenAt>0&&age<75000&&age>=-30000&&!['completed','stopped'].includes(st));
 }
-const st=status(snapshot.watching_playback_status),dur=Math.max(0,Number(snapshot.watching_duration_seconds)||0),pos=position();
-if(full||host.dataset.v205Live!=='1'){
-  const poster=snapshot.watching_poster_path?`https://image.tmdb.org/t/p/w342${String(snapshot.watching_poster_path).replace(/^https?:\/\/image\.tmdb\.org\/t\/p\/[^/]+/i,'')}`:'/flix2watch-logo-red-v34.png';
+function clearWatchCard(host,message){
+ host.className='f2w-current-watching-empty';
+ host.removeAttribute('data-v205-live');
+ host.textContent=message;
+ host.onclick=null;host.onkeydown=null;host.removeAttribute('role');
+ host.removeAttribute('tabindex');host.removeAttribute('aria-label');host.style.cursor='';
+}
+function activityLabel(value){
+ return value==='playing'?'Watching now':value==='paused'?'Playback paused':value==='buffering'?'Buffering':'Playback active';
+}
+function paintWatch(full=false){
+ const host=document.getElementById('f2w-current-watching-card');if(!host)return;
+ if(snapshot?.watchingStatusUnavailable){clearWatchCard(host,'Live playback status is temporarily unavailable.');return;}
+ if(!hasWatch()){clearWatchCard(host,'Not watching anything right now.');return;}
+ const st=status(snapshot.watching_playback_status);
+ const dur=Math.max(0,Number(snapshot.watching_duration_seconds)||0),pos=position();
+ if(full||host.dataset.v205Live!=='1'){
+  const poster=snapshot.watching_poster_path?'https://image.tmdb.org/t/p/w342'+String(snapshot.watching_poster_path).replace(/^https?:\\/\\/image\\.tmdb\\.org\\/t\\/p\\/[^/]+/i,''):'/flix2watch-logo-red-v34.png';
   const type=snapshot.watching_media_type==='tv'?'tv':'movie';
-  host.className='f2w-current-watching-card';host.dataset.v205Live='1';host.innerHTML=`<img src="${esc(poster)}" alt="${esc(snapshot.watching_title||'Currently watching')} poster" onerror="this.src='/flix2watch-logo-red-v34.png'"><div class="f2w-current-watching-copy"><strong>${esc(snapshot.watching_title||'Untitled')}</strong><span class="f2w-current-watching-live"><i class="fa-solid fa-circle"></i> Watching now</span><div class="f2w-v201-progress"><span class="f2w-v201-clock"></span><span class="f2w-v201-state"></span></div>${snapshot.watching_source_key?`<span class="f2w-v201-source">Source: ${esc(snapshot.watching_source_key)}</span>`:''}</div>`;
-  host.onclick=()=>location.href=`/watch/?id=${encodeURIComponent(snapshot.watching_media_id)}&type=${type}`;host.style.cursor='pointer';
-}
-const clock=host.querySelector('.f2w-v201-clock'),badge=host.querySelector('.f2w-v201-state');
-if(clock)clock.textContent=pos==null?(dur?`— / ${fmt(dur)}`:'Timestamp unavailable'):`${fmt(pos)}${dur?` / ${fmt(dur)}`:''}`;
-if(badge){badge.className=`f2w-v201-state ${st}`;badge.innerHTML=`<i class="fa-solid ${stateIcon(st)}"></i> ${stateLabel(st)}`}
+  const title=String(snapshot.watching_title||'Untitled');
+  const img=document.createElement('img');img.src=poster;img.alt=title+' poster';
+  img.addEventListener('error',()=>{img.src='/flix2watch-logo-red-v34.png'},{once:true});
+  const copy=document.createElement('div');copy.className='f2w-current-watching-copy';
+  const heading=document.createElement('strong');heading.textContent=title;
+  const activity=document.createElement('span');activity.className='f2w-current-watching-live';
+  const liveDot=document.createElement('i');liveDot.className='fa-solid fa-circle';liveDot.setAttribute('aria-hidden','true');
+  activity.append(liveDot,document.createTextNode(' '+activityLabel(st)));
+  const progress=document.createElement('div');progress.className='f2w-v201-progress';
+  const clock=document.createElement('span');clock.className='f2w-v201-clock';
+  const badge=document.createElement('span');badge.className='f2w-v201-state';
+  progress.append(clock,badge);
+  const track=document.createElement('div');track.className='f2w-v205-progress-track';track.hidden=true;track.setAttribute('aria-hidden','true');
+  const fill=document.createElement('span');fill.className='f2w-v205-progress-fill';track.appendChild(fill);
+  copy.append(heading,activity,progress,track);
+  if(snapshot.watching_source_key){const source=document.createElement('span');source.className='f2w-v201-source';source.textContent='Source: '+String(snapshot.watching_source_key);copy.appendChild(source)}
+  host.className='f2w-current-watching-card';host.dataset.v205Live='1';host.replaceChildren(img,copy);
+  const go=()=>{location.href='/watch/?id='+encodeURIComponent(snapshot.watching_media_id)+'&type='+type};
+  host.onclick=go;
+  host.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();go()}};
+  host.setAttribute('role','link');host.tabIndex=0;host.setAttribute('aria-label','Open '+title+' in the Flix2Watch player');
+  host.style.cursor='pointer';
+ }
+ const clock=host.querySelector('.f2w-v201-clock'),badge=host.querySelector('.f2w-v201-state');
+ const track=host.querySelector('.f2w-v205-progress-track'),fill=host.querySelector('.f2w-v205-progress-fill');
+ const activity=host.querySelector('.f2w-current-watching-live');
+ if(activity)activity.textContent=activityLabel(st);
+ if(clock)clock.textContent=pos==null?(dur?'— / '+fmt(dur):'Timestamp unavailable'):fmt(pos)+(dur?' / '+fmt(dur):'');
+ if(badge){
+  badge.className='f2w-v201-state '+st;
+  const icon=document.createElement('i');icon.className='fa-solid '+stateIcon(st);icon.setAttribute('aria-hidden','true');
+  badge.replaceChildren(icon,document.createTextNode(' '+stateLabel(st)));
+ }
+ const progressKnown=pos!==null&&dur>0;
+ if(track)track.hidden=!progressKnown;
+ if(fill)fill.style.width=progressKnown?Math.min(100,Math.max(0,pos/dur*100))+'%':'0%';
+ if(track&&progressKnown)track.setAttribute('aria-label','Playback progress '+fmt(pos)+' of '+fmt(dur));
 }
 function paint(full=false){paintPresence();paintWatch(full)}
 function scheduleLiveRefresh(){
@@ -61,13 +121,13 @@ async function fetchLive(){
  const c=db(),u=username();if(!c?.rpc||!u)return;
  busy=true;
  try{
-  let result,primaryError=null;
+  let result,primaryError=null,usedPresenceFallback=false;
   try{
    result=await c.rpc('get_public_profile_live_v205',{p_username:u});
    if(result?.error)throw result.error;
    if(!(Array.isArray(result?.data)?result.data[0]:result?.data))throw new Error('Live profile returned no row');
   }catch(error){
-   primaryError=error;
+   primaryError=error;usedPresenceFallback=true;
    result=await c.rpc('get_public_profile_presence_v203',{p_username:u});
    if(result?.error)result=await c.rpc('get_public_profile_presence_v200',{p_username:u});
    if(result?.error)throw primaryError;
@@ -75,11 +135,19 @@ async function fetchLive(){
   const row=Array.isArray(result?.data)?result.data[0]:result?.data;
   if(!row)throw primaryError||new Error('Profile presence unavailable');
   const previous=snapshot||{};
-  const identityChanged=String(previous.watching_media_id||'')!==String(row.watching_media_id||'')
-   ||String(previous.watching_media_type||'')!==String(row.watching_media_type||'')
-   ||String(previous.watching_title||'')!==String(row.watching_title||'')
-   ||Boolean(previous.watching_media_id)!==Boolean(row.watching_media_id);
-  snapshot={...previous,...row,online:Boolean(row.online)};
+  const nextWatch=usedPresenceFallback?null:row.watching_media_id;
+  const identityChanged=String(previous.watching_media_id||'')!==String(nextWatch||'')
+   ||(!usedPresenceFallback&&String(previous.watching_media_type||'')!==String(row.watching_media_type||''))
+   ||(!usedPresenceFallback&&String(previous.watching_title||'')!==String(row.watching_title||''))
+   ||(!usedPresenceFallback&&String(previous.watching_source_key||'')!==String(row.watching_source_key||''))
+   ||Boolean(previous.watching_media_id)!==Boolean(nextWatch);
+  const watchFields=usedPresenceFallback?{
+   watching_media_type:null,watching_media_id:null,watching_title:null,watching_poster_path:null,
+   watching_last_seen_at:null,watching_source_key:null,watching_position_seconds:null,
+   watching_duration_seconds:null,watching_playback_status:null,watching_progress_updated_at:null,
+   watchingStatusUnavailable:true
+  }:{...row,watchingStatusUnavailable:false};
+  snapshot={...previous,...row,...watchFields,online:Boolean(row.online)};
   receivedAt=Date.now();
   paint(identityChanged);
   bindRealtime();
