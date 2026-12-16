@@ -1,0 +1,209 @@
+(() => {
+  'use strict';
+  if (window.__f2wProfileOwnerGuardV267) return;
+  window.__f2wProfileOwnerGuardV267 = true;
+
+  const $ = (selector) => document.querySelector(selector);
+  const getProfile = () => {
+    try {
+      return typeof viewedProfile !== 'undefined' && viewedProfile ? viewedProfile : null;
+    } catch (_) { return null; }
+  };
+  const profileId = () => String(getProfile()?.user_id || '').trim();
+  const client = () => window.chatSupabase || window.f2wSupabase || window.supabaseClient || null;
+
+  let authorised = false;
+  let activeProfileId = '';
+  let verificationRun = 0;
+  let lastVerifiedProfileId = null;
+  let scheduleQueued = false;
+
+  function hideOwnerControls() {
+    authorised = false;
+    document.body.classList.remove('f2w-v267-profile-owner');
+    document.body.classList.remove('profile-authenticated-owner');
+
+    const edit = $('#v199-edit-profile-btn');
+    if (edit) edit.hidden = true;
+
+    [
+      '.avatar-edit-label',
+      '.profile-edit-panel',
+      '.profile-private-control',
+      '.avatar-upload-button',
+      '#profile-avatar-upload',
+      '#profile-avatar-input',
+      '#profile-edit-controls'
+    ].forEach((selector) => {
+      document.querySelectorAll(selector).forEach((node) => {
+        if ('hidden' in node) node.hidden = true;
+      });
+    });
+
+    $('#f2w-v264-completion')?.remove();
+
+    const modal = $('#v199-profile-editor');
+    if (modal && !modal.hidden) {
+      modal.hidden = true;
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function showOwnerControls() {
+    authorised = true;
+    document.body.classList.add('f2w-v267-profile-owner');
+    document.body.classList.add('profile-authenticated-owner');
+
+    const edit = $('#v199-edit-profile-btn');
+    if (edit) edit.hidden = false;
+
+    [
+      '.avatar-edit-label',
+      '.profile-edit-panel',
+      '.profile-private-control'
+    ].forEach((selector) => {
+      document.querySelectorAll(selector).forEach((node) => {
+        node.hidden = false;
+      });
+    });
+  }
+
+  async function verifyOwner() {
+    const run = ++verificationRun;
+    const wantedProfileId = profileId();
+
+    if (!wantedProfileId) {
+      activeProfileId = '';
+      lastVerifiedProfileId = null;
+      hideOwnerControls();
+      return false;
+    }
+
+    if (activeProfileId !== wantedProfileId) {
+      activeProfileId = wantedProfileId;
+      lastVerifiedProfileId = null;
+      hideOwnerControls();
+    }
+
+    if (lastVerifiedProfileId === wantedProfileId) return authorised;
+
+    const auth = client()?.auth;
+    if (!auth?.getUser) {
+      lastVerifiedProfileId = wantedProfileId;
+      hideOwnerControls();
+      return false;
+    }
+
+    try {
+      const { data, error } = await auth.getUser();
+      if (run !== verificationRun) return false;
+
+      const latestProfileId = profileId();
+      if (latestProfileId !== wantedProfileId) {
+        scheduleSync();
+        return false;
+      }
+
+      const sessionUserId = String(data?.user?.id || '').trim();
+      const ok = !error && Boolean(sessionUserId) && sessionUserId === wantedProfileId;
+      lastVerifiedProfileId = wantedProfileId;
+
+      if (ok) showOwnerControls();
+      else hideOwnerControls();
+
+      return ok;
+    } catch (error) {
+      if (run === verificationRun) {
+        lastVerifiedProfileId = wantedProfileId;
+        hideOwnerControls();
+      }
+      console.warn('Profile owner guard blocked edit controls:', error?.message || error);
+      return false;
+    }
+  }
+
+  function scheduleSync() {
+    if (scheduleQueued) return;
+    scheduleQueued = true;
+    queueMicrotask(() => {
+      scheduleQueued = false;
+      const current = profileId();
+      if (current !== activeProfileId) void verifyOwner();
+      else if (!lastVerifiedProfileId && current) void verifyOwner();
+    });
+  }
+
+  // CSS also blocks controls when a stale or older script tries to reveal them.
+  const style = document.createElement('style');
+  style.id = 'f2w-profile-owner-guard-v267-css';
+  style.textContent = `
+    body:not(.f2w-v267-profile-owner) #v199-edit-profile-btn,
+    body:not(.f2w-v267-profile-owner) .avatar-edit-label,
+    body:not(.f2w-v267-profile-owner) .profile-edit-panel,
+    body:not(.f2w-v267-profile-owner) .profile-private-control,
+    body:not(.f2w-v267-profile-owner) #profile-avatar-upload,
+    body:not(.f2w-v267-profile-owner) #profile-avatar-input,
+    body:not(.f2w-v267-profile-owner) #profile-edit-controls,
+    body:not(.f2w-v267-profile-owner) #f2w-v264-completion,
+    body:not(.f2w-v267-profile-owner) #v199-profile-editor {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    body.f2w-v267-profile-owner #v199-profile-editor:not([hidden]) {
+      display: flex !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Reject editor actions unless this exact profile was verified against Auth.
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const protectedControl = target.closest(
+      '#v199-edit-profile-btn, #f2w-v264-edit-profile, .avatar-edit-label, #profile-avatar-upload, #profile-private-toggle, #v199-editor-save'
+    );
+    if (!protectedControl || authorised) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    hideOwnerControls();
+  }, true);
+
+  const profileRoot = $('#profile-root');
+  if (profileRoot && 'MutationObserver' in window) {
+    const observer = new MutationObserver(scheduleSync);
+    observer.observe(profileRoot, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['data-username', 'class']
+    });
+  }
+
+  const auth = client()?.auth;
+  auth?.onAuthStateChange?.(() => {
+    lastVerifiedProfileId = null;
+    hideOwnerControls();
+    void verifyOwner();
+  });
+
+  window.addEventListener('pageshow', () => {
+    lastVerifiedProfileId = null;
+    hideOwnerControls();
+    void verifyOwner();
+  });
+  window.addEventListener('focus', () => {
+    lastVerifiedProfileId = null;
+    void verifyOwner();
+  }, { passive: true });
+
+  hideOwnerControls();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => void verifyOwner(), { once: true });
+  } else {
+    void verifyOwner();
+  }
+})();

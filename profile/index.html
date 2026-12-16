@@ -8524,8 +8524,13 @@ document.body.classList.remove('profile-authenticated-owner');
       const {data,error}=await chatSupabase.auth.getUser();
       const user=data?.user||null;
 
-      if(error||!user)return false;
-      if(String(user.id)!==String(viewedProfile.user_id))return false;
+      if(error||!user||!viewedProfile||String(user.id)!==String(viewedProfile.user_id)){
+        hideProfileOwnerControls();
+        const editButton=document.getElementById('v199-edit-profile-btn');
+        if(editButton)editButton.hidden=true;
+        document.getElementById('f2w-v264-completion')?.remove();
+        return false;
+      }
 
       currentUser=user;
       document.body.classList.add('profile-authenticated-owner');
@@ -11646,3 +11651,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- f2w-force-save:v250-discord-every-site-page:20260904 -->
 
 <!-- f2w-force-save:v251-profile-genres-before-discord:20260904 -->
+<script src="/profile-owner-guard-v267.js?v=267-20261216" defer></script>
+
