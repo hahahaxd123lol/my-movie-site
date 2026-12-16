@@ -173,3 +173,29 @@
  #profile-root #profile-avatar-shell::before,#profile-root .profile-fav-card{animation:none!important}
  #profile-root .profile-fav-poster,#profile-root .profile-fav-poster-shell,#profile-root .profile-action-btn,#profile-root .profile-follow-btn,#v199-profile-editor .f2w-v261-preview-progress span{transition:none!important}
 }
+
+
+/* Playback layout carried forward to the single v205 realtime owner. */
+#f2w-current-watching-card[data-v205-live="1"]{
+ display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;gap:16px!important;align-items:center!important;
+}
+#f2w-current-watching-card[data-v205-live="1"] img{
+ width:92px!important;height:138px!important;object-fit:cover!important;border-radius:10px!important;background:#07101b!important;
+}
+#f2w-current-watching-card[data-v205-live="1"] .f2w-v201-progress{
+ display:flex!important;align-items:center!important;gap:10px!important;margin-top:10px!important;flex-wrap:wrap!important;
+}
+#f2w-current-watching-card[data-v205-live="1"] .f2w-v201-clock{
+ font-family:var(--font-mono,'JetBrains Mono',monospace)!important;font-size:.82rem!important;font-weight:800!important;color:#fff!important;letter-spacing:.02em!important;
+}
+#f2w-current-watching-card[data-v205-live="1"] .f2w-v201-state{
+ display:inline-flex!important;align-items:center!important;gap:6px!important;padding:4px 8px!important;
+ border:1px solid rgba(255,255,255,.12)!important;border-radius:999px!important;color:#a8b9cb!important;font-size:.65rem!important;font-weight:800!important;
+}
+#f2w-current-watching-card[data-v205-live="1"] .f2w-v201-state.playing{color:#4ade80!important;border-color:rgba(74,222,128,.3)!important}
+#f2w-current-watching-card[data-v205-live="1"] .f2w-v201-state.paused{color:#facc15!important;border-color:rgba(250,204,21,.3)!important}
+#f2w-current-watching-card[data-v205-live="1"] .f2w-v201-source{margin-top:7px!important;color:#71859a!important;font-size:.62rem!important}
+@media(max-width:560px){
+ #f2w-current-watching-card[data-v205-live="1"]{grid-template-columns:72px minmax(0,1fr)!important}
+ #f2w-current-watching-card[data-v205-live="1"] img{width:72px!important;height:108px!important}
+}

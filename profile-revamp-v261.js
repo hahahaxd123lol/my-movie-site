@@ -85,7 +85,7 @@
    const notice=$('.profile-state,.private-profile-state',grid);
    const waitingForContent=state.cards.length===0&&Boolean(notice);
    empty.hidden=items.length!==0||waitingForContent;
-   result.textContent=waitingForContent?(notice.textContent||'').trim().replace(/\\s+/g,' ').slice(0,110):(items.length?'Showing '+shown.length+' of '+items.length+' titles':'No titles found');
+   result.textContent=waitingForContent?(notice.textContent||'').trim().trim().slice(0,110):(items.length?'Showing '+shown.length+' of '+items.length+' titles':'No titles found');
    more.hidden=shown.length>=items.length||items.length===0;more.textContent='Show more ('+Math.max(0,items.length-shown.length)+' left)';
    root.classList.toggle('f2w-v261-compact-grid',state.compact);
    const density=$('#f2w-v261-density');if(density){density.setAttribute('aria-pressed',String(state.compact));density.innerHTML=state.compact?'<i class="fa-solid fa-grip"></i> Comfortable':'<i class="fa-solid fa-table-cells-large"></i> Compact'}
