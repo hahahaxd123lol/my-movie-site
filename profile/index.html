@@ -4384,7 +4384,7 @@ body.profile-authenticated-owner .avatar-edit-label:not([hidden]) {
           </div>
 
           <div class="v17-dm-messages" id="v17-dm-messages">
-            <div class="v17-dm-empty">Choose a person from the left, or press Message on their profile.</div>
+            <div class="v17-dm-empty">No conversation selected.</div>
           </div>
 
           <div class="v17-dm-compose">
@@ -4566,9 +4566,6 @@ body.profile-authenticated-owner .avatar-edit-label:not([hidden]) {
       <div class="profile-social-actions">
         <button class="profile-follow-btn" id="profile-follow-btn" type="button" onclick="toggleProfileFollow()" style="display:none">
           <i class="fa-solid fa-user-plus"></i> Follow
-        </button>
-        <button class="profile-follow-btn v17-message-profile-btn" id="profile-message-btn" type="button" onclick="messageViewedProfile()" style="display:none">
-          <i class="fa-regular fa-paper-plane"></i> Message
         </button>
       </div>
 
@@ -7068,7 +7065,6 @@ setTimeout(loadLibraryFavorites,0);
   function renderProfilePrivacy(){
     const toggle=document.getElementById('profile-private-toggle');
     const followBtn=document.getElementById('profile-follow-btn');
-    const messageBtn=document.getElementById('profile-message-btn');
     const followersBtn=document.getElementById('followers-count-btn');
     const followingBtn=document.getElementById('following-count-btn');
     const followersCount=document.getElementById('profile-followers-count');
@@ -7089,13 +7085,6 @@ setTimeout(loadLibraryFavorites,0);
       followBtn.innerHTML=viewedSocial.is_following
         ? '<i class="fa-solid fa-user-check"></i> Following'
         : '<i class="fa-solid fa-user-plus"></i> Follow';
-    }
-
-    if(messageBtn){
-      messageBtn.style.display=
-        currentUser && viewedProfile && !own
-          ? 'inline-flex'
-          : 'none';
     }
 
     // Counts are always public, even on private profiles.
@@ -7156,24 +7145,6 @@ setTimeout(loadLibraryFavorites,0);
     }
 
     renderProfilePrivacy();
-  }
-
-
-  function messageViewedProfile(){
-    if(!viewedProfile?.username)return;
-
-    if(!currentUser){
-      showAccountMode('login');
-      openAccountModal();
-      setAccountMessage('Log in to send private messages.',false);
-      return;
-    }
-
-    if(isOwnViewedProfile())return;
-
-    if(typeof openDirectMessage==='function'){
-      openDirectMessage(viewedProfile.username);
-    }
   }
 
   async function toggleProfileFollow(){
