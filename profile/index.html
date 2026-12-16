@@ -8518,12 +8518,9 @@ document.body.classList.remove('profile-authenticated-owner');
 
   async function revealProfileOwnerControlsIfAuthorized(){
     if(!viewedProfile)return false;
-
     try{
-      // getUser() validates against Supabase Auth rather than trusting stale local session UI.
-      const {data,error}=await chatSupabase.auth.getUser();
-      const user=data?.user||null;
-
+      const {data,error}=await chatSupabase.auth.getSession();
+      const user=data?.session?.user||null;
       if(error||!user||!viewedProfile||String(user.id)!==String(viewedProfile.user_id)){
         hideProfileOwnerControls();
         const editButton=document.getElementById('v199-edit-profile-btn');
@@ -8531,17 +8528,17 @@ document.body.classList.remove('profile-authenticated-owner');
         document.getElementById('f2w-v264-completion')?.remove();
         return false;
       }
-
       currentUser=user;
       document.body.classList.add('profile-authenticated-owner');
-
-          const avatarLabel=document.querySelector('.avatar-edit-label');
+      const avatarLabel=document.querySelector('.avatar-edit-label');
       const editPanel=document.querySelector('.profile-edit-panel');
       const privateControl=document.querySelector('.profile-private-control');
-if(avatarLabel)avatarLabel.hidden=false;
+      if(avatarLabel)avatarLabel.hidden=false;
       if(editPanel)editPanel.hidden=false;
       if(privateControl)privateControl.hidden=false;
-return true;
+      const editButton=document.getElementById('v199-edit-profile-btn');
+      if(editButton)editButton.hidden=false;
+      return true;
     }catch(error){
       console.error('Profile owner UI authorization failed:',error);
       hideProfileOwnerControls();
@@ -10943,7 +10940,7 @@ function joinedText(ts){return `Joined ${new Date(ts).toLocaleDateString(undefin
 function paintAge(){if(!memberSince)return;const a=document.getElementById('v16-profile-age'),j=document.getElementById('profile-joined');const at=ageText(memberSince),jt=joinedText(memberSince);if(ageObserver)ageObserver.disconnect();if(a&&a.textContent!==at)a.textContent=at;if(j&&j.textContent!==jt)j.textContent=jt;document.documentElement.classList.add('v200-age-ready');try{if(typeof viewedProfile!=='undefined'&&viewedProfile)viewedProfile.created_at=memberSince}catch{};if(ageObserver){if(a)ageObserver.observe(a,{childList:true,characterData:true,subtree:true});if(j)ageObserver.observe(j,{childList:true,characterData:true,subtree:true})}}
 function loadAge(){const p=profileObj();if(!p?.created_at)return;memberSince=p.created_at;if(!ageObserver)ageObserver=new MutationObserver(()=>requestAnimationFrame(paintAge));paintAge()}
 function rel(ts){const t=new Date(ts).getTime();if(!Number.isFinite(t))return 'not recorded yet';const s=Math.max(0,Math.floor((Date.now()-t)/1000));if(s<15)return 'just now';if(s<60)return `${s} seconds ago`;const m=Math.floor(s/60);if(m<60)return `${m} minute${m===1?'':'s'} ago`;const h=Math.floor(m/60);if(h<24)return `${h} hour${h===1?'':'s'} ago`;const d=Math.floor(h/24);return `${d} day${d===1?'':'s'} ago`}
-async function touchMe(){try{const c=db();const {data}=await c.auth.getSession();me=data?.session?.user||null;if(me&&document.visibilityState==='visible')await window.__f2wTouchPresenceV203?.()}catch{}}
+async function touchMe(){try{const c=db();const {data}=await c.auth.getSession();me=data?.session?.user||null;if(me&&document.visibilityState==='visible'){try{Promise.resolve(window.__f2wTouchPresenceV203?.()).catch(()=>{})}catch{}}}catch{}}
 async function renderPresence(){if(window.__f2wV205ProfileLiveAuthority)return;if(presenceBusy)return;const u=username(),badge=document.getElementById('v17-profile-presence');if(!u||!badge)return;presenceBusy=true;try{let res=await db().rpc('get_public_profile_presence_v203',{p_username:u});if(res.error)res=await db().rpc('get_public_profile_presence_v200',{p_username:u});if(res.error)throw res.error;const row=Array.isArray(res.data)?res.data[0]:res.data,online=Boolean(row?.online),label=badge.querySelector('span');badge.classList.toggle('online',online);badge.classList.toggle('offline',!online);if(label)label.textContent=online?'Online':row?.last_seen_at?`Last online ${rel(row.last_seen_at)}`:'Last online not recorded yet'}catch{}finally{presenceBusy=false}}
 function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
 function normalizeUrl(v){v=String(v||'').trim();if(!v)return '';return /^https?:\/\//i.test(v)?v:`https://${v}`}
@@ -11133,7 +11130,7 @@ async function saveEditor(){
     status.textContent='Saving…';const c=db(),p=profileObj()||{},currentUser=currentEditorUsername();let nextUser=String(document.getElementById('v199-username')?.value||'').trim().replace(/^@/,'').replace(/[^A-Za-z0-9]/g,'');if(!nextUser){nextUser=currentUser;const input=document.getElementById('v199-username');if(input)input.value=nextUser}let changed=false;if(nextUser.toLowerCase()!==String(currentUser||'').toLowerCase()){if(!/^[A-Za-z0-9]{2,30}$/.test(nextUser))throw new Error('New usernames must be 2–30 letters or numbers.');const {data,error}=await c.rpc('change_my_username_v200',{p_username:nextUser});if(error)throw error;if(!data)throw new Error('Could not change username.');changed=true}else if(!nextUser){throw new Error('Your current username could not be loaded. Close Edit Profile and reopen it.')}const display=document.getElementById('v199-display-name').value.replace(/@/g,'').trim();document.getElementById('v199-display-name').value=display;const genres=[...document.querySelectorAll('#v199-genre-grid input:checked')].map(x=>x.value);const websiteRaw=document.getElementById('v199-website').value.trim();const website=validWebsiteValue(websiteRaw);if(websiteRaw&&!website)throw new Error('Website must be a valid domain or http/https URL.');if(websiteRaw&&website!==websiteRaw)document.getElementById('v199-website').value=website;const payload={p_display_name:display,p_bio:document.getElementById('v199-bio').value.trim(),p_favorite_genres:genres,p_website_url:website,p_instagram_username:document.getElementById('v199-instagram').value.trim(),p_discord_username:document.getElementById('v199-discord').value.trim(),p_snapchat_username:document.getElementById('v199-snapchat').value.trim(),p_steam_profile:document.getElementById('v199-steam').value.trim(),p_tiktok_username:document.getElementById('v199-tiktok').value.trim(),p_is_private:document.getElementById('v200-private').checked};payload.p_letterboxd_username=document.getElementById('v219-letterboxd')?.value.trim()||null;const {data,error}=await c.rpc('update_my_profile_v219',payload);if(error)throw error;if(data&&typeof viewedProfile!=='undefined')viewedProfile={...viewedProfile,...data};f2wEditorDataReadyV225=true;if(typeof viewedProfile!=='undefined'&&viewedProfile){viewedProfile.username=nextUser;viewedProfile.website_url=website}sanitizeDisplayNamePaint();renderSocials();try{renderViewedProfile?.()}catch{};status.textContent='Profile saved.';if(changed)history.replaceState({},'',`/profile/@${encodeURIComponent(nextUser)}`);setTimeout(closeEditor,550)}catch(e){status.className='v200-editor-status error';status.textContent=e?.message||'Could not save profile.'}finally{save.disabled=false}}
 function syncOwnerUi(){const btn=document.getElementById('v199-edit-profile-btn');if(btn)btn.hidden=!isOwner();sanitizeDisplayNamePaint();renderSocials()}
 function bootEditor(){const grid=document.getElementById('v199-genre-grid');grid.innerHTML=GENRES.map(g=>`<label class="v200-genre-option"><input type="checkbox" value="${g}"><span class="v200-genre-check"><i class="fa-solid fa-check"></i></span><span>${g}</span></label>`).join('');const genreSearch=document.getElementById('v260-genre-search'),genreCount=document.getElementById('v260-genre-count'),genreClear=document.getElementById('v260-genre-clear');const updateGenreTools=()=>{const boxes=[...grid.querySelectorAll('input[type=checkbox]')],selected=boxes.filter(x=>x.checked).length,visible=boxes.filter(x=>!x.closest('label').hidden).length;if(genreCount)genreCount.textContent=`${selected} selected · ${visible} shown`;if(genreClear)genreClear.disabled=selected===0};genreSearch?.addEventListener('input',()=>{const q=genreSearch.value.trim().toLowerCase();grid.querySelectorAll('.v200-genre-option').forEach(label=>{label.hidden=!label.textContent.toLowerCase().includes(q)});updateGenreTools()});grid.addEventListener('change',updateGenreTools);genreClear?.addEventListener('click',()=>{grid.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);updateGenreTools()});updateGenreTools();document.querySelectorAll('.v200-nav-item').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.v200Tab)));document.getElementById('v199-edit-profile-btn')?.addEventListener('click',openEditor);document.getElementById('v199-editor-close')?.addEventListener('click',closeEditor);document.getElementById('v199-profile-editor')?.addEventListener('click',e=>{if(e.target===e.currentTarget)closeEditor()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('v199-profile-editor').hidden)closeEditor()});document.getElementById('v199-editor-save')?.addEventListener('click',saveEditor);document.getElementById('v199-display-name')?.addEventListener('input',e=>{const p=e.target.selectionStart;e.target.value=e.target.value.replace(/@/g,'');try{e.target.setSelectionRange(p,p)}catch{}});document.getElementById('v200-photo-change')?.addEventListener('click',()=>document.getElementById('profile-avatar-input')?.click());document.getElementById('v200-photo-remove')?.addEventListener('click',()=>document.getElementById('profile-avatar-remove')?.click())}
-async function boot(){bootEditor();await touchMe();await Promise.allSettled([loadAge(),renderPresence()]);window.renderProfilePresence=renderPresence;syncOwnerUi();let tries=0;const waiter=setInterval(()=>{syncOwnerUi();if(profileObj()){if(!memberSince)loadAge();clearInterval(waiter)}else if(++tries>50)clearInterval(waiter)},150);presenceTimer=setInterval(async()=>{await renderPresence();paintAge()},10000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){touchMe().then(renderPresence);paintAge()}});db().auth.onAuthStateChange((_e,session)=>{me=session?.user||null;if(me)touchMe().then(renderPresence);syncOwnerUi()})}
+async function boot(){bootEditor();await touchMe();syncOwnerUi();window.renderProfilePresence=renderPresence;Promise.allSettled([loadAge(),renderPresence()]).catch(()=>{});let tries=0;const waiter=setInterval(()=>{syncOwnerUi();if(profileObj()){if(!memberSince)loadAge();clearInterval(waiter)}else if(++tries>50)clearInterval(waiter)},150);presenceTimer=setInterval(async()=>{await renderPresence();paintAge()},10000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){touchMe().then(()=>{syncOwnerUi();renderPresence()});paintAge()}});db().auth.onAuthStateChange((_e,session)=>{me=session?.user||null;syncOwnerUi();if(me)touchMe().then(renderPresence)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 /* f2w-force-save:v200-profile-editor-presence-age:20260902 */
@@ -11688,27 +11685,88 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- f2w-force-save:v250-discord-every-site-page:20260904 -->
 
 <!-- f2w-force-save:v251-profile-genres-before-discord:20260904 -->
-<style id="f2w-profile-action-gap-v270">
-/* Follow and Copy Link are a real, compact two-button group. */
+<style id="f2w-profile-action-layout-v272">
+/* All profile actions share one row. Hidden actions must not reserve an empty button-sized slot. */
 #profile-root .f2w-v261-actionbar{
   display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  gap:8px!important;flex-wrap:wrap!important;
+  gap:8px!important;flex-wrap:wrap!important;margin-top:14px!important;
 }
-#profile-root .f2w-v270-primary-actions{
-  display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
-  flex:0 0 auto!important;gap:8px!important;width:auto!important;min-width:0!important;
-  max-width:none!important;margin:0!important;padding:0!important;
+#profile-root .f2w-v272-actions{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:0 1 auto!important;flex-wrap:wrap!important;gap:8px!important;
+  width:auto!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;padding:0!important;
 }
-#profile-root .f2w-v270-primary-actions>#profile-follow-btn,
-#profile-root .f2w-v270-primary-actions>#copy-profile-link-btn{
-  flex:0 0 auto!important;width:auto!important;min-width:0!important;
-  max-width:none!important;margin:0!important;
+#profile-root .f2w-v272-actions>.profile-action-btn,
+#profile-root .f2w-v272-actions>.profile-follow-btn,
+#profile-root .f2w-v272-actions>#f2w-v261-directory{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;white-space:nowrap!important;
+}
+/* This is the missing-gap fix: hidden Edit Profile / Report buttons take up NO space. */
+#profile-root .f2w-v261-actionbar [hidden],
+#profile-root .f2w-v272-actions>[hidden]{
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
 }
 @media(max-width:690px){
   #profile-root .f2w-v261-actionbar{justify-content:center!important}
-  #profile-root .f2w-v270-primary-actions{flex:0 0 auto!important;width:auto!important}
+  #profile-root .f2w-v272-actions{flex:0 1 auto!important;width:auto!important;max-width:100%!important}
 }
 </style>
+<script id="f2w-profile-action-layout-v272">
+(()=>{
+  'use strict';
+  if(window.__f2wProfileActionLayoutV272)return;
+  window.__f2wProfileActionLayoutV272=true;
+  const ids=[
+    'profile-follow-btn',
+    'copy-profile-link-btn',
+    'v199-edit-profile-btn',
+    'profile-report-btn',
+    'f2w-v261-share',
+    'f2w-v261-save-profile',
+    'f2w-v261-directory'
+  ];
+  function install(){
+    const root=document.getElementById('profile-root');
+    if(!root)return;
+    function arrange(){
+      const bar=root.querySelector('.f2w-v261-actionbar');
+      if(!bar)return;
+      const controls=ids.map(id=>root.querySelector('#'+id)).filter(Boolean);
+      if(!controls.some(node=>node.id==='copy-profile-link-btn'))return;
+      let group=bar.querySelector(':scope > .f2w-v272-actions');
+      if(!group){
+        group=bar.querySelector(':scope > .f2w-v270-primary-actions');
+        if(group)group.className='f2w-v272-actions';
+      }
+      if(!group){
+        group=document.createElement('div');
+        group.className='f2w-v272-actions';
+        group.setAttribute('aria-label','Profile actions');
+        bar.insertBefore(group,bar.firstChild);
+      }
+      const current=Array.from(group.children).filter(node=>controls.includes(node));
+      const needsOrder=current.length!==controls.length||controls.some((node,index)=>current[index]!==node);
+      if(needsOrder)controls.forEach(node=>group.appendChild(node));
+
+      root.querySelector('.profile-social-actions')?.remove();
+      root.querySelector('.profile-actions')?.remove();
+    }
+    let queued=false;
+    const schedule=()=>{
+      if(queued)return;
+      queued=true;
+      queueMicrotask(()=>{queued=false;arrange()});
+    };
+    arrange();
+    new MutationObserver(schedule).observe(root,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
+  else install();
+})();
+</script>
 <style id="f2w-profile-editor-visual-fix-v271">
 /* Keep the editor anchored to the viewport, not an inherited profile layout. */
 #v199-profile-editor.v200-editor-overlay:not([hidden]){
@@ -11746,58 +11804,6 @@ body.profile-authenticated-owner #profile-root #profile-avatar-menu-btn.avatar-e
   }
 }
 </style>
-<script id="f2w-profile-action-gap-v270">
-(()=>{
-  'use strict';
-  if(window.__f2wProfileActionGapV270)return;
-  window.__f2wProfileActionGapV270=true;
-  function install(){
-    const root=document.getElementById('profile-root');
-    if(!root)return;
-    function arrange(){
-      const bar=root.querySelector('.f2w-v261-actionbar');
-      const follow=root.querySelector('#profile-follow-btn');
-      const copy=root.querySelector('#copy-profile-link-btn');
-      if(!bar||!copy)return;
-      let group=bar.querySelector(':scope > .f2w-v270-primary-actions');
-      if(!group){
-        group=document.createElement('div');
-        group.className='f2w-v270-primary-actions';
-        group.setAttribute('aria-label','Follow and profile link');
-        bar.insertBefore(group,bar.firstChild);
-      }
-      if(follow&&follow.parentElement!==group)group.appendChild(follow);
-      if(copy.parentElement!==group)group.appendChild(copy);
 
-      const social=root.querySelector('.profile-social-actions');
-      if(social){
-        const stray=Array.from(social.children).filter(node=>node!==follow);
-        const after=group.nextSibling;
-        stray.forEach(node=>bar.insertBefore(node,after));
-        social.remove();
-      }
-
-      const actions=root.querySelector('.profile-actions');
-      if(actions){
-        const remaining=Array.from(actions.children);
-        const anchor=group.nextSibling;
-        remaining.forEach(node=>bar.insertBefore(node,anchor));
-        actions.remove();
-      }
-    }
-    let queued=false;
-    const schedule=()=>{
-      if(queued)return;
-      queued=true;
-      queueMicrotask(()=>{queued=false;arrange()});
-    };
-    arrange();
-    const observer=new MutationObserver(schedule);
-    observer.observe(root,{childList:true,subtree:true});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
-  else install();
-})();
-</script>
-<script src="/profile-owner-guard-v267.js?v=267-20261216" defer></script>
+<script src="/profile-owner-guard-v267.js?v=272-20261216-fast-session" defer></script>
 
