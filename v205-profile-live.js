@@ -66,7 +66,7 @@ function paintWatch(full=false){
  const st=status(snapshot.watching_playback_status);
  const dur=Math.max(0,Number(snapshot.watching_duration_seconds)||0),pos=position();
  if(full||host.dataset.v205Live!=='1'){
-  const poster=snapshot.watching_poster_path?'https://image.tmdb.org/t/p/w342'+String(snapshot.watching_poster_path).replace(/^https?:\\/\\/image\\.tmdb\\.org\\/t\\/p\\/[^/]+/i,''):'/flix2watch-logo-red-v34.png';
+  const poster=snapshot.watching_poster_path?'https://image.tmdb.org/t/p/w342'+String(snapshot.watching_poster_path).replace(/^https?:\/\/image\.tmdb\.org\/t\/p\/[^/]+/i,''):'/flix2watch-logo-red-v34.png';
   const type=snapshot.watching_media_type==='tv'?'tv':'movie';
   const title=String(snapshot.watching_title||'Untitled');
   const img=document.createElement('img');img.src=poster;img.alt=title+' poster';
