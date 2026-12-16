@@ -2874,7 +2874,7 @@ window.f2wOpenGuestDmAuthV98=function(mode){
 
   const style=document.createElement('style');
   style.id='f2w-header-guard-v278';
-  style.textContent=String.raw\`
+  style.textContent=`
     @media(min-width:1181px){
       body.f2w-main-page>header{
         display:flex!important;flex-flow:row wrap!important;align-items:center!important;
@@ -2937,7 +2937,7 @@ window.f2wOpenGuestDmAuthV98=function(mode){
         display:block!important;width:100%!important;max-width:none!important;margin:0!important
       }
     }
-  \`;
+  `;
 
   let authCard=null,homeRail=null,originalNext=null,authMenu=null;
   function syncGuestAuth(){
