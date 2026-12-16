@@ -12,6 +12,15 @@
   const profileId = () => String(getProfile()?.user_id || '').trim();
   const client = () => window.chatSupabase || window.f2wSupabase || window.supabaseClient || null;
 
+  // The main profile page hydrates this from Supabase's persisted session.
+  // Use it for button visibility; writes still perform fresh Auth/RLS checks.
+  function knownSignedInUser() {
+    try {
+      if (typeof currentUser !== 'undefined' && currentUser?.id) return currentUser;
+    } catch (_) {}
+    return null;
+  }
+
   let authorised = false;
   let activeProfileId = '';
   let verificationRun = 0;
@@ -68,7 +77,7 @@
     });
   }
 
-  async function verifyOwner() {
+  async function verifyOwner(sessionUserHint = null) {
     const run = ++verificationRun;
     const wantedProfileId = profileId();
 
@@ -88,14 +97,23 @@
     if (lastVerifiedProfileId === wantedProfileId) return authorised;
 
     const auth = client()?.auth;
-    if (!auth?.getUser) {
+    if (!auth?.getSession) {
       lastVerifiedProfileId = wantedProfileId;
       hideOwnerControls();
       return false;
     }
 
     try {
-      const { data, error } = await auth.getUser();
+      // Prefer the in-memory identity already hydrated by the profile page.
+      // Fall back to getSession(), which reads the persisted session without
+      // the extra Auth-server round trip made by getUser().
+      let sessionUser = sessionUserHint?.id ? sessionUserHint : knownSignedInUser();
+      if (!sessionUser?.id) {
+        const { data, error } = await auth.getSession();
+        if (run !== verificationRun) return false;
+        if (error) throw error;
+        sessionUser = data?.session?.user || null;
+      }
       if (run !== verificationRun) return false;
 
       const latestProfileId = profileId();
@@ -104,8 +122,8 @@
         return false;
       }
 
-      const sessionUserId = String(data?.user?.id || '').trim();
-      const ok = !error && Boolean(sessionUserId) && sessionUserId === wantedProfileId;
+      const sessionUserId = String(sessionUser?.id || '').trim();
+      const ok = Boolean(sessionUserId) && sessionUserId === wantedProfileId;
       lastVerifiedProfileId = wantedProfileId;
 
       if (ok) showOwnerControls();
@@ -198,10 +216,11 @@
   }
 
   const auth = client()?.auth;
-  auth?.onAuthStateChange?.(() => {
+  auth?.onAuthStateChange?.((_event, session) => {
     lastVerifiedProfileId = null;
     hideOwnerControls();
-    void verifyOwner();
+    if (!session?.user) return;
+    void verifyOwner(session.user);
   });
 
   window.addEventListener('pageshow', () => {
