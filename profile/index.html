@@ -11651,29 +11651,74 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- f2w-force-save:v250-discord-every-site-page:20260904 -->
 
 <!-- f2w-force-save:v251-profile-genres-before-discord:20260904 -->
-<style id="f2w-profile-action-gap-v268">
-/* Keep Follow and the profile action buttons in one compact, evenly-spaced row. */
-#profile-root .f2w-v261-actionbar>.profile-social-actions{
-  display:contents!important;
-  width:auto!important;min-width:0!important;margin:0!important;padding:0!important;
+<style id="f2w-profile-action-gap-v270">
+/* Follow and Copy Link are a real, compact two-button group. */
+#profile-root .f2w-v261-actionbar{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:8px!important;flex-wrap:wrap!important;
+}
+#profile-root .f2w-v270-primary-actions{
+  display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:0 0 auto!important;gap:8px!important;width:auto!important;min-width:0!important;
+  max-width:none!important;margin:0!important;padding:0!important;
+}
+#profile-root .f2w-v270-primary-actions>#profile-follow-btn,
+#profile-root .f2w-v270-primary-actions>#copy-profile-link-btn{
+  display:inline-flex!important;flex:0 0 auto!important;width:auto!important;
+  min-width:0!important;max-width:none!important;margin:0!important;
+}
+@media(max-width:690px){
+  #profile-root .f2w-v261-actionbar{justify-content:center!important}
+  #profile-root .f2w-v270-primary-actions{flex:0 0 auto!important;width:auto!important}
 }
 </style>
-<style id="f2w-profile-action-gap-v269">
-/* Prevent mobile half-width flex sizing from creating a fake gap before Copy Link. */
-#profile-root .f2w-v261-actionbar .profile-action-btn,
-#profile-root .f2w-v261-actionbar .profile-follow-btn,
-#profile-root .f2w-v261-actionbar #f2w-v261-directory{
-  flex:0 0 auto!important;
-  width:auto!important;
-  min-width:0!important;
-  max-width:max-content!important;
-  margin:0!important;
-}
-#profile-root .f2w-v261-actionbar>.profile-social-actions,
-#profile-root .f2w-v261-actionbar>.profile-actions{
-  display:contents!important;
-  width:auto!important;min-width:0!important;margin:0!important;padding:0!important;
-}
-</style>
+<script id="f2w-profile-action-gap-v270">
+(()=>{
+  'use strict';
+  if(window.__f2wProfileActionGapV270)return;
+  window.__f2wProfileActionGapV270=true;
+  function install(){
+    const root=document.getElementById('profile-root');
+    if(!root)return;
+    function arrange(){
+      const bar=root.querySelector('.f2w-v261-actionbar');
+      const follow=root.querySelector('#profile-follow-btn');
+      const copy=root.querySelector('#copy-profile-link-btn');
+      if(!bar||!copy)return;
+      let group=bar.querySelector(':scope > .f2w-v270-primary-actions');
+      if(!group){
+        group=document.createElement('div');
+        group.className='f2w-v270-primary-actions';
+        group.setAttribute('aria-label','Follow and profile link');
+        bar.insertBefore(group,bar.firstChild);
+      }
+      if(follow&&follow.parentElement!==group)group.appendChild(follow);
+      if(copy.parentElement!==group)group.appendChild(copy);
+
+      const social=root.querySelector('.profile-social-actions');
+      if(social&&!social.contains(follow)||social&&!follow)social.remove();
+
+      const actions=root.querySelector('.profile-actions');
+      if(actions){
+        const remaining=Array.from(actions.children);
+        const anchor=group.nextSibling;
+        remaining.forEach(node=>bar.insertBefore(node,anchor));
+        actions.remove();
+      }
+    }
+    let queued=false;
+    const schedule=()=>{
+      if(queued)return;
+      queued=true;
+      queueMicrotask(()=>{queued=false;arrange()});
+    };
+    arrange();
+    const observer=new MutationObserver(schedule);
+    observer.observe(root,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});
+  else install();
+})();
+</script>
 <script src="/profile-owner-guard-v267.js?v=267-20261216" defer></script>
 
