@@ -11664,8 +11664,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }
 #profile-root .f2w-v270-primary-actions>#profile-follow-btn,
 #profile-root .f2w-v270-primary-actions>#copy-profile-link-btn{
-  display:inline-flex!important;flex:0 0 auto!important;width:auto!important;
-  min-width:0!important;max-width:none!important;margin:0!important;
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  max-width:none!important;margin:0!important;
 }
 @media(max-width:690px){
   #profile-root .f2w-v261-actionbar{justify-content:center!important}
@@ -11696,7 +11696,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if(copy.parentElement!==group)group.appendChild(copy);
 
       const social=root.querySelector('.profile-social-actions');
-      if(social&&!social.contains(follow)||social&&!follow)social.remove();
+      if(social){
+        const stray=Array.from(social.children).filter(node=>node!==follow);
+        const after=group.nextSibling;
+        stray.forEach(node=>bar.insertBefore(node,after));
+        social.remove();
+      }
 
       const actions=root.querySelector('.profile-actions');
       if(actions){
