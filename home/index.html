@@ -6116,12 +6116,16 @@ if(requestedAccount==='login'||requestedAccount==='signup'){
     checkNetworkStatus();
     loadSiteAnnouncement();
 
-    document.getElementById('browser-display').textContent=navigator.userAgent;
+    // Optional diagnostics must never interrupt homepage startup.
+    const browserDisplay=document.getElementById('browser-display');
+    if(browserDisplay)browserDisplay.textContent=navigator.userAgent;
 
-    setInterval(()=>{
-      document.getElementById('ram-stat').textContent=
-        `${(30+Math.random()*8).toFixed(1)}%`;
-    },4000);
+    const ramStat=document.getElementById('ram-stat');
+    if(ramStat){
+      setInterval(()=>{
+        ramStat.textContent=`${(30+Math.random()*8).toFixed(1)}%`;
+      },4000);
+    }
 
 
     const startupParams=new URLSearchParams(window.location.search);
