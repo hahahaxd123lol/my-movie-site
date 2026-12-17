@@ -2976,4 +2976,11 @@ window.f2wOpenGuestDmAuthV98=function(mode){
     });
     headObserver.observe(document.head,{childList:true});
   }
+  if(document.body){
+    const bodyObserver=new MutationObserver(records=>{
+      const lateStyle=records.some(record=>Array.from(record.addedNodes).some(node=>node.nodeType===1&&node!==document.getElementById(STYLE_ID)&&(node.tagName==='STYLE'||(node.tagName==='LINK'&&node.rel==='stylesheet'))));
+      if(lateStyle)setTimeout(installStyle,0);
+    });
+    bodyObserver.observe(document.body,{childList:true});
+  }
 })();
