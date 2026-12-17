@@ -2847,19 +2847,9 @@ window.f2wOpenGuestDmAuthV98=function(mode){
   window.addEventListener('pageshow',()=>install(),{passive:true});
   setTimeout(install,350);
   setTimeout(install,1600);
-  if(document.body&&!window.__f2wHeaderLayoutObserverV225){
-    const observer=new MutationObserver(records=>{
-      let lateStyle=false;
-      for(const record of records)for(const node of record.addedNodes){
-        if(node===document.getElementById(STYLE_ID)||node.id==='f2w-header-guard-v280')continue;
-        if(node.nodeType===1&&(node.tagName==='STYLE'||(node.tagName==='LINK'&&node.rel==='stylesheet')))lateStyle=true;
-      }
-      if(lateStyle)install();
-    });
-    observer.observe(document.head,{childList:true});
-    observer.observe(document.body,{childList:true});
-    window.__f2wHeaderLayoutObserverV225=observer;
-  }
+  // Deliberately no document-wide stylesheet observer here. Other header
+  // versions install their own styles; observing/re-appending each other's
+  // styles caused a self-triggering MutationObserver loop.
 })();
 
 
@@ -3000,20 +2990,9 @@ window.f2wOpenGuestDmAuthV98=function(mode){
   window.addEventListener('resize',syncGuestAuth,{passive:true});
   window.addEventListener('orientationchange',()=>setTimeout(syncGuestAuth,100),{passive:true});
 
-  if(document.head){
-    const headObserver=new MutationObserver(records=>{
-      const lateStyle=records.some(record=>Array.from(record.addedNodes).some(node=>node.nodeType===1&&(node.tagName==='STYLE'||(node.tagName==='LINK'&&node.rel==='stylesheet'))));
-      if(lateStyle)setTimeout(installStyle,0);
-    });
-    headObserver.observe(document.head,{childList:true});
-  }
-  if(document.body){
-    const bodyObserver=new MutationObserver(records=>{
-      const lateStyle=records.some(record=>Array.from(record.addedNodes).some(node=>node.nodeType===1&&node!==document.getElementById(STYLE_ID)&&(node.tagName==='STYLE'||(node.tagName==='LINK'&&node.rel==='stylesheet'))));
-      if(lateStyle)setTimeout(installStyle,0);
-    });
-    bodyObserver.observe(document.body,{childList:true});
-  }
+  // The bounded DOMContentLoaded/load/pageshow/resize installs above are
+  // sufficient. Do not observe stylesheet insertions: the page has several
+  // header-style versions and they must not keep re-triggering one another.
 })();
 
 
@@ -3437,15 +3416,8 @@ window.f2wOpenGuestDmAuthV98=function(mode){
       const observer=new MutationObserver(()=>repair());
       observer.observe(header,{childList:true,subtree:true});
     }
-    const bodyObserver=new MutationObserver(records=>{
-      const lateStyle=records.some(record=>Array.from(record.addedNodes).some(node=>
-        node.nodeType===1 && node!==document.getElementById(STYLE_ID) &&
-        (node.tagName==='STYLE'||(node.tagName==='LINK'&&node.rel==='stylesheet'))
-      ));
-      if(lateStyle)install();
-    });
-    bodyObserver.observe(document.body,{childList:true});
-    window.__f2wHeaderStructureObserverV287=bodyObserver;
+    // No body-wide stylesheet observer: it used to reinsert this style in
+    // response to other header styles, creating an endless observer cycle.
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();
