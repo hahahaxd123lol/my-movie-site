@@ -2933,7 +2933,8 @@ window.f2wOpenGuestDmAuthV98=function(mode){
     const loggedIn=document.body.classList.contains('f2w-authenticated');
     const isTV=document.body.classList.contains('f2w-smart-tv-home');
     const mobile=!isTV&&(window.matchMedia?.('(max-width: 1180px)').matches||window.innerWidth<=1180);
-    if(!loggedIn)homeRail?.removeAttribute('hidden');
+    if(loggedIn)homeRail?.setAttribute('hidden','');
+    else homeRail?.removeAttribute('hidden');
     if(loggedIn||!mobile){restoreGuestAuth();return;}
 
     const tools=document.querySelector('body.f2w-main-page>header>.header-tools');
