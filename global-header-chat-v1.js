@@ -2901,7 +2901,7 @@ window.f2wOpenGuestDmAuthV98=function(mode){
     'body.f2w-home-page .f2w-mobile-auth-menu-title{margin:0 0 10px!important;color:#e8eef8!important;font:800 12px/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important}',
     'body.f2w-home-page .f2w-mobile-auth-menu .f2w-guest-brand{display:block!important;width:100%!important;max-width:none!important;margin:0!important}',
     'body.f2w-home-page .f2w-mobile-auth-menu .f2w-guest-brand img{max-width:min(180px,70%)!important;height:auto!important}',
-    '}'
+    '}',
     /* v286: override conflicting legacy grid widths and separate every action. */
     '@media(min-width:1181px){',
     'html body.f2w-main-page>header>.header-tools>.f2w-action-cluster{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;column-gap:12px!important;row-gap:0!important;min-width:0!important;height:40px!important;min-height:40px!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;grid-template-columns:none!important;grid-template-rows:none!important}',
