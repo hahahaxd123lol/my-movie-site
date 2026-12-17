@@ -2854,7 +2854,7 @@ window.f2wOpenGuestDmAuthV98=function(mode){
     const observer=new MutationObserver(records=>{
       let lateStyle=false;
       for(const record of records)for(const node of record.addedNodes){
-        if(node===document.getElementById(STYLE_ID))continue;
+        if(node===document.getElementById(STYLE_ID)||node.id==='f2w-header-guard-v279')continue;
         if(node.nodeType===1&&(node.tagName==='STYLE'||(node.tagName==='LINK'&&node.rel==='stylesheet')))lateStyle=true;
       }
       if(lateStyle)install();
