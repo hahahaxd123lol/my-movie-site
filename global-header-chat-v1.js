@@ -3354,7 +3354,7 @@ window.f2wOpenGuestDmAuthV98=function(mode){
       if(el&&el.parentElement!==actions)actions.appendChild(el);
     }
 
-    const navSelectors=['#f2w-discord-join-v250','.f2w-discord-nav-link','.f2w-live-sports-link','[data-f2w-live-sports]','[data-v35-leaderboard]','a[href="/leaderboard/"]','a[href="/live/"]'];
+    const navSelectors=['.f2w-live-sports-link','[data-f2w-live-sports]','[data-v35-leaderboard]','a[href="/leaderboard/"]','a[href="/live/"]'];
     for(const selector of navSelectors){
       header.querySelectorAll(selector).forEach(el=>{
         if(!nav.contains(el))nav.appendChild(el);
