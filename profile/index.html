@@ -4548,7 +4548,7 @@ body.profile-authenticated-owner .avatar-edit-label:not([hidden]) {
       </div>
     </div>
 
-    <div>
+    <div class="profile-identity-column">
       <div class="profile-eyebrow">FLIX2WATCH PROFILE</div>
       <div class="profile-name-row">
         <h1 class="profile-name" id="profile-name">Loading...</h1>
@@ -4593,6 +4593,16 @@ body.profile-authenticated-owner .avatar-edit-label:not([hidden]) {
         <span class="profile-chip" id="profile-joined">Flix2Watch member</span>
       </div>
 
+    <section class="profile-v16-panel f2w-current-watching-panel f2w-profile-watching-in-hero" id="f2w-current-watching-panel" aria-label="Currently watching">
+      <div class="profile-v16-panel-head">
+        <h2><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Currently Watching</h2>
+        <span class="f2w-watch-panel-status"><i class="fa-solid fa-circle" aria-hidden="true"></i> Live account activity</span>
+      </div>
+      <div id="f2w-current-watching-card" class="f2w-current-watching-empty" aria-live="polite">
+        Not watching anything right now.
+      </div>
+    </section>
+
       <div class="profile-actions">
         <button class="profile-action-btn" id="v199-edit-profile-btn" type="button" hidden><i class="fa-solid fa-pen-to-square"></i> <span>Edit Profile</span></button>
         <button class="profile-action-btn" id="copy-profile-link-btn" type="button" onclick="copyViewedProfileLink()"><i class="fa-solid fa-link"></i> <span>Copy Link</span></button>
@@ -4626,15 +4636,7 @@ body.profile-authenticated-owner .avatar-edit-label:not([hidden]) {
         </div>
       </div>
     </div>
-    <section class="profile-v16-panel f2w-current-watching-panel f2w-profile-watching-in-hero" id="f2w-current-watching-panel" aria-label="Currently watching">
-      <div class="profile-v16-panel-head">
-        <h2><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Currently Watching</h2>
-        <span class="f2w-watch-panel-status"><i class="fa-solid fa-circle" aria-hidden="true"></i> Live account activity</span>
-      </div>
-      <div id="f2w-current-watching-card" class="f2w-current-watching-empty" aria-live="polite">
-        Not watching anything right now.
-      </div>
-    </section>
+
   </section>
 
 
@@ -11779,8 +11781,9 @@ body.profile-authenticated-owner #profile-root #profile-avatar-menu-btn.avatar-e
 #profile-root .f2w-profile-presence.online .f2w-profile-presence-dot{background:#4ade80!important;box-shadow:0 0 0 3px rgba(74,222,128,.13),0 0 12px rgba(74,222,128,.45)!important}
 #profile-root .f2w-profile-presence.offline{color:#a0aabd!important}
 #profile-root .f2w-profile-presence.offline .f2w-profile-presence-dot{background:#7b8798!important;box-shadow:0 0 0 3px rgba(123,135,152,.13)!important}
-#profile-root #profile-hero{grid-template-columns:150px minmax(0,1fr) minmax(265px,310px)!important;gap:clamp(18px,2.1vw,28px)!important;align-items:start!important}
-#profile-root #profile-hero>.f2w-profile-watching-in-hero{grid-column:3!important;grid-row:1!important;align-self:start!important;min-width:0!important;width:100%!important;margin:0!important;padding:15px!important;border:1px solid color-mix(in srgb,var(--accent) 28%,rgba(255,255,255,.12))!important;border-radius:17px!important;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),#080d15!important;box-shadow:0 15px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.04)!important;text-align:left!important}
+#profile-root #profile-hero{display:grid!important;grid-template-columns:150px minmax(0,1fr)!important;gap:clamp(18px,2.1vw,28px)!important;align-items:start!important}
+#profile-root #profile-hero>.profile-identity-column{display:block!important;min-width:0!important;width:100%!important;align-self:start!important}
+#profile-root .profile-identity-column>.f2w-profile-watching-in-hero{display:block!important;grid-column:auto!important;grid-row:auto!important;align-self:stretch!important;clear:both!important;min-width:0!important;width:100%!important;max-width:none!important;margin:18px 0 0!important;padding:15px!important;border:1px solid color-mix(in srgb,var(--accent) 28%,rgba(255,255,255,.12))!important;border-radius:17px!important;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),#080d15!important;box-shadow:0 15px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.04)!important;text-align:left!important}
 #profile-root .f2w-profile-watching-in-hero .profile-v16-panel-head{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px!important;padding:0 0 11px!important;margin:0 0 12px!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
 #profile-root .f2w-profile-watching-in-hero .profile-v16-panel-head h2{display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;color:#f5f7fb!important;font-size:.86rem!important;font-weight:900!important}
 #profile-root .f2w-profile-watching-in-hero .profile-v16-panel-head h2>i{color:#4ade80!important}
@@ -11804,13 +11807,15 @@ body.profile-authenticated-owner #profile-root #profile-avatar-menu-btn.avatar-e
 #profile-root .f2w-profile-watching-in-hero .f2w-v201-source{display:block!important;margin-top:8px!important;color:#71859a!important;font-size:.53rem!important;overflow-wrap:anywhere!important}
 @media(max-width:1100px){
   #profile-root #profile-hero{grid-template-columns:145px minmax(0,1fr)!important}
-  #profile-root #profile-hero>.f2w-profile-watching-in-hero{grid-column:1/-1!important;grid-row:auto!important;margin-top:0!important;max-width:none!important}
+  #profile-root #profile-hero>.profile-identity-column{min-width:0!important;width:100%!important}
+  #profile-root .profile-identity-column>.f2w-profile-watching-in-hero{margin-top:16px!important;max-width:none!important}
   #profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card[data-v205-live="1"]{grid-template-columns:82px minmax(0,1fr)!important}
   #profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card[data-v205-live="1"] img{width:82px!important;height:123px!important}
 }
 @media(max-width:760px){
   #profile-root #profile-hero{grid-template-columns:minmax(0,1fr)!important}
-  #profile-root #profile-hero>.f2w-profile-watching-in-hero{grid-column:1!important;grid-row:auto!important;width:100%!important}
+  #profile-root #profile-hero>.profile-identity-column{grid-column:1!important;width:100%!important}
+  #profile-root .profile-identity-column>.f2w-profile-watching-in-hero{width:100%!important}
 }
 @media(max-width:390px){
   #profile-root .f2w-profile-watching-in-hero #f2w-current-watching-card[data-v205-live="1"]{grid-template-columns:68px minmax(0,1fr)!important;gap:9px!important}
