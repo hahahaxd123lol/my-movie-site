@@ -3455,3 +3455,18 @@ html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-conta
     right:6px!important;
   }
 }
+
+
+/* F2W v228 — activate the desktop header grid defined by v227. */
+@media (min-width:1181px) {
+  html body.f2w-main-page > header > .header-tools {
+    display:grid!important;
+    flex:1 1 auto!important;
+    grid-auto-flow:row!important;
+    align-items:center!important;
+    min-width:0!important;
+    width:auto!important;
+    max-width:none!important;
+  }
+}
+/* f2w-force-save:desktop-header-grid-v228:20261217 */

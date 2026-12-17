@@ -127,7 +127,7 @@
     dashboard.append(main, side);
     main.append(favorites);
     if (ratings) main.append(ratings);
-    [watching, badges, lab].filter(Boolean).forEach(section => side.append(section));
+    [badges, lab].filter(Boolean).forEach(section => side.append(section));
 
     root.classList.add('f2w-v263-ready');
   }
