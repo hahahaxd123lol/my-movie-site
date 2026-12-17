@@ -143,7 +143,7 @@ function estimatedPosition(at=Date.now()){
 function accrue(at=Date.now()){
   const elapsed=Math.max(0,Math.min(60,(at-lastCreditSampleAt)/1000));
   if(creditUserId&&visiblePlayback()){
-    const count=telemetry.statusKnown?telemetry.status==='playing':true;
+    const count=telemetry.statusKnown&&telemetry.status==='playing';
     if(count)creditBucket=Math.min(90,creditBucket+elapsed);
   }
   lastCreditSampleAt=at;
