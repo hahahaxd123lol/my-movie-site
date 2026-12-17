@@ -3470,3 +3470,365 @@ html body.f2w-main-page>header>.header-tools>.f2w-search-pair>.user-search-conta
   }
 }
 /* f2w-force-save:desktop-header-grid-v228:20261217 */
+
+
+/* ============================================================
+   F2W v229 — REBUILD DESKTOP HEADER FLOW
+   No absolute/fixed action cells: visible controls take real space.
+   Guest and signed-in states share exactly the same flex geometry.
+   ============================================================ */
+
+@media (min-width:1500px) {
+  html body.f2w-main-page > header {
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:10px!important;
+    width:100%!important;
+    height:82px!important;
+    min-height:82px!important;
+    max-height:82px!important;
+    padding:10px 14px!important;
+    overflow:visible!important;
+  }
+  html body.f2w-main-page > header > .logo {
+    display:flex!important;
+    flex:0 0 136px!important;
+    width:136px!important;
+    min-width:136px!important;
+    max-width:136px!important;
+    align-items:center!important;
+  }
+  html body.f2w-main-page > header > .logo .logo-image {
+    display:block!important;
+    width:136px!important;
+    max-width:136px!important;
+    height:auto!important;
+    max-height:52px!important;
+    object-fit:contain!important;
+  }
+  html body.f2w-main-page > header > .f2w-mobile-nav-toggle {
+    display:none!important;
+  }
+  html body.f2w-main-page > header > .header-tools {
+    position:static!important;
+    display:flex!important;
+    flex:1 1 0!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:9px!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:42px!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    grid-template-columns:none!important;
+    grid-template-rows:none!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-primary-nav {
+    display:flex!important;
+    flex:0 1 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:2px!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:42px!important;
+    margin:0!important;
+    padding:0!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-search-pair {
+    display:flex!important;
+    flex:1 1 380px!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    gap:8px!important;
+    width:auto!important;
+    min-width:300px!important;
+    max-width:660px!important;
+    height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-search-pair > .search-container,
+  html body.f2w-main-page > header > .header-tools > .f2w-search-pair > .user-search-container {
+    display:flex!important;
+    position:relative!important;
+    flex:1 1 0!important;
+    width:50%!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:40px!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-search-pair #movie-search,
+  html body.f2w-main-page > header > .header-tools > .f2w-search-pair #user-search {
+    display:block!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin:0!important;
+    padding:0 42px 0 34px!important;
+    box-sizing:border-box!important;
+    font-size:11px!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-action-cluster {
+    position:static!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:7px!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:40px!important;
+    margin:0 0 0 auto!important;
+    padding:0!important;
+    overflow:visible!important;
+    grid-template-columns:none!important;
+    grid-template-rows:none!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > button,
+  html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > .v17-notification-wrap,
+  html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > .v17-notification-wrap > button {
+    position:static!important;
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:6px!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:40px!important;
+    min-height:40px!important;
+    max-height:40px!important;
+    margin:0!important;
+    padding:0 10px!important;
+    box-sizing:border-box!important;
+    white-space:nowrap!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+    transform:none!important;
+    translate:none!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > .chat-button {
+    flex:0 0 auto!important;
+    padding:0 11px!important;
+  }
+  html body.f2w-main-page > header #header-login-btn,
+  html body.f2w-main-page > header #header-signup-btn,
+  html body.f2w-main-page > header #favorites-nav-btn,
+  html body.f2w-main-page > header #profile-nav-btn,
+  html body.f2w-main-page > header #support-nav-btn {
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+  html body.f2w-main-page:not(.f2w-authenticated) > header #favorites-nav-btn,
+  html body.f2w-main-page:not(.f2w-authenticated) > header #profile-nav-btn,
+  html body.f2w-main-page:not(.f2w-authenticated) > header #account-btn,
+  html body.f2w-main-page:not(.f2w-authenticated) > header #notification-wrap,
+  html body.f2w-main-page:not(.f2w-authenticated) > header #staff-control-nav {
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+  html body.f2w-main-page.f2w-authenticated > header #header-login-btn,
+  html body.f2w-main-page.f2w-authenticated > header #header-signup-btn {
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+  html body.f2w-main-page:not(.f2w-authenticated) > header #header-login-btn,
+  html body.f2w-main-page:not(.f2w-authenticated) > header #header-signup-btn,
+  html body.f2w-main-page > header #support-nav-btn {
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+  html body.f2w-main-page.f2w-authenticated > header #favorites-nav-btn,
+  html body.f2w-main-page.f2w-authenticated > header #profile-nav-btn {
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+  html body.f2w-main-page.f2w-authenticated > header #account-btn {
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+  html body.f2w-main-page.f2w-authenticated > header #notification-wrap {
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+  html body.f2w-main-page > header #staff-control-nav[hidden] {
+    display:none!important;
+  }
+  html body.f2w-main-page > header .f2w-action-cluster > * {
+    flex-shrink:0!important;
+  }
+}
+
+@media (min-width:1181px) and (max-width:1499px) {
+  html body.f2w-main-page > header {
+    display:grid!important;
+    grid-template-columns:118px minmax(0,1fr)!important;
+    grid-template-rows:1fr!important;
+    align-items:center!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:132px!important;
+    max-height:none!important;
+    padding:8px 12px!important;
+    gap:0 10px!important;
+  }
+  html body.f2w-main-page > header > .logo {
+    display:flex!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    align-self:center!important;
+    width:118px!important;
+    min-width:118px!important;
+    max-width:118px!important;
+  }
+  html body.f2w-main-page > header > .logo .logo-image {
+    width:118px!important;
+    max-width:118px!important;
+  }
+  html body.f2w-main-page > header > .f2w-mobile-nav-toggle {display:none!important}
+  html body.f2w-main-page > header > .header-tools {
+    display:grid!important;
+    position:static!important;
+    grid-column:2!important;
+    grid-row:1!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:36px 40px 40px!important;
+    align-content:center!important;
+    align-items:center!important;
+    gap:7px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:130px!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-primary-nav {
+    display:flex!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    gap:3px!important;
+    width:100%!important;
+    min-width:0!important;
+    height:36px!important;
+    overflow:visible!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-search-pair {
+    display:flex!important;
+    grid-column:1!important;
+    grid-row:2!important;
+    flex-flow:row nowrap!important;
+    gap:8px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:40px!important;
+    margin:0!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-action-cluster {
+    display:flex!important;
+    grid-column:1!important;
+    grid-row:3!important;
+    flex-flow:row wrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:7px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    grid-template-columns:none!important;
+    overflow:visible!important;
+  }
+  html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > button,
+  html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > .v17-notification-wrap,
+  html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > .v17-notification-wrap > button {
+    display:inline-flex!important;
+    position:static!important;
+    flex:0 0 auto!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:38px!important;
+    min-height:38px!important;
+    max-height:38px!important;
+    padding:0 10px!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+    white-space:nowrap!important;
+  }
+  html body.f2w-main-page:not(.f2w-authenticated) > header #favorites-nav-btn,
+  html body.f2w-main-page:not(.f2w-authenticated) > header #profile-nav-btn,
+  html body.f2w-main-page:not(.f2w-authenticated) > header #account-btn,
+  html body.f2w-main-page:not(.f2w-authenticated) > header #notification-wrap,
+  html body.f2w-main-page:not(.f2w-authenticated) > header #staff-control-nav,
+  html body.f2w-main-page.f2w-authenticated > header #header-login-btn,
+  html body.f2w-main-page.f2w-authenticated > header #header-signup-btn {
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+  html body.f2w-main-page:not(.f2w-authenticated) > header #header-login-btn,
+  html body.f2w-main-page:not(.f2w-authenticated) > header #header-signup-btn,
+  html body.f2w-main-page > header #support-nav-btn,
+  html body.f2w-main-page.f2w-authenticated > header #favorites-nav-btn,
+  html body.f2w-main-page.f2w-authenticated > header #profile-nav-btn {
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+}
+
+@media (max-width:1180px) {
+  html body.f2w-main-page > header > .header-tools {
+    display:none!important;
+  }
+  html body.f2w-main-page > header > .header-tools.mobile-open {
+    display:flex!important;
+  }
+}
+ 
+/* f2w-force-save:desktop-header-flow-v229:20261217 */
