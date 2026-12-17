@@ -3015,3 +3015,433 @@ window.f2wOpenGuestDmAuthV98=function(mode){
     bodyObserver.observe(document.body,{childList:true});
   }
 })();
+
+
+
+/* F2W v287 — final structural repair for the shared header.
+   Keep navigation, search and action buttons in separate, predictable groups.
+   Reassert geometry on the actual controls so legacy ID rules cannot stretch them. */
+(()=>{
+  'use strict';
+  if(window.__f2wHeaderStructureV287)return;
+  window.__f2wHeaderStructureV287=true;
+
+  const STYLE_ID='f2w-header-structure-v287';
+  const CSS=`
+  @media (min-width:1181px) {
+    html body.f2w-main-page > header {
+      box-sizing:border-box!important;
+      width:100%!important;
+      max-width:100%!important;
+      overflow:visible!important;
+      align-items:center!important;
+    }
+    html body.f2w-main-page > header > .header-tools {
+      min-width:0!important;
+      max-width:none!important;
+      box-sizing:border-box!important;
+      overflow:visible!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-primary-nav {
+      display:flex!important;
+      flex-flow:row nowrap!important;
+      align-items:center!important;
+      width:max-content!important;
+      min-width:0!important;
+      max-width:none!important;
+      gap:4px!important;
+      overflow:visible!important;
+      white-space:nowrap!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-primary-nav > a,
+    html body.f2w-main-page > header > .header-tools > .f2w-primary-nav > button,
+    html body.f2w-main-page > header > .header-tools > .f2w-primary-nav > .f2w-genre-wrap {
+      flex:0 0 auto!important;
+      width:max-content!important;
+      min-width:0!important;
+      max-width:none!important;
+      white-space:nowrap!important;
+      overflow:visible!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-search-pair {
+      display:grid!important;
+      grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      width:100%!important;
+      min-width:360px!important;
+      max-width:none!important;
+      margin:0!important;
+      gap:8px!important;
+      box-sizing:border-box!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-search-pair > .search-container,
+    html body.f2w-main-page > header > .header-tools > .f2w-search-pair > .user-search-container {
+      position:relative!important;
+      display:flex!important;
+      flex:1 1 0!important;
+      width:100%!important;
+      min-width:0!important;
+      max-width:none!important;
+      overflow:visible!important;
+      box-sizing:border-box!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-search-pair #movie-search,
+    html body.f2w-main-page > header > .header-tools > .f2w-search-pair #user-search {
+      display:block!important;
+      flex:1 1 auto!important;
+      width:100%!important;
+      min-width:0!important;
+      max-width:100%!important;
+      padding:0 44px 0 34px!important;
+      box-sizing:border-box!important;
+      overflow:hidden!important;
+      white-space:nowrap!important;
+      text-overflow:ellipsis!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-search-pair > .user-search-container > .user-search-submit {
+      position:absolute!important;
+      top:50%!important;
+      right:5px!important;
+      bottom:auto!important;
+      left:auto!important;
+      transform:translateY(-50%)!important;
+      display:grid!important;
+      place-items:center!important;
+      flex:0 0 32px!important;
+      width:32px!important;
+      min-width:32px!important;
+      max-width:32px!important;
+      height:32px!important;
+      min-height:32px!important;
+      max-height:32px!important;
+      margin:0!important;
+      padding:0!important;
+      box-sizing:border-box!important;
+      overflow:hidden!important;
+      z-index:8!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-action-cluster {
+      position:static!important;
+      display:flex!important;
+      flex:0 0 auto!important;
+      flex-flow:row nowrap!important;
+      align-items:center!important;
+      justify-content:flex-end!important;
+      gap:12px!important;
+      column-gap:12px!important;
+      row-gap:0!important;
+      width:max-content!important;
+      min-width:0!important;
+      max-width:100%!important;
+      height:40px!important;
+      min-height:40px!important;
+      max-height:none!important;
+      margin:0!important;
+      padding:0!important;
+      overflow:visible!important;
+      grid-template-columns:none!important;
+      grid-template-rows:none!important;
+      grid-column:auto!important;
+      grid-row:auto!important;
+      box-sizing:border-box!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > button,
+    html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > a,
+    html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > .v17-notification-wrap,
+    html body.f2w-main-page > header > .header-tools > .f2w-action-cluster > .v17-notification-wrap > button {
+      position:static!important;
+      display:inline-flex!important;
+      flex:0 0 auto!important;
+      align-items:center!important;
+      justify-content:center!important;
+      width:max-content!important;
+      min-width:0!important;
+      max-width:none!important;
+      height:40px!important;
+      min-height:40px!important;
+      max-height:40px!important;
+      margin:0!important;
+      padding:0 12px!important;
+      box-sizing:border-box!important;
+      white-space:nowrap!important;
+      overflow:visible!important;
+      text-overflow:clip!important;
+      line-height:1!important;
+      transform:none!important;
+      translate:none!important;
+    }
+    html body.f2w-main-page > header #header-login-btn {min-width:88px!important;width:max-content!important}
+    html body.f2w-main-page > header #header-signup-btn {min-width:100px!important;width:max-content!important}
+    html body.f2w-main-page > header #favorites-nav-btn {min-width:96px!important;width:max-content!important}
+    html body.f2w-main-page > header #profile-nav-btn {min-width:88px!important;width:max-content!important}
+    html body.f2w-main-page > header #support-nav-btn {min-width:92px!important;width:max-content!important;max-width:max-content!important;flex:0 0 auto!important}
+    html body.f2w-main-page > header #account-btn {min-width:88px!important;width:max-content!important}
+    html body.f2w-main-page > header #notification-wrap {
+      position:relative!important;
+      flex:0 0 auto!important;
+      width:max-content!important;
+      min-width:0!important;
+      max-width:none!important;
+      margin:0!important;
+      padding:0!important;
+    }
+    html body.f2w-main-page > header #notification-wrap > #notification-btn {
+      display:inline-flex!important;
+      width:max-content!important;
+      min-width:128px!important;
+      max-width:none!important;
+      height:40px!important;
+      min-height:40px!important;
+      margin:0!important;
+      padding:0 12px!important;
+    }
+    html body.f2w-main-page > header #staff-control-nav {
+      width:max-content!important;
+      min-width:136px!important;
+      max-width:none!important;
+      flex:0 0 auto!important;
+      padding:0 14px!important;
+    }
+    html body.f2w-main-page > header #f2w-discord-join-v250,
+    html body.f2w-main-page > header .f2w-discord-nav-link,
+    html body.f2w-main-page > header .f2w-live-sports-link {
+      flex:0 0 auto!important;
+      width:max-content!important;
+      min-width:0!important;
+      max-width:none!important;
+      white-space:nowrap!important;
+      overflow:visible!important;
+    }
+  }
+
+  @media (min-width:1750px) {
+    html body.f2w-main-page > header {
+      display:flex!important;
+      flex-flow:row nowrap!important;
+      align-items:center!important;
+      gap:14px!important;
+      min-height:84px!important;
+      height:84px!important;
+      max-height:84px!important;
+      padding:10px 14px!important;
+    }
+    html body.f2w-main-page > header > .logo {
+      flex:0 0 136px!important;
+      width:136px!important;
+      min-width:136px!important;
+      max-width:136px!important;
+    }
+    html body.f2w-main-page > header > .header-tools {
+      display:grid!important;
+      grid-template-columns:max-content minmax(360px,1fr) max-content!important;
+      grid-template-rows:42px!important;
+      align-items:center!important;
+      column-gap:14px!important;
+      row-gap:0!important;
+      flex:1 1 0!important;
+      width:auto!important;
+      min-width:0!important;
+      max-width:none!important;
+      height:42px!important;
+      min-height:42px!important;
+      max-height:42px!important;
+      margin:0!important;
+      padding:0!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-primary-nav {
+      grid-column:1!important;
+      grid-row:1!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-search-pair {
+      grid-column:2!important;
+      grid-row:1!important;
+      min-width:360px!important;
+      max-width:none!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-action-cluster {
+      grid-column:3!important;
+      grid-row:1!important;
+      justify-self:end!important;
+      width:max-content!important;
+      max-width:100%!important;
+      flex-flow:row nowrap!important;
+    }
+  }
+
+  @media (min-width:1181px) and (max-width:1749px) {
+    html body.f2w-main-page > header {
+      display:grid!important;
+      grid-template-columns:122px minmax(0,1fr)!important;
+      grid-template-rows:minmax(150px,auto)!important;
+      align-items:center!important;
+      min-height:158px!important;
+      height:auto!important;
+      max-height:none!important;
+      padding:10px 14px!important;
+      gap:0 12px!important;
+    }
+    html body.f2w-main-page > header > .logo {
+      grid-column:1!important;
+      grid-row:1!important;
+      width:122px!important;
+      min-width:122px!important;
+      max-width:122px!important;
+      flex:none!important;
+    }
+    html body.f2w-main-page > header > .header-tools {
+      grid-column:2!important;
+      grid-row:1!important;
+      display:grid!important;
+      grid-template-columns:minmax(0,1fr)!important;
+      grid-template-rows:40px 40px 40px!important;
+      row-gap:9px!important;
+      column-gap:0!important;
+      width:100%!important;
+      min-width:0!important;
+      max-width:none!important;
+      height:138px!important;
+      min-height:138px!important;
+      max-height:none!important;
+      margin:0!important;
+      padding:0!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-primary-nav {
+      grid-column:1!important;
+      grid-row:1!important;
+      width:100%!important;
+      min-width:0!important;
+      max-width:100%!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-search-pair {
+      grid-column:1!important;
+      grid-row:2!important;
+      min-width:0!important;
+      width:100%!important;
+    }
+    html body.f2w-main-page > header > .header-tools > .f2w-action-cluster {
+      grid-column:1!important;
+      grid-row:3!important;
+      width:100%!important;
+      max-width:100%!important;
+      flex-flow:row wrap!important;
+      justify-content:flex-end!important;
+      height:auto!important;
+      min-height:40px!important;
+    }
+  }
+  `;
+
+  const important=(el,values)=>{
+    if(!el)return;
+    for(const [name,value] of Object.entries(values))el.style.setProperty(name,value,'important');
+  };
+  function repair(){
+    const header=document.querySelector('body.f2w-main-page > header');
+    const tools=header?.querySelector(':scope > .header-tools');
+    if(!header||!tools||window.innerWidth<=1180)return;
+
+    const nav=tools.querySelector(':scope > .f2w-primary-nav');
+    const search=tools.querySelector(':scope > .f2w-search-pair');
+    const actions=tools.querySelector(':scope > .f2w-action-cluster');
+    if(!nav||!search||!actions)return;
+
+    if(nav.parentElement!==tools||tools.firstElementChild!==nav)tools.insertBefore(nav,tools.firstElementChild);
+    if(search.parentElement!==tools||nav.nextElementSibling!==search)tools.insertBefore(search,nav.nextElementSibling);
+    if(actions.parentElement!==tools||search.nextElementSibling!==actions)tools.insertBefore(actions,search.nextElementSibling);
+
+    const actionIds=['header-login-btn','header-signup-btn','favorites-nav-btn','profile-nav-btn','support-nav-btn','account-btn','notification-wrap','staff-control-nav'];
+    for(const id of actionIds){
+      const el=header.querySelector('#'+id);
+      if(el&&el.parentElement!==actions)actions.appendChild(el);
+    }
+
+    const navSelectors=['#f2w-discord-join-v250','.f2w-discord-nav-link','.f2w-live-sports-link','[data-f2w-live-sports]','[data-v35-leaderboard]','a[href="/leaderboard/"]','a[href="/live/"]'];
+    for(const selector of navSelectors){
+      header.querySelectorAll(selector).forEach(el=>{
+        if(!nav.contains(el))nav.appendChild(el);
+      });
+    }
+
+    const userContainer=search.querySelector('.user-search-container');
+    const arrow=search.querySelector('.user-search-submit,[data-user-search-submit],button[onclick*="submitUserDirectorySearch"]');
+    if(userContainer&&arrow&&arrow.parentElement!==userContainer)userContainer.appendChild(arrow);
+
+    const wide=window.innerWidth>=1750;
+    important(actions,{
+      display:'flex',position:'static',flex:'0 0 auto',width:wide?'max-content':'100%',
+      'min-width':'0','max-width':'100%',height:'40px','min-height':'40px',
+      'max-height':'none','flex-flow':wide?'row nowrap':'row wrap',
+      'justify-content':'flex-end',gap:'12px','column-gap':'12px','row-gap':'8px',
+      'margin':'0','padding':'0','grid-template-columns':'none','grid-template-rows':'none',
+      'grid-column':'auto','grid-row':'auto',overflow:'visible','box-sizing':'border-box'
+    });
+    for(const el of actions.querySelectorAll(':scope > button,:scope > a,:scope > .v17-notification-wrap')){
+      important(el,{
+        position:'static',flex:'0 0 auto',width:'max-content','min-width':'0',
+        'max-width':'none',height:'40px','min-height':'40px','max-height':'40px',
+        margin:'0',padding:'0 12px','box-sizing':'border-box','white-space':'nowrap',
+        overflow:'visible','text-overflow':'clip','line-height':'1','transform':'none','translate':'none'
+      });
+    }
+    const minWidths={
+      'header-login-btn':'88px','header-signup-btn':'100px','favorites-nav-btn':'96px',
+      'profile-nav-btn':'88px','support-nav-btn':'92px','account-btn':'88px',
+      'staff-control-nav':'136px'
+    };
+    for(const [id,width] of Object.entries(minWidths)){
+      important(header.querySelector('#'+id),{width:'max-content','min-width':width,'max-width':'max-content',flex:'0 0 auto'});
+    }
+    important(header.querySelector('#notification-wrap'),{
+      position:'relative',flex:'0 0 auto',width:'max-content',
+      'min-width':'0','max-width':'none',margin:'0',padding:'0'
+    });
+    important(header.querySelector('#notification-btn'),{
+      display:'inline-flex',width:'max-content','min-width':'128px','max-width':'none',
+      height:'40px','min-height':'40px',margin:'0',padding:'0 12px'
+    });
+    important(arrow,{
+      position:'absolute',top:'50%',right:'5px',bottom:'auto',left:'auto',
+      transform:'translateY(-50%)',display:'grid','place-items':'center',
+      flex:'0 0 32px',width:'32px','min-width':'32px','max-width':'32px',
+      height:'32px','min-height':'32px','max-height':'32px',margin:'0',padding:'0',
+      'box-sizing':'border-box',overflow:'hidden'
+    });
+    important(userContainer,{position:'relative',display:'flex',width:'100%','min-width':'0','max-width':'none',overflow:'visible'});
+    important(search,{
+      display:'grid','grid-template-columns':'repeat(2,minmax(0,1fr))',
+      width:'100%','min-width':'360px','max-width':'none',gap:'8px',margin:'0'
+    });
+  }
+
+  function install(){
+    if(!document.body)return;
+    let style=document.getElementById(STYLE_ID);
+    if(!style){style=document.createElement('style');style.id=STYLE_ID;}
+    style.textContent=CSS;
+    if(document.body.lastElementChild!==style)document.body.appendChild(style);
+    repair();
+  }
+  function start(){
+    install();
+    window.addEventListener('load',install,{once:true});
+    window.addEventListener('pageshow',install,{passive:true});
+    window.addEventListener('resize',install,{passive:true});
+    [120,450,1100,2200].forEach(delay=>setTimeout(install,delay));
+
+    const header=document.querySelector('body.f2w-main-page > header');
+    if(header&&'MutationObserver'in window){
+      const observer=new MutationObserver(()=>repair());
+      observer.observe(header,{childList:true,subtree:true});
+    }
+    const bodyObserver=new MutationObserver(records=>{
+      const lateStyle=records.some(record=>Array.from(record.addedNodes).some(node=>
+        node.nodeType===1 && node!==document.getElementById(STYLE_ID) &&
+        (node.tagName==='STYLE'||(node.tagName==='LINK'&&node.rel==='stylesheet'))
+      ));
+      if(lateStyle)install();
+    });
+    bodyObserver.observe(document.body,{childList:true});
+    window.__f2wHeaderStructureObserverV287=bodyObserver;
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
