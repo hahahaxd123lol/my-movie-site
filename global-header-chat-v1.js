@@ -3398,6 +3398,11 @@ window.f2wOpenGuestDmAuthV98=function(mode){
       display:'inline-flex',width:'max-content','min-width':'128px','max-width':'none',
       height:'40px','min-height':'40px',margin:'0',padding:'0 12px'
     });
+    important(header.querySelector('#f2w-discord-join-v250'),{
+      display:'inline-flex',width:'max-content','min-width':'132px','max-width':'max-content',
+      flex:'0 0 auto',height:'40px','min-height':'40px','max-height':'40px',
+      margin:'0',padding:'0 12px','white-space':'nowrap','overflow':'visible'
+    });
     important(arrow,{
       position:'absolute',top:'50%',right:'5px',bottom:'auto',left:'auto',
       transform:'translateY(-50%)',display:'grid','place-items':'center',

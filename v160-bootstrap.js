@@ -245,25 +245,25 @@ if(!install()){
 /* V250 — Discord beside Leaderboard on every standard Flix2Watch header. */
 (()=>{
   'use strict';
-  if(window.__f2wDiscordEveryPageV250)return;
-  window.__f2wDiscordEveryPageV250=true;
+  if(window.__f2wDiscordEveryPageV251)return;
+  window.__f2wDiscordEveryPageV251=true;
 
   const ID='f2w-discord-join-v250';
   const INVITE='https://discord.gg/q5k46TpxUk';
 
   function ensureStyle(){
-    if(document.getElementById('f2w-discord-nav-v250-css'))return;
+    if(document.getElementById('f2w-discord-action-v251-css'))return;
     const s=document.createElement('style');
-    s.id='f2w-discord-nav-v250-css';
+    s.id='f2w-discord-action-v251-css';
     s.textContent=`
       #${ID}{
         display:inline-flex!important;align-items:center!important;justify-content:center!important;
-        gap:6px!important;height:34px!important;min-height:34px!important;max-height:34px!important;
-        width:auto!important;min-width:104px!important;max-width:none!important;
-        padding:0 10px!important;margin:0 0 0 7px!important;box-sizing:border-box!important;
+        gap:7px!important;height:40px!important;min-height:40px!important;max-height:40px!important;
+        width:max-content!important;min-width:132px!important;max-width:max-content!important;
+        padding:0 12px!important;margin:0 0 0 8px!important;box-sizing:border-box!important;
         border:1px solid rgba(88,101,242,.72)!important;border-radius:8px!important;
         background:rgba(88,101,242,.12)!important;color:#fff!important;text-decoration:none!important;
-        white-space:nowrap!important;font-size:9px!important;font-weight:800!important;line-height:1!important;
+        white-space:nowrap!important;font-size:10px!important;font-weight:800!important;line-height:1!important;
         cursor:pointer!important;pointer-events:auto!important;position:relative!important;z-index:2147483000!important;
         flex:0 0 auto!important;grid-column:auto!important;grid-row:auto!important;
         transform:none!important;translate:none!important;touch-action:manipulation!important
@@ -272,7 +272,7 @@ if(!install()){
         background:rgba(88,101,242,.27)!important;border-color:#5865f2!important;
         color:#fff!important;text-decoration:none!important
       }
-      #${ID} svg{width:15px!important;height:15px!important;flex:0 0 15px!important;fill:currentColor!important;pointer-events:none!important}
+      #${ID} svg{width:16px!important;height:16px!important;flex:0 0 16px!important;fill:currentColor!important;pointer-events:none!important}
       #${ID} span{pointer-events:none!important}
       #f2w-live-sports-nav-v205{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;height:34px!important;min-height:34px!important;max-height:34px!important;width:auto!important;min-width:100px!important;padding:0 9px!important;margin:0 0 0 7px!important;box-sizing:border-box!important;border:1px solid rgba(255,49,65,.72)!important;border-radius:8px!important;background:rgba(229,9,20,.10)!important;color:#fff!important;text-decoration:none!important;white-space:nowrap!important;font-size:9px!important;font-weight:800!important;line-height:1!important;cursor:pointer!important;pointer-events:auto!important;position:relative!important;z-index:2147482999!important;flex:0 0 auto!important;transform:none!important;translate:none!important;touch-action:manipulation!important}
       #f2w-live-sports-nav-v205:hover{background:rgba(229,9,20,.22)!important;border-color:#ff3141!important;color:#fff!important;text-decoration:none!important}
@@ -293,7 +293,7 @@ if(!install()){
   function make(){
     const a=document.createElement('a');
     a.id=ID;
-    a.className='f2w-nav-link f2w-discord-nav-link';
+    a.className='f2w-discord-action-btn';
     a.href=INVITE;
     a.target='_blank';
     a.rel='noopener noreferrer external';
@@ -318,14 +318,18 @@ if(!install()){
   function install(){
     ensureStyle();
 
-    // Delete every cached/older Discord experiment.
+    // Remove any older cached Discord experiments but keep the canonical link.
     document.querySelectorAll('[id^="f2w-discord-join-v"]').forEach(el=>{
       if(el.id!==ID)el.remove();
     });
 
     const nav=document.querySelector('header .f2w-primary-nav');
-    if(!nav)return false;
+    const header=nav?.closest('header');
+    const actions=header?.querySelector('.f2w-action-cluster');
+    if(!nav||!header||!actions)return false;
 
+    // Leaderboard and Live Sports remain in the navigation where their own
+    // feature scripts place them. Discord belongs with the account actions.
     const leaderboard =
       nav.querySelector('#f2w-nav-leaderboard') ||
       [...nav.querySelectorAll('a,button')].find(el=>/leaderboard/i.test(el.textContent||''));
@@ -335,19 +339,28 @@ if(!install()){
     if(live.id!=='f2w-live-sports-nav-v205')live.id='f2w-live-sports-nav-v205';
     live.dataset.f2wLiveSports='1';
 
+    if(leaderboard){
+      if(live.parentElement!==nav || live.previousElementSibling!==leaderboard)
+        leaderboard.insertAdjacentElement('afterend',live);
+    }else if(live.parentElement!==nav){
+      nav.appendChild(live);
+    }
+
     let a=document.getElementById(ID);
     if(!a)a=make();
 
-    if(leaderboard){
-      // Canonical order: Leaderboard -> Live Sports -> Join Discord.
-      if(live.parentElement!==nav || live.previousElementSibling!==leaderboard)
-        leaderboard.insertAdjacentElement('afterend',live);
-      if(a.parentElement!==nav || a.previousElementSibling!==live)
-        live.insertAdjacentElement('afterend',a);
-    }else{
-      // Until Leaderboard appears, keep Live Sports immediately before Discord.
-      if(live.parentElement!==nav)nav.appendChild(live);
-      if(a.parentElement!==nav || a.previousElementSibling!==live)live.insertAdjacentElement('afterend',a);
+    // Keep authentication buttons at the far right: Discord sits immediately
+    // before Login, so the order is Discord | Login | Sign Up.
+    const login=actions.querySelector('#header-login-btn');
+    const signup=actions.querySelector('#header-signup-btn');
+    if(login){
+      if(a.parentElement!==actions || a.nextElementSibling!==login)
+        login.insertAdjacentElement('beforebegin',a);
+    }else if(signup){
+      if(a.parentElement!==actions || a.previousElementSibling!==signup)
+        signup.insertAdjacentElement('afterend',a);
+    }else if(a.parentElement!==actions){
+      actions.appendChild(a);
     }
 
     return true;
