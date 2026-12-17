@@ -14,8 +14,8 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function rel(ts){const t=new Date(ts).getTime();if(!Number.isFinite(t)||t<=0)return 'not recorded yet';const s=Math.max(0,Math.floor((Date.now()-t)/1000));if(s<15)return 'just now';if(s<60)return `${s} seconds ago`;const m=Math.floor(s/60);if(m<60)return `${m} minute${m===1?'':'s'} ago`;const h=Math.floor(m/60);if(h<24)return `${h} hour${h===1?'':'s'} ago`;const d=Math.floor(h/24);return `${d} day${d===1?'':'s'} ago`}
 function fmt(v){let n=Math.max(0,Math.floor(Number(v)||0));const h=Math.floor(n/3600),m=Math.floor((n%3600)/60),s=n%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`}
 function status(v){v=String(v||'unknown').toLowerCase();if(v==='seeked')return 'playing';return ['playing','paused','buffering','completed','stopped'].includes(v)?v:'unknown'}
-function stateLabel(v){return v==='playing'?'Playing':v==='paused'?'Paused':v==='buffering'?'Buffering':v==='completed'?'Finished':v==='stopped'?'Stopped':'Live'}
-function stateIcon(v){return v==='paused'?'fa-pause':v==='buffering'?'fa-spinner fa-spin':v==='completed'?'fa-check':'fa-play'}
+function stateLabel(v){return v==='playing'?'Playing':v==='paused'?'Paused':v==='buffering'?'Buffering':v==='completed'?'Finished':v==='stopped'?'Stopped':'Status unavailable'}
+function stateIcon(v){return v==='paused'?'fa-pause':v==='buffering'?'fa-spinner fa-spin':v==='completed'?'fa-check':v==='playing'?'fa-play':'fa-circle-question'}
 function validTimestamp(value){
  const time=Date.parse(value||'');
  return Number.isFinite(time)&&time>Date.parse('2000-01-01')?time:0;
@@ -57,7 +57,7 @@ function clearWatchCard(host,message){
  host.removeAttribute('tabindex');host.removeAttribute('aria-label');host.style.cursor='';
 }
 function activityLabel(value){
- return value==='playing'?'Watching now':value==='paused'?'Playback paused':value==='buffering'?'Buffering':'Playback active';
+ return value==='playing'?'Watching now':value==='paused'?'Playback paused':value==='buffering'?'Buffering':'Playback status unavailable';
 }
 function paintWatch(full=false){
  const host=document.getElementById('f2w-current-watching-card');if(!host)return;
