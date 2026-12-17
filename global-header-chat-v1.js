@@ -2947,7 +2947,7 @@ window.f2wOpenGuestDmAuthV98=function(mode){
       authMenu.appendChild(heading);
     }
     if(authCard.parentNode!==authMenu)authMenu.appendChild(authCard);
-    if(authMenu.parentNode!==tools)tools.appendChild(authMenu);
+    if(authMenu.parentNode!==tools)tools.insertBefore(authMenu,tools.firstChild);
   }
 
   function ready(){
