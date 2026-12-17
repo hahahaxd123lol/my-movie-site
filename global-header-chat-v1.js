@@ -2854,7 +2854,7 @@ window.f2wOpenGuestDmAuthV98=function(mode){
     const observer=new MutationObserver(records=>{
       let lateStyle=false;
       for(const record of records)for(const node of record.addedNodes){
-        if(node===document.getElementById(STYLE_ID)||node.id==='f2w-header-guard-v279')continue;
+        if(node===document.getElementById(STYLE_ID)||node.id==='f2w-header-guard-v280')continue;
         if(node.nodeType===1&&(node.tagName==='STYLE'||(node.tagName==='LINK'&&node.rel==='stylesheet')))lateStyle=true;
       }
       if(lateStyle)install();
@@ -2867,13 +2867,13 @@ window.f2wOpenGuestDmAuthV98=function(mode){
 
 
 
-/* F2W v279 — final header layout guard + responsive guest auth placement */
+/* F2W v280 — final header layout guard + responsive guest auth placement */
 (()=>{
   'use strict';
-  if(window.__f2wHeaderGuardV279)return;
-  window.__f2wHeaderGuardV279=true;
+  if(window.__f2wHeaderGuardV280)return;
+  window.__f2wHeaderGuardV280=true;
 
-  const STYLE_ID='f2w-header-guard-v279';
+  const STYLE_ID='f2w-header-guard-v280';
   const css=[
     '@media(min-width:1181px){',
     'html body.f2w-main-page>header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:84px!important;max-height:none!important;gap:14px!important;padding:10px 14px!important;box-sizing:border-box!important;overflow:visible!important;transform:none!important;translate:none!important}',
@@ -2931,7 +2931,8 @@ window.f2wOpenGuestDmAuthV98=function(mode){
       originalNext=authCard.nextSibling;
     }
     const loggedIn=document.body.classList.contains('f2w-authenticated');
-    const mobile=window.matchMedia?.('(max-width: 1180px)').matches||window.innerWidth<=1180;
+    const isTV=document.body.classList.contains('f2w-smart-tv-home');
+    const mobile=!isTV&&(window.matchMedia?.('(max-width: 1180px)').matches||window.innerWidth<=1180);
     if(loggedIn||!mobile){restoreGuestAuth();return;}
 
     const tools=document.querySelector('body.f2w-main-page>header>.header-tools');
