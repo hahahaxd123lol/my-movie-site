@@ -2902,6 +2902,38 @@ window.f2wOpenGuestDmAuthV98=function(mode){
     'body.f2w-home-page .f2w-mobile-auth-menu .f2w-guest-brand{display:block!important;width:100%!important;max-width:none!important;margin:0!important}',
     'body.f2w-home-page .f2w-mobile-auth-menu .f2w-guest-brand img{max-width:min(180px,70%)!important;height:auto!important}',
     '}'
+    /* v286: override conflicting legacy grid widths and separate every action. */
+    '@media(min-width:1181px){',
+    'html body.f2w-main-page>header>.header-tools>.f2w-action-cluster{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;column-gap:12px!important;row-gap:0!important;min-width:0!important;height:40px!important;min-height:40px!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;grid-template-columns:none!important;grid-template-rows:none!important}',
+    'html body.f2w-main-page>header>.header-tools>.f2w-action-cluster>button,html body.f2w-main-page>header>.header-tools>.f2w-action-cluster>#notification-wrap{position:static!important;display:inline-flex!important;flex:0 0 auto!important;float:none!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:auto!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:40px!important;max-height:40px!important;margin:0!important;padding:0 12px!important;box-sizing:border-box!important;white-space:nowrap!important;line-height:1!important;text-align:center!important;transform:none!important;translate:none!important}',
+    'html body.f2w-main-page>header #header-login-btn{min-width:88px!important}',
+    'html body.f2w-main-page>header #header-signup-btn{min-width:100px!important}',
+    'html body.f2w-main-page>header #favorites-nav-btn{min-width:96px!important}',
+    'html body.f2w-main-page>header #profile-nav-btn{min-width:86px!important}',
+    'html body.f2w-main-page>header #support-nav-btn{min-width:88px!important}',
+    'html body.f2w-main-page>header #account-btn{min-width:88px!important}',
+    'html body.f2w-main-page>header #notification-wrap{position:relative!important;flex:0 0 auto!important;width:max-content!important;min-width:0!important;max-width:none!important;padding:0!important}',
+    'html body.f2w-main-page>header #notification-wrap>#notification-btn{position:relative!important;display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;width:max-content!important;min-width:128px!important;max-width:none!important;height:40px!important;margin:0!important;padding:0 12px!important;box-sizing:border-box!important;white-space:nowrap!important}',
+    'html body.f2w-main-page>header #staff-control-nav{width:max-content!important;min-width:136px!important;max-width:none!important;padding:0 14px!important;font-size:10px!important}',
+    'html body.f2w-main-page>header>.header-tools>.f2w-action-cluster>button>i,html body.f2w-main-page>header #notification-btn>i{flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;line-height:1!important}',
+    'html body.f2w-main-page:not(.f2w-authenticated)>header #favorites-nav-btn,html body.f2w-main-page:not(.f2w-authenticated)>header #profile-nav-btn,html body.f2w-main-page:not(.f2w-authenticated)>header #account-btn,html body.f2w-main-page:not(.f2w-authenticated)>header #notification-wrap,html body.f2w-main-page:not(.f2w-authenticated)>header #staff-control-nav{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}',
+    'html body.f2w-main-page:not(.f2w-authenticated)>header #header-login-btn,html body.f2w-main-page:not(.f2w-authenticated)>header #header-signup-btn,html body.f2w-main-page:not(.f2w-authenticated)>header #support-nav-btn{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}',
+    'html body.f2w-main-page.f2w-authenticated>header #header-login-btn,html body.f2w-main-page.f2w-authenticated>header #header-signup-btn{display:none!important;visibility:hidden!important;pointer-events:none!important}',
+    'html body.f2w-main-page.f2w-authenticated>header #favorites-nav-btn,html body.f2w-main-page.f2w-authenticated>header #profile-nav-btn,html body.f2w-main-page.f2w-authenticated>header #support-nav-btn,html body.f2w-main-page.f2w-authenticated>header #account-btn,html body.f2w-main-page.f2w-authenticated>header #notification-wrap{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}',
+    'html body.f2w-main-page.f2w-authenticated>header #staff-control-nav:not([hidden]){display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}',
+    '}',
+    '@media(min-width:1181px) and (max-width:1749px){',
+    'html body.f2w-main-page>header>.header-tools{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:40px 40px 40px!important;row-gap:9px!important;column-gap:0!important;height:138px!important;min-height:138px!important;max-height:none!important;min-width:0!important;width:auto!important}',
+    'html body.f2w-main-page>header>.header-tools>.f2w-primary-nav{grid-column:1!important;grid-row:1!important;width:100%!important;min-width:0!important;max-width:100%!important;gap:4px!important}',
+    'html body.f2w-main-page>header>.header-tools>.f2w-search-pair{display:grid!important;grid-column:1!important;grid-row:2!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;min-width:0!important;max-width:none!important;height:40px!important;gap:8px!important;margin:0!important}',
+    'html body.f2w-main-page>header>.header-tools>.f2w-action-cluster{grid-column:1!important;grid-row:3!important;width:100%!important;max-width:100%!important}',
+    '}',
+    '@media(min-width:1750px){',
+    'html body.f2w-main-page>header>.header-tools{display:grid!important;grid-template-columns:max-content minmax(360px,1fr) max-content!important;grid-template-rows:42px!important;column-gap:12px!important;row-gap:0!important;height:42px!important;min-height:42px!important;max-height:42px!important}',
+    'html body.f2w-main-page>header>.header-tools>.f2w-primary-nav{grid-column:1!important;grid-row:1!important;width:max-content!important}',
+    'html body.f2w-main-page>header>.header-tools>.f2w-search-pair{grid-column:2!important;grid-row:1!important;min-width:360px!important}',
+    'html body.f2w-main-page>header>.header-tools>.f2w-action-cluster{grid-column:3!important;grid-row:1!important;width:max-content!important;max-width:100%!important;flex-flow:row nowrap!important;justify-content:flex-end!important;gap:10px!important;column-gap:10px!important}',
+    '}'
   ].join('\n');
 
   function installStyle(){
