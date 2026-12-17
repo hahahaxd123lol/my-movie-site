@@ -302,31 +302,24 @@
     const body=document.body;
     if(!body||body.classList.contains('f2w-authenticated'))return;
 
+    const login=document.getElementById('header-login-btn');
+    const signup=document.getElementById('header-signup-btn');
     const fav=document.getElementById('favorites-nav-btn');
     const profile=document.getElementById('profile-nav-btn');
     const support=document.getElementById('support-nav-btn');
 
-    if(fav){
-      fav.style.removeProperty('display');
-      fav.hidden=false;
-      fav.onclick=(event)=>{
-        event.preventDefault();
-        if(typeof window.openHeaderAuth==='function')window.openHeaderAuth('login');
-      };
-    }
-
-    if(profile){
-      profile.style.removeProperty('display');
-      profile.hidden=false;
-      profile.onclick=(event)=>{
-        event.preventDefault();
-        if(typeof window.openHeaderAuth==='function')window.openHeaderAuth('login');
-      };
-    }
+    // Guest controls occupy the same fixed slots as Favorites and Profile
+    // when signed in. Never show both pairs at once.
+    [login,signup].forEach(el=>{
+      if(el){el.hidden=false;el.style.display='flex';}
+    });
+    [fav,profile].forEach(el=>{
+      if(el){el.hidden=false;el.style.display='none';}
+    });
 
     if(support){
-      support.style.removeProperty('display');
       support.hidden=false;
+      support.style.display='flex';
       support.onclick=()=>{ location.href='/support/'; };
     }
   }
@@ -1533,25 +1526,30 @@
     const notify=document.getElementById('notification-wrap');
     const staff=document.getElementById('staff-control-nav');
 
-    if(login)login.style.display=logged?'none':'flex';
-    if(signup)signup.style.display=logged?'none':'flex';
+    if(login){login.hidden=false;login.style.display=logged?'none':'flex';}
+    if(signup){signup.hidden=false;signup.style.display=logged?'none':'flex';}
 
-    [fav,profile,support].forEach(el=>{
-      if(el)el.style.display='flex';
+    // Login/Favorites share one grid cell; Sign Up/Profile share another.
+    // Display exactly one member of each pair for the current auth state.
+    [fav,profile].forEach(el=>{
+      if(el){el.hidden=false;el.style.display=logged?'flex':'none';}
     });
+
+    if(support){
+      support.hidden=false;
+      support.style.display='flex';
+    }
 
     if(account){
       account.style.display=logged?'flex':'none';
       if(logged){
-        // v147: the account trigger is always labelled Account for every role.
-        // Staff/owner privileges remain available through the separate Staff Control button.
         account.innerHTML='<i class="fa-regular fa-user"></i> Account';
       }
     }
 
     if(notify)notify.style.display=logged?'block':'none';
 
-    const canStaff=['owner','staff','moderator','support','developer'].includes(roleKey);
+    const canStaff=logged&&['owner','staff','moderator','support','developer'].includes(roleKey);
     if(staff){
       staff.hidden=!canStaff;
       staff.style.display=canStaff?'flex':'none';
@@ -1562,7 +1560,6 @@
       }
     }
   }
-
   async function refresh(){
     const c=db();
     if(!c?.auth)return null;
