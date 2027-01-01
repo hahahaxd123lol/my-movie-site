@@ -6606,7 +6606,7 @@ if(currentUser){
       const user=session?.user||null;
       window.currentUser=user;
       setWatchPlaybackAccess(Boolean(user));
-      if(user&&mediaId)setTimeout(()=>loadPlayer(),80);
+      if(user)setTimeout(()=>{if(mediaId)loadPlayer();},80);
     });
   }catch(error){
     console.warn('Watch-page account listener unavailable:',error);
