@@ -4214,7 +4214,7 @@ body.f2w-cinema-v125 #f2w-dim-lights-v117{
   }
 </style>
 </head>
-<body class="theme-red f2w-main-page f2w-watch-page watch-authenticated">
+<body class="theme-red f2w-main-page f2w-watch-page watch-locked">
 <header>
     <a href="/home/" class="logo" aria-label="Flix2Watch home">
       <img src="/flix2watch-logo-red-v34.png" alt="Flix2Watch" class="logo-image">
@@ -4539,8 +4539,8 @@ body.f2w-cinema-v125 #f2w-dim-lights-v117{
         <div class="watch-login-overlay" id="watch-login-overlay">
           <div class="watch-login-card">
             <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
-            <h2>Watch free on Flix2Watch</h2>
-            <p>You can watch without signing in. Create a free account to save favourites, ratings, watch history and your profile across devices.</p>
+            <h2>Log in to watch on Flix2Watch</h2>
+            <p>Sign in to your free account or create one to start watching.</p>
             <div class="watch-login-actions">
               <button class="primary" type="button" onclick="event.preventDefault();openPlaybackAccount('login');return false;">Log In</button>
               <button type="button" onclick="event.preventDefault();openPlaybackAccount('signup');return false;">Create Account</button>
@@ -6509,13 +6509,12 @@ if(currentUser){
   <script>
     const API_KEY = '925c48dd6e24fd5e975fe224238bbb45';
 
-  /* ================= WATCH AUTH GATE V8 ================= */
-  let watchPlaybackUnlocked=true;
+  /* ================= LOGIN REQUIRED FOR PLAYBACK ================= */
+  let watchPlaybackUnlocked=false;
 
   function openPlaybackAccount(mode='login'){
     const target=mode==='signup'?'signup':'login';
 
-    // Preferred path: use the same auth flow as the working top-header buttons.
     try{
       if(typeof window.openHeaderAuth==='function'){
         window.openHeaderAuth(target);
@@ -6525,15 +6524,12 @@ if(currentUser){
       console.warn('Header auth opener failed:',error);
     }
 
-    // Fallback to the page-local Account modal.
     try{
       if(typeof showAccountMode==='function')showAccountMode(target);
       if(typeof setAccountMessage==='function'){
-        setAccountMessage(
-          target==='signup'
-            ? 'Create an account to start watching.'
-            : 'Log in to start watching.'
-        );
+        setAccountMessage(target==='signup'
+          ? 'Create an account to start watching.'
+          : 'Log in to start watching.');
       }
       if(typeof openAccountModal==='function'){
         openAccountModal();
@@ -6543,19 +6539,13 @@ if(currentUser){
       console.warn('Account modal opener failed:',error);
     }
 
-    // Last-resort: click the actual header auth button.
     const btn=document.getElementById(target==='signup'?'header-signup-btn':'header-login-btn');
-    if(btn){
-      btn.click();
-      return;
-    }
-
+    if(btn){btn.click();return;}
     console.warn('No auth UI opener was available.');
   }
 
-  function setWatchPlaybackAccess(_allowed=true){
-    // Playback is public. Authentication remains available for profile-linked features.
-    watchPlaybackUnlocked=true;
+  function setWatchPlaybackAccess(allowed=false){
+    watchPlaybackUnlocked=Boolean(allowed);
     document.body.classList.toggle('watch-authenticated',watchPlaybackUnlocked);
     document.body.classList.toggle('watch-locked',!watchPlaybackUnlocked);
 
@@ -6566,7 +6556,6 @@ if(currentUser){
     }
 
     const frame=document.getElementById('video-frame');
-
     if(!watchPlaybackUnlocked){
       if(frame){
         frame.src='data:text/html,%3Cbody%20style%3D%22margin%3A0%3Bbackground%3A%23000%22%3E';
@@ -6579,40 +6568,48 @@ if(currentUser){
     }
   }
 
-  // Public playback is unlocked immediately; Auth only personalises the experience.
-  setWatchPlaybackAccess(true);
+  // Lock playback immediately; the session check below unlocks signed-in users.
+  setWatchPlaybackAccess(false);
 
-  function syncWatchPlaybackAccess({reloadPlayer=false}={}){
-    // No Auth lookup is needed to decide whether a visitor may watch.
-    setWatchPlaybackAccess(true);
-
-    if(reloadPlayer&&mediaId){
+  async function syncWatchPlaybackAccess({reloadPlayer=false}={}){
+    let user=window.currentUser||null;
+    if(!user){
       try{
-        loadPlayer();
+        const client=window.chatSupabase||window.f2wSupabase||window.supabaseClient;
+        const {data}=await client.auth.getSession();
+        user=data?.session?.user||null;
       }catch(error){
-        console.warn('Could not start the public player:',error);
+        console.warn('Could not verify the watch-page session:',error);
       }
     }
 
-    return true;
+    if(user)window.currentUser=user;
+    const allowed=Boolean(user);
+    setWatchPlaybackAccess(allowed);
+
+    if(allowed&&reloadPlayer&&mediaId){
+      try{loadPlayer()}catch(error){console.warn('Could not start playback:',error);}
+    }
+    return allowed;
   }
 
   window.addEventListener('DOMContentLoaded',()=>{
-    // Public visitors can start playback without creating an account.
-    // Account-linked features remain available after sign-in.
-    setWatchPlaybackAccess(true);
-    setTimeout(()=>syncWatchPlaybackAccess({reloadPlayer:true}),0);
+    syncWatchPlaybackAccess({reloadPlayer:true}).catch(error=>{
+      console.warn('Watch-page session check failed:',error);
+      setWatchPlaybackAccess(false);
+    });
   });
 
   try{
     const watchAuthClient=window.chatSupabase||window.f2wSupabase||window.supabaseClient;
     watchAuthClient?.auth?.onAuthStateChange?.((_event,session)=>{
-      // Signing out must never relock the public player.
-      setWatchPlaybackAccess(true);
-      if(session?.user&&mediaId)setTimeout(()=>loadPlayer(),80);
+      const user=session?.user||null;
+      window.currentUser=user;
+      setWatchPlaybackAccess(Boolean(user));
+      if(user&&mediaId)setTimeout(()=>loadPlayer(),80);
     });
   }catch(error){
-    console.warn('Optional watch-page account listener unavailable:',error);
+    console.warn('Watch-page account listener unavailable:',error);
   }
 
     const urlParams = new URLSearchParams(window.location.search);
